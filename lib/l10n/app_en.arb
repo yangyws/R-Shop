@@ -1,8 +1,11 @@
 {
   "@@locale": "en",
+
   "appTitle": "R-Shop",
+
   "settings_language": "Language",
   "settings_languageSystem": "System default",
+
   "common_back": "Back",
   "common_close": "Close",
   "common_cancel": "Cancel",
@@ -27,15 +30,10 @@
   "common_move": "Move",
   "common_drop": "Drop",
   "common_grab": "Grab",
+
   "confirm_deleteTitle": "Delete ROM?",
   "confirm_deleteMessage": "Do you really want to delete this version of {gameTitle}?",
-  "@confirm_deleteMessage": {
-    "placeholders": {
-      "gameTitle": {
-        "type": "String"
-      }
-    }
-  },
+  "@confirm_deleteMessage": { "placeholders": { "gameTitle": { "type": "String" } } },
   "confirm_exitTitle": "Exit App?",
   "confirm_exitMessage": "Do you really want to exit Retro eShop?",
   "confirm_resetTitle": "Reset App?",
@@ -43,20 +41,16 @@
   "confirm_deleteButton": "DELETE",
   "confirm_exitButton": "EXIT",
   "confirm_resetButton": "RESET",
-  "confirm_gamepadHint": "← → Select   A Confirm   B Cancel",
+  "confirm_gamepadHint": "\u2190 \u2192 Select   A Confirm   B Cancel",
+
   "exit_title": "EXIT APPLICATION",
   "exit_message": "Are you sure you want to quit?",
   "exit_confirmButton": "EXIT",
   "exit_cancelButton": "STAY",
+
   "downloads_title": "Downloads",
   "downloads_activeCount": "{count} active",
-  "@downloads_activeCount": {
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
+  "@downloads_activeCount": { "placeholders": { "count": { "type": "int" } } },
   "downloads_noDownloads": "No downloads",
   "downloads_sectionDownloading": "Downloading",
   "downloads_sectionQueued": "Queued",
@@ -66,6 +60,7 @@
   "downloads_actionRemove": "Remove",
   "downloads_actionClear": "Clear",
   "downloads_clearDone": "Clear Done",
+
   "downloadStatus_downloading": "Downloading...",
   "downloadStatus_extracting": "Extracting...",
   "downloadStatus_installing": "Installing...",
@@ -73,79 +68,30 @@
   "downloadStatus_complete": "Complete",
   "downloadStatus_cancelled": "Cancelled",
   "downloadStatus_failed": "Failed",
+
   "storage_free": "{size} free",
-  "@storage_free": {
-    "placeholders": {
-      "size": {
-        "type": "String"
-      }
-    }
-  },
+  "@storage_free": { "placeholders": { "size": { "type": "String" } } },
   "storage_veryLow": "Very low storage: {freeSpace}",
-  "@storage_veryLow": {
-    "placeholders": {
-      "freeSpace": {
-        "type": "String"
-      }
-    }
-  },
+  "@storage_veryLow": { "placeholders": { "freeSpace": { "type": "String" } } },
   "storage_gettingLow": "Storage getting low: {freeSpace}",
-  "@storage_gettingLow": {
-    "placeholders": {
-      "freeSpace": {
-        "type": "String"
-      }
-    }
-  },
+  "@storage_gettingLow": { "placeholders": { "freeSpace": { "type": "String" } } },
+
   "sync_progress": "Syncing {completed}/{total}",
-  "@sync_progress": {
-    "placeholders": {
-      "completed": {
-        "type": "int"
-      },
-      "total": {
-        "type": "int"
-      }
-    }
-  },
+  "@sync_progress": { "placeholders": { "completed": { "type": "int" }, "total": { "type": "int" } } },
   "sync_singleSystemFailed": "{system} sync failed",
-  "@sync_singleSystemFailed": {
-    "placeholders": {
-      "system": {
-        "type": "String"
-      }
-    }
-  },
+  "@sync_singleSystemFailed": { "placeholders": { "system": { "type": "String" } } },
   "sync_multipleSystemsFailed": "{count} systems failed to sync",
-  "@sync_multipleSystemsFailed": {
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
+  "@sync_multipleSystemsFailed": { "placeholders": { "count": { "type": "int" } } },
   "sync_raProgress": "Achievements {completed}/{total}",
-  "@sync_raProgress": {
-    "placeholders": {
-      "completed": {
-        "type": "int"
-      },
-      "total": {
-        "type": "int"
-      }
-    }
-  },
+  "@sync_raProgress": { "placeholders": { "completed": { "type": "int" }, "total": { "type": "int" } } },
   "sync_raFailed": "RA sync failed",
+
   "toast_addedToQueue": "Added to queue",
   "toast_configRecovered": "Config recovered from backup",
+
   "gameCard_variantCount": "{count, plural, =1{1 variant} other{{count} variants}}",
-  "@gameCard_variantCount": {
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
+  "@gameCard_variantCount": { "placeholders": { "count": { "type": "int" } } },
+
   "gameDetail_achievements": "Achievements",
   "gameDetail_mastered": "MASTERED",
   "gameDetail_noAchievementsFound": "No achievements found",
@@ -188,13 +134,7 @@
   "gameDetail_showTitle": "Show Title",
   "gameDetail_showFilename": "Show Filename",
   "gameDetail_fromProvider": "from {provider}",
-  "@gameDetail_fromProvider": {
-    "placeholders": {
-      "provider": {
-        "type": "String"
-      }
-    }
-  },
+  "@gameDetail_fromProvider": { "placeholders": { "provider": { "type": "String" } } },
   "gameDetail_addToShelf": "Add to Shelf",
   "gameDetail_removeFromShelf": "Remove from Shelf",
   "gameDetail_removeFromShelfTitle": "REMOVE FROM SHELF",
@@ -204,13 +144,8 @@
   "gameDetail_pressAManage": "Press A to manage",
   "gameDetail_pressADownload": "Press A to download",
   "gameDetail_errorPrefix": "Error: {error}",
-  "@gameDetail_errorPrefix": {
-    "placeholders": {
-      "error": {
-        "type": "String"
-      }
-    }
-  },
+  "@gameDetail_errorPrefix": { "placeholders": { "error": { "type": "String" } } },
+
   "settings_title": "SETTINGS",
   "settings_tabGeneral": "General",
   "settings_tabAudio": "Audio",
@@ -278,69 +213,29 @@
   "settings_deviceMemoryHigh": "HIGH",
   "settings_fetchingCovers": "Fetching covers...",
   "settings_coversResult": "Covers: {ok} ok, {failed} failed",
-  "@settings_coversResult": {
-    "placeholders": {
-      "ok": {
-        "type": "int"
-      },
-      "failed": {
-        "type": "int"
-      }
-    }
-  },
+  "@settings_coversResult": { "placeholders": { "ok": { "type": "int" }, "failed": { "type": "int" } } },
   "settings_coversLoaded": "{count} covers loaded!",
-  "@settings_coversLoaded": {
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
+  "@settings_coversLoaded": { "placeholders": { "count": { "type": "int" } } },
   "settings_noErrorLog": "No error log available",
   "settings_configImported": "Config imported!",
   "settings_controllerXboxFull": "Xbox (A/B & X/Y swapped)",
-  "settings_controllerPlaystationFull": "PlayStation (✕ ○ □ △)",
+  "settings_controllerPlaystationFull": "PlayStation (\u2715 \u25CB \u25A1 \u25B3)",
   "settings_allCoversCached": "All covers cached",
   "settings_downloadCoverArt": "Download cover art for all games",
   "settings_coverCacheInfo": "{size} ({count} cached)",
-  "@settings_coverCacheInfo": {
-    "placeholders": {
-      "size": {
-        "type": "String"
-      },
-      "count": {
-        "type": "int"
-      }
-    }
-  },
+  "@settings_coverCacheInfo": { "placeholders": { "size": { "type": "String" }, "count": { "type": "int" } } },
   "settings_coversRemaining": "{count} remaining (~{size} MB)",
-  "@settings_coversRemaining": {
-    "placeholders": {
-      "count": {
-        "type": "int"
-      },
-      "size": {
-        "type": "String"
-      }
-    }
-  },
+  "@settings_coversRemaining": { "placeholders": { "count": { "type": "int" }, "size": { "type": "String" } } },
   "settings_coversProgress": "{completed} / {total} games",
-  "@settings_coversProgress": {
-    "placeholders": {
-      "completed": {
-        "type": "int"
-      },
-      "total": {
-        "type": "int"
-      }
-    }
-  },
+  "@settings_coversProgress": { "placeholders": { "completed": { "type": "int" }, "total": { "type": "int" } } },
+
   "configMode_title": "CONSOLE SETTINGS",
   "configMode_globalTitle": "GLOBAL SETTINGS",
   "configMode_noFolderSet": "No folder set",
   "configMode_notConfigured": "Not configured",
   "configMode_export": "Export",
   "configMode_import": "Import",
+
   "systemDetail_sectionStorage": "Storage",
   "systemDetail_selectRomFolder": "Select ROM folder",
   "systemDetail_tapToChangeFolder": "Tap to change folder",
@@ -352,6 +247,7 @@
   "systemDetail_autoSyncEnabled": "Syncs automatically (respects cooldown)",
   "systemDetail_autoSyncDisabled": "Only syncs manually via Start menu",
   "systemDetail_sectionSources": "Sources",
+
   "sources_title": "SOURCES",
   "sources_noSourcesConfigured": "No sources configured",
   "sources_noSourcesYet": "No sources yet",
@@ -373,6 +269,7 @@
   "sources_editMappings": "Edit mappings",
   "sources_disable": "Disable",
   "sources_enable": "Enable",
+
   "manualSource_defaultNameSmb": "My NAS",
   "manualSource_defaultNameFtp": "My FTP",
   "manualSource_defaultNameWeb": "Web Mirror",
@@ -396,11 +293,13 @@
   "manualSource_smb": "SMB",
   "manualSource_ftp": "FTP",
   "manualSource_web": "Web",
-  "manualSource_searchingNetwork": "Searching network…",
+  "manualSource_searchingNetwork": "Searching network\u2026",
   "manualSource_foundOnNetwork": "Found on your network",
+
   "sourceMappings_title": "System mappings",
   "sourceMappings_instruction": "Enter the remote folder for each system you want this source to serve. Leave empty to skip.",
   "sourceMappings_save": "Save mappings",
+
   "library_title": "LIBRARY",
   "library_tabAll": "All",
   "library_tabInstalled": "Installed",
@@ -420,13 +319,7 @@
   "library_removeFromShelf": "Remove from Shelf",
   "library_reorderGames": "Reorder Games",
   "library_noResults": "No results for \"{query}\"",
-  "@library_noResults": {
-    "placeholders": {
-      "query": {
-        "type": "String"
-      }
-    }
-  },
+  "@library_noResults": { "placeholders": { "query": { "type": "String" } } },
   "library_tryShorterSearch": "Try a shorter search term",
   "library_noInstalledGames": "No installed games",
   "library_downloadGamesToSee": "Download games to see them here",
@@ -436,6 +329,7 @@
   "library_addGamesViaEditor": "Add games via the shelf editor",
   "library_noGamesInLibrary": "No games in library",
   "library_gamesAfterSync": "Games will appear after sync completes",
+
   "shelfEdit_title": "EDIT SHELF",
   "shelfEdit_titleNew": "NEW SHELF",
   "shelfEdit_nameSection": "NAME",
@@ -448,151 +342,84 @@
   "shelfEdit_deleteShelf": "DELETE SHELF",
   "shelfEdit_anyText": "Any text",
   "shelfEdit_allSystems": "All systems",
+
   "shelfPicker_title": "ADD TO SHELF",
   "systemSelector_title": "SELECT SYSTEMS",
   "textInput_hint": "Enter text...",
   "textInput_ok": "OK",
+
   "gameListOverlay_hiddenGames": "HIDDEN GAMES",
   "gameListOverlay_addedGames": "ADDED GAMES",
   "gameListOverlay_restore": "Restore",
   "gameListOverlay_noGames": "No games",
   "gameListOverlay_clearAll": "Clear All",
+
   "home_allGames": "ALL GAMES",
   "home_library": "Library",
   "home_noConsoles": "No consoles configured",
   "home_pressStartForMenu": "Press Start for Menu",
   "home_settings": "Settings",
   "home_syncSystem": "Sync {system}",
-  "@home_syncSystem": {
-    "placeholders": {
-      "system": {
-        "type": "String"
-      }
-    }
-  },
+  "@home_syncSystem": { "placeholders": { "system": { "type": "String" } } },
   "home_syncAll": "Sync All",
   "home_lastSyncNever": "Never synced",
   "home_lastSyncJustNow": "Synced just now",
   "home_lastSyncMinutes": "Synced {minutes}min ago",
-  "@home_lastSyncMinutes": {
-    "placeholders": {
-      "minutes": {
-        "type": "int"
-      }
-    }
-  },
+  "@home_lastSyncMinutes": { "placeholders": { "minutes": { "type": "int" } } },
   "home_lastSyncHours": "Synced {hours}h ago",
-  "@home_lastSyncHours": {
-    "placeholders": {
-      "hours": {
-        "type": "int"
-      }
-    }
-  },
+  "@home_lastSyncHours": { "placeholders": { "hours": { "type": "int" } } },
   "home_lastSyncDays": "Synced {days}d ago",
-  "@home_lastSyncDays": {
-    "placeholders": {
-      "days": {
-        "type": "int"
-      }
-    }
-  },
+  "@home_lastSyncDays": { "placeholders": { "days": { "type": "int" } } },
+
   "common_exit": "Exit",
+
   "gameList_gamesCount": "{count} Games",
-  "@gameList_gamesCount": {
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
+  "@gameList_gamesCount": { "placeholders": { "count": { "type": "int" } } },
   "gameList_offline": "Offline",
   "gameList_zoomIn": "Zoom In",
   "gameList_zoomOut": "Zoom Out",
   "gameList_filterActive": "Filter (active)",
   "gameList_filter": "Filter",
   "gameList_noGamesMatchSearch": "No games match '{query}'",
-  "@gameList_noGamesMatchSearch": {
-    "placeholders": {
-      "query": {
-        "type": "String"
-      }
-    }
-  },
+  "@gameList_noGamesMatchSearch": { "placeholders": { "query": { "type": "String" } } },
   "gameList_tryShorterSearch": "Try a shorter search term",
   "gameList_noGamesMatchFilters": "No games match current filters",
   "gameList_changeFilters": "Change or reset filters in the menu",
   "gameList_noRomsFound": "No ROMs found in {folder}",
-  "@gameList_noRomsFound": {
-    "placeholders": {
-      "folder": {
-        "type": "String"
-      }
-    }
-  },
+  "@gameList_noRomsFound": { "placeholders": { "folder": { "type": "String" } } },
   "gameList_addRomFiles": "Add ROM files to this folder and refresh",
   "gameList_couldNotLoadGames": "Could not load games",
   "gameList_checkConnection": "Check your connection and try again",
   "gameList_errorLoadingGames": "Error loading games",
   "gameList_gamesAppearShortly": "Games will appear shortly",
-  "gameList_syncingLibrary": "Syncing library…",
+  "gameList_syncingLibrary": "Syncing library\u2026",
   "gameList_localFilesOnly": "Local",
   "gameList_pressMenuHint": "Press  +  for menu",
+
   "filter_activeCount": "{count} active",
-  "@filter_activeCount": {
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
+  "@filter_activeCount": { "placeholders": { "count": { "type": "int" } } },
+
   "shelfEdit_addFilter": "+ ADD FILTER",
   "shelfEdit_hiddenGamesCount": "Hidden Games ({count})",
-  "@shelfEdit_hiddenGamesCount": {
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
+  "@shelfEdit_hiddenGamesCount": { "placeholders": { "count": { "type": "int" } } },
   "shelfEdit_addedGamesCount": "Added Games ({count})",
-  "@shelfEdit_addedGamesCount": {
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
-  "shelfEdit_textHint": "← Text  Sys →",
+  "@shelfEdit_addedGamesCount": { "placeholders": { "count": { "type": "int" } } },
+  "shelfEdit_textHint": "\u2190 Text  Sys \u2192",
+
   "gameListOverlay_gameCount": "{count, plural, =1{1 game} other{{count} games}}",
-  "@gameListOverlay_gameCount": {
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
+  "@gameListOverlay_gameCount": { "placeholders": { "count": { "type": "int" } } },
   "gameListOverlay_actionHint": "A: {action}",
-  "@gameListOverlay_actionHint": {
-    "placeholders": {
-      "action": {
-        "type": "String"
-      }
-    }
-  },
+  "@gameListOverlay_actionHint": { "placeholders": { "action": { "type": "String" } } },
+
   "systemSelector_selectedCount": "{count} selected",
-  "@systemSelector_selectedCount": {
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
+  "@systemSelector_selectedCount": { "placeholders": { "count": { "type": "int" } } },
+
   "filter_favoritesOnly": "Favorites Only",
   "filter_installedOnly": "Installed Only",
   "filter_regions": "REGIONS",
   "filter_languages": "LANGUAGES",
   "filter_title": "FILTER",
+
   "onboarding_welcomeTitle": "Welcome to R-Shop",
   "onboarding_welcomeSubtitle": "Where do your games come from?",
   "onboarding_pairQrTitle": "Pair RomM via QR",
@@ -600,23 +427,17 @@
   "onboarding_legacyLoginTitle": "RomM login (older servers)",
   "onboarding_legacyLoginSubtitle": "Username + password for RomM < 4.8",
   "onboarding_addServerTitle": "Add my own server",
-  "onboarding_addServerSubtitle": "SMB, FTP or Web mirror — map systems manually",
+  "onboarding_addServerSubtitle": "SMB, FTP or Web mirror \u2014 map systems manually",
   "onboarding_localOnlyTitle": "Local games only",
   "onboarding_localOnlySubtitle": "ROMs already on this device",
-  "onboarding_working": "Working…",
-  "onboarding_scanningFolders": "Scanning local ROM folders…",
-  "onboarding_discoveringPlatforms": "Discovering platforms…",
-  "onboarding_savingSource": "Saving source…",
+  "onboarding_working": "Working\u2026",
+  "onboarding_scanningFolders": "Scanning local ROM folders\u2026",
+  "onboarding_discoveringPlatforms": "Discovering platforms\u2026",
+  "onboarding_savingSource": "Saving source\u2026",
   "onboarding_allSet": "You're all set",
-  "onboarding_noSystems": "No systems configured yet — you can add sources later from Settings.",
+  "onboarding_noSystems": "No systems configured yet \u2014 you can add sources later from Settings.",
   "onboarding_systemsReady": "{count, plural, =1{1 system ready to browse} other{{count} systems ready to browse}}",
-  "@onboarding_systemsReady": {
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
+  "@onboarding_systemsReady": { "placeholders": { "count": { "type": "int" } } },
   "onboarding_jumpIn": "Jump in",
   "onboarding_jumpInSubtitle": "Open the home screen and start syncing",
   "onboarding_retroachievements": "RetroAchievements",
@@ -626,31 +447,14 @@
   "onboarding_importConfig": "Import config",
   "onboarding_configImported": "Config imported!",
   "onboarding_exportFailed": "Export failed: {error}",
-  "@onboarding_exportFailed": {
-    "placeholders": {
-      "error": {
-        "type": "String"
-      }
-    }
-  },
+  "@onboarding_exportFailed": { "placeholders": { "error": { "type": "String" } } },
   "onboarding_invalidConfig": "Invalid config: {error}",
-  "@onboarding_invalidConfig": {
-    "placeholders": {
-      "error": {
-        "type": "String"
-      }
-    }
-  },
+  "@onboarding_invalidConfig": { "placeholders": { "error": { "type": "String" } } },
   "onboarding_failedToSave": "Failed to save: {error}",
-  "@onboarding_failedToSave": {
-    "placeholders": {
-      "error": {
-        "type": "String"
-      }
-    }
-  },
+  "@onboarding_failedToSave": { "placeholders": { "error": { "type": "String" } } },
   "onboarding_selectFolderPrompt": "Pick the folder where ROMs should be saved",
   "onboarding_serverType": "Server type",
+
   "onboarding_hangOn": "Hang on, testing the connection...",
   "onboarding_foundConsole": "I found this console on your RomM server! Confirm or pick a different one.",
   "onboarding_pickPlatform": "Pick the matching platform from your RomM server.",
@@ -662,6 +466,7 @@
   "onboarding_localCollection": "This is a local collection. Add a source to download more, or just hit Done!",
   "onboarding_addMoreSources": "Now add at least one source so I know where to find the ROMs.",
   "onboarding_letsSetUp": "Let's set up your consoles! Select any system to get started.",
+
   "onboarding_romFolder": "ROM FOLDER",
   "onboarding_options": "OPTIONS",
   "onboarding_autoExtractZips": "Auto-extract zipped ROMs",
@@ -669,6 +474,7 @@
   "onboarding_autoSyncEnabled": "Syncs automatically (respects cooldown)",
   "onboarding_autoSyncDisabled": "Only syncs manually via Start menu",
   "onboarding_selectFolder": "Select folder...",
+
   "providerForm_addSource": "Add Source",
   "providerForm_editSource": "Edit Source",
   "providerForm_url": "URL",
@@ -704,6 +510,7 @@
   "providerForm_pathMissing": "Path",
   "providerForm_shareMissing": "Share",
   "providerForm_urlMissing": "URL",
+
   "rommLogin_title": "Log in to RomM",
   "rommLogin_name": "Name",
   "rommLogin_nameDefault": "My RomM",
@@ -711,10 +518,11 @@
   "rommLogin_username": "Username",
   "rommLogin_usernameHint": "admin",
   "rommLogin_password": "Password",
-  "rommLogin_passwordHint": "••••••••",
+  "rommLogin_passwordHint": "\u2022\u2022\u2022\u2022\u2022\u2022\u2022\u2022",
   "rommLogin_nameRequired": "Name is required",
   "rommLogin_serverUrlRequired": "Server URL is required",
   "rommLogin_credentialsRequired": "Username or password required",
+
   "ra_title": "RetroAchievements",
   "ra_subtitle": "Track your retro gaming achievements. ",
   "ra_usernameLabel": "Username",
@@ -727,6 +535,7 @@
   "ra_disconnect": "Disconnect",
   "ra_syncNow": "Sync achievements now",
   "ra_skipForNow": "Skip for now",
+
   "pairing_scanQrTitle": "Scan QR code",
   "pairing_scanQrHint": "Hold the QR code inside the frame",
   "pairing_enterManually": "Enter code manually",
@@ -736,7 +545,7 @@
   "pairing_serverUrl": "Server URL",
   "pairing_pairingCode": "Pairing code",
   "pairing_pairingCodeHint": "ABCD-1234",
-  "pairing_probingServer": "Probing server…",
+  "pairing_probingServer": "Probing server\u2026",
   "pairing_serverNotReachable": "Server not reachable or not a RomM instance",
   "pairing_serverUrlRequired": "Server URL and code are required",
   "pairing_successTitle": "Pairing successful",
@@ -748,176 +557,21 @@
   "pairing_alreadyExpired": "Already expired",
   "pairing_permissions": "PERMISSIONS",
   "pairing_addServer": "Add server",
+
   "service_notificationTitle": "R-Shop",
   "service_channelName": "Downloads",
   "service_channelDescription": "Shows progress while downloading games",
   "service_downloadComplete": "Downloads complete",
   "service_downloading": "Downloading: {details}",
-  "@service_downloading": {
-    "placeholders": {
-      "details": {
-        "type": "String"
-      }
-    }
-  },
+  "@service_downloading": { "placeholders": { "details": { "type": "String" } } },
   "service_activeCount": "{count} active",
-  "@service_activeCount": {
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
+  "@service_activeCount": { "placeholders": { "count": { "type": "int" } } },
   "service_queuedCount": "{count} queued",
-  "@service_queuedCount": {
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
+  "@service_queuedCount": { "placeholders": { "count": { "type": "int" } } },
   "sources_endpoints": "Connection addresses",
   "sources_primaryAddress": "Primary address",
   "sources_alternativeAddresses": "Alternative addresses",
   "sources_endpointHint": "Enter one alternative base URL per line, in priority order. Use addresses of the same server and library; the same login is used. The primary address is tried first on each sync. Leave empty to disable failover.",
   "sources_endpointInvalid": "Enter valid HTTP(S) base URLs without embedded login details, query parameters or fragments.",
-  "sources_endpointSaveFailed": "Could not save connection addresses. Please try again.",
-  "onboarding_continueToPicker": "Select Folder",
-  "onboarding_folderExplanationMessage": "R-Shop needs a base folder to store your downloaded games. This helps organize your files and is required for Android folder permissions.\n\nWe recommend creating a folder named 'ROMs' and selecting it.",
-  "onboarding_folderExplanationTitle": "Setup your Library Path",
-  "sources_activeSource": "In use",
-  "sources_addRoute": "Add route",
-  "sources_connectionRoute": "Connection route",
-  "sources_countLabel": "{count, plural, =1{1 source} other{{count} sources}}",
-  "@sources_countLabel": {
-    "placeholders": {
-      "count": {
-        "type": "num"
-      }
-    }
-  },
-  "sources_editRoute": "Edit route",
-  "sources_fallbackNone": "None",
-  "sources_fallbackShort": "Backup",
-  "sources_groupAddMember": "Add a source",
-  "sources_groupBadge": "Group",
-  "sources_groupCreate": "Group with another source…",
-  "sources_groupCreateHint": "For two addresses that are really the same server",
-  "sources_groupDissolve": "Dissolve the group",
-  "sources_groupDissolveConfirm": "{name} keeps the shared list; the others have to sync again.",
-  "@sources_groupDissolveConfirm": {
-    "placeholders": {
-      "name": {
-        "type": "String"
-      }
-    }
-  },
-  "sources_groupDissolveTitle": "Dissolve the group?",
-  "sources_groupLeave": "Leave the group",
-  "sources_groupLeaveConfirm": "{name} keeps no games and has to sync again. The shared list stays with the group.",
-  "@sources_groupLeaveConfirm": {
-    "placeholders": {
-      "name": {
-        "type": "String"
-      }
-    }
-  },
-  "sources_groupLeaveTitle": "Leave the group?",
-  "sources_groupManage": "Group settings",
-  "sources_groupMemberHint": "Press ▶ to send it out of the group; [A] reorders",
-  "sources_groupMembersCount": "{count} sources",
-  "@sources_groupMembersCount": {
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
-  "sources_groupModeAuto": "Automatic",
-  "sources_groupModeAutoHint": "No order to keep — the address that replies first is the one you can use first",
-  "sources_groupModeOrdered": "My order",
-  "sources_groupModeOrderedHint": "Takes the first one in your order that answers",
-  "sources_groupModeTitle": "Which member to use",
-  "sources_groupNameLabel": "Group name",
-  "sources_groupNoCandidates": "No other source of this type",
-  "sources_groupPickMember": "Pick the source to group with",
-  "sources_groupPreferred": "First choice",
-  "sources_groupRename": "Rename group",
-  "sources_groupSameTypeOnly": "Only sources of the same type can be grouped",
-  "sources_groupUsing": "Using {name}",
-  "@sources_groupUsing": {
-    "placeholders": {
-      "name": {
-        "type": "String"
-      }
-    }
-  },
-  "sources_moveDown": "Move down",
-  "sources_moveUp": "Move up",
-  "sources_nextSource": "Next source",
-  "sources_prevSource": "Prev source",
-  "sources_removeConfirmMessage": "Remove \"{name}\"? Its list disappears from the library, but games already downloaded to this device are kept.",
-  "@sources_removeConfirmMessage": {
-    "placeholders": {
-      "name": {
-        "type": "String"
-      }
-    }
-  },
-  "sources_removeConfirmTitle": "Remove source?",
-  "sources_removeRoute": "Remove route",
-  "sources_removeRouteConfirm": "Remove “{name}”? The games cached for this source stay; only the address goes.",
-  "@sources_removeRouteConfirm": {
-    "placeholders": {
-      "name": {
-        "type": "String"
-      }
-    }
-  },
-  "sources_reorderHint": "Move it with up and down, then press again to finish",
-  "sources_routeAuthHint": "Leave blank to use the source's login. Fill it in only when this address asks for a different one.",
-  "sources_routeAuthInherited": "Using the source's login",
-  "sources_routeAuthOwn": "This route logs in on its own",
-  "sources_routeAuthTitle": "Login for this route",
-  "sources_routeAuto": "Automatic",
-  "sources_routeAutoHint": "Use the fastest route that answers, re-checked as the network changes",
-  "sources_routeAutoNoneReachable": "Nothing answered",
-  "sources_routeAutoPicks": "Would use {route}",
-  "@sources_routeAutoPicks": {
-    "placeholders": {
-      "route": {
-        "type": "String"
-      }
-    }
-  },
-  "sources_routeCannotRemoveLast": "The last route cannot be removed",
-  "sources_routeChecking": "Checking…",
-  "sources_routeDuplicate": "This source already has a route to that address",
-  "sources_routeFastest": "Fastest",
-  "sources_routeInUse": "In use",
-  "sources_routeLatencyMs": "{ms} ms",
-  "@sources_routeLatencyMs": {
-    "placeholders": {
-      "ms": {
-        "type": "int"
-      }
-    }
-  },
-  "sources_routeLock": "Lock to this route",
-  "sources_routeNoAnswer": "No answer",
-  "sources_routeOnlyOne": "This source has only one route",
-  "sources_routeOrdered": "My order",
-  "sources_routeOrderedHint": "Use the first route in your order that answers",
-  "sources_routeOwnLogin": "Own login",
-  "sources_routePinned": "Locked",
-  "sources_routeReachable": "Reachable",
-  "sources_routeReleasePin": "Drops the lock and re-picks the fastest",
-  "sources_routeRowHint": "Select the row to reorder it; press ▶ for the icons: edit or remove",
-  "sources_routeSameServerHint": "All routes reach the same server. A route can carry its own login when that address asks for a different one.",
-  "sources_routeUnlock": "Unlock",
-  "sources_routeUse": "Use this route",
-  "sources_setFallback": "Backup source",
-  "sources_stopUsingShort": "Stop using",
-  "sources_switchSource": "Switch source",
-  "sources_useThisShort": "Use this"
+  "sources_endpointSaveFailed": "Could not save connection addresses. Please try again."
 }

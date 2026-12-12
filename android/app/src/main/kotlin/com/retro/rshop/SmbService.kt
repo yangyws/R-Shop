@@ -1,4 +1,4 @@
-package com.retro.rshop.tw
+package com.retro.rshop
 
 import android.util.Log
 import com.hierynomus.msdtyp.AccessMask
