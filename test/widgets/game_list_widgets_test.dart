@@ -87,7 +87,7 @@ void main() {
       ));
 
       expect(
-        find.textContaining('Local files only'),
+        find.text('Local'),
         findsOneWidget,
       );
     });
@@ -99,7 +99,7 @@ void main() {
         ]),
       ));
 
-      expect(find.textContaining('Local files only'), findsNothing);
+      expect(find.text('Local'), findsNothing);
     });
 
     testWidgets('shows folder path when targetFolder set', (tester) async {
