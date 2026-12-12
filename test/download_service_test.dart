@@ -1,5 +1,13 @@
+import 'dart:convert';
+import 'dart:io';
+
+import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:retro_eshop/models/config/provider_config.dart';
 import 'package:retro_eshop/models/download_item.dart';
+import 'package:retro_eshop/models/game_item.dart';
+import 'package:retro_eshop/models/system_model.dart';
 import 'package:retro_eshop/services/download_service.dart';
 import 'package:retro_eshop/services/native_smb_service.dart';
 
@@ -219,6 +227,177 @@ void main() {
         downloadSpeed: 1023,
       );
       expect(p.speedText, '1023 KB/s');
+    });
+  });
+
+  group('Minerva BT fallback', () {
+    late Duration originalPollInterval;
+    late Directory tempRoot;
+    HttpOverrides? previousHttpOverrides;
+
+    setUp(() async {
+      previousHttpOverrides = HttpOverrides.current;
+      HttpOverrides.global = null;
+      originalPollInterval = DownloadService.minervaPollInterval;
+      DownloadService.minervaPollInterval = const Duration(milliseconds: 10);
+      tempRoot = await Directory.systemTemp.createTemp('rshop_minerva_test_');
+      TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
+          .setMockMethodCallHandler(
+        const MethodChannel('plugins.flutter.io/path_provider'),
+        (call) async => tempRoot.path,
+      );
+    });
+
+    tearDown(() async {
+      HttpOverrides.global = previousHttpOverrides;
+      DownloadService.minervaPollInterval = originalPollInterval;
+      TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
+          .setMockMethodCallHandler(
+        const MethodChannel('plugins.flutter.io/path_provider'),
+        null,
+      );
+      if (await tempRoot.exists()) {
+        await tempRoot.delete(recursive: true);
+      }
+    });
+
+    const testSystem = SystemModel(
+      id: 'snes',
+      name: 'SNES',
+      manufacturer: 'Nintendo',
+      releaseYear: 1990,
+      romExtensions: ['.sfc'],
+      accentColor: Colors.purple,
+    );
+
+    test('triggers Minerva BT on 404, polls tasks, and downloads ROM', () async {
+      var minervaReady = false;
+      var pollCount = 0;
+      String? authSeen;
+
+      final server = await HttpServer.bind(InternetAddress.loopbackIPv4, 0);
+      addTearDown(() => server.close(force: true));
+
+      server.listen((req) async {
+        final path = req.uri.path;
+        if (req.method == 'GET' && path == '/api/roms/42/content/game.sfc') {
+          if (!minervaReady) {
+            req.response.statusCode = 404;
+            await req.response.close();
+          } else {
+            req.response.statusCode = 200;
+            req.response.add(utf8.encode('ROMDATA'));
+            await req.response.close();
+          }
+        } else if (req.method == 'POST' && path == '/api/minerva/download-rom/42') {
+          authSeen = req.headers.value('authorization');
+          req.response.statusCode = 200;
+          req.response.write(jsonEncode({'gid': 'g1', 'status': 'downloading'}));
+          await req.response.close();
+        } else if (req.method == 'GET' && path == '/api/minerva/tasks') {
+          pollCount++;
+          if (pollCount == 1) {
+            req.response.statusCode = 200;
+            req.response.write(jsonEncode({
+              'aria2_connected': true,
+              'tasks': [
+                {
+                  'gid': 'g1',
+                  'rom_id': 42,
+                  'status': 'downloading',
+                  'total_length': 1000,
+                  'completed_length': 500,
+                  'download_speed': 204800,
+                }
+              ],
+            }));
+          } else {
+            minervaReady = true;
+            req.response.statusCode = 200;
+            req.response.write(jsonEncode({
+              'aria2_connected': true,
+              'tasks': [
+                {
+                  'gid': 'g1',
+                  'rom_id': 42,
+                  'status': 'completed',
+                  'total_length': 1000,
+                  'completed_length': 1000,
+                  'download_speed': 0,
+                }
+              ],
+            }));
+          }
+          await req.response.close();
+        } else {
+          req.response.statusCode = 404;
+          await req.response.close();
+        }
+      });
+
+      final baseUrl = 'http://127.0.0.1:${server.port}';
+      final targetDir = Directory('${tempRoot.path}/roms/snes');
+      await targetDir.create(recursive: true);
+
+      final game = GameItem(
+        filename: 'game.sfc',
+        displayName: 'Game',
+        url: '$baseUrl/api/roms/42/content/game.sfc',
+        providerConfig: ProviderConfig(
+          type: ProviderType.romm,
+          priority: 1,
+          url: baseUrl,
+          platformId: 1,
+          auth: const AuthConfig(clientToken: 'tok123'),
+        ),
+      );
+
+      final svc = DownloadService(NativeSmbService());
+      addTearDown(svc.dispose);
+      final events = await svc
+          .downloadGameStream(game, targetDir.path, testSystem)
+          .toList();
+
+      expect(authSeen, 'Bearer tok123');
+      expect(pollCount, 2);
+      expect(events.any((e) => e.status == DownloadStatus.completed), isTrue);
+      final outFile = File('${targetDir.path}/game.sfc');
+      expect(await outFile.exists(), isTrue);
+      expect(await outFile.readAsString(), 'ROMDATA');
+    });
+
+    test('emits error when server returns 404 for Minerva endpoint', () async {
+      final server = await HttpServer.bind(InternetAddress.loopbackIPv4, 0);
+      addTearDown(() => server.close(force: true));
+
+      server.listen((req) async {
+        req.response.statusCode = 404;
+        await req.response.close();
+      });
+
+      final baseUrl = 'http://127.0.0.1:${server.port}';
+      final targetDir = Directory('${tempRoot.path}/roms/snes');
+      await targetDir.create(recursive: true);
+
+      final game = GameItem(
+        filename: 'game.sfc',
+        displayName: 'Game',
+        url: '$baseUrl/api/roms/99/content/game.sfc',
+        providerConfig: ProviderConfig(
+          type: ProviderType.romm,
+          priority: 1,
+          url: baseUrl,
+          platformId: 1,
+        ),
+      );
+
+      final svc = DownloadService(NativeSmbService());
+      addTearDown(svc.dispose);
+      final events = await svc
+          .downloadGameStream(game, targetDir.path, testSystem)
+          .toList();
+
+      expect(events.last.status, DownloadStatus.error);
     });
   });
 }

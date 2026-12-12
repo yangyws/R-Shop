@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:convert';
 import 'dart:io';
 import 'dart:typed_data';
 import 'package:flutter/foundation.dart';
@@ -439,6 +440,25 @@ class DownloadService {
         await response.listen(null).cancel();
       } else {
         await response.drain<void>();
+      }
+      if (response.statusCode == 404 && depth == 0) {
+        final match = _rommContentUrlRe.firstMatch(handle.url);
+        if (match != null) {
+          final triggered = await _triggerAndWaitForMinervaBt(
+            match.group(1)!,
+            int.parse(match.group(2)!),
+            handle.headers,
+          );
+          if (triggered) {
+            if (_isCancelled) return;
+            return _downloadHttp(
+              handle,
+              tempFile,
+              depth: depth + 1,
+              quickConnect: quickConnect,
+            );
+          }
+        }
       }
       throw _HttpDownloadStatusException(response.statusCode);
     }
@@ -1264,6 +1284,124 @@ class DownloadService {
       // Clean up partial target on move failure
       try { if (await targetFile.exists()) await targetFile.delete(); } catch (e2) { debugPrint('DownloadService: target cleanup on move fail: $e2'); }
       throw Exception('Failed to move file to target: $e');
+    }
+  }
+
+  static final RegExp _rommContentUrlRe =
+      RegExp(r'^(.+)/api/roms/(\d+)/content/([^/?]+)');
+
+  @visibleForTesting
+  static Duration minervaPollInterval = const Duration(milliseconds: 1500);
+
+  /// Triggers an on-demand Minerva Aria2 BT download on a custom RomM server
+  /// when a cloud-only ROM returns HTTP 404, polls `/api/minerva/tasks` until
+  /// the NAS finishes importing the file, and returns `true` if ready to retry
+  /// the normal HTTP download (or `false` if the server does not expose Minerva).
+  Future<bool> _triggerAndWaitForMinervaBt(
+    String baseUrl,
+    int romId,
+    Map<String, String>? headers,
+  ) async {
+    final client = HttpClient()
+      ..connectionTimeout = NetworkTimeouts.httpConnect
+      ..idleTimeout = NetworkTimeouts.httpIdle;
+    try {
+      final triggerUri = Uri.parse('$baseUrl/api/minerva/download-rom/$romId');
+      final triggerReq = await client.postUrl(triggerUri);
+      headers?.forEach(triggerReq.headers.set);
+      final triggerRes = await triggerReq.close();
+      final triggerBody = await triggerRes.transform(utf8.decoder).join();
+
+      if (triggerRes.statusCode == 404) {
+        return false;
+      }
+      if (triggerRes.statusCode < 200 || triggerRes.statusCode >= 300) {
+        String detail = 'HTTP ${triggerRes.statusCode}';
+        try {
+          final parsed = jsonDecode(triggerBody);
+          if (parsed is Map && parsed['detail'] != null) {
+            detail = parsed['detail'].toString();
+          }
+        } catch (_) {}
+        throw HttpException('Minerva BT failed: $detail', uri: triggerUri);
+      }
+
+      String? gid;
+      try {
+        final parsed = jsonDecode(triggerBody);
+        if (parsed is Map) {
+          gid = parsed['gid']?.toString();
+          if (parsed['status'] == 'completed') return true;
+        }
+      } catch (_) {}
+
+      final tasksUri = Uri.parse('$baseUrl/api/minerva/tasks');
+      var missingPolls = 0;
+      while (!_isCancelled) {
+        await Future.delayed(minervaPollInterval);
+        if (_isCancelled) return true;
+
+        final tasksReq = await client.getUrl(tasksUri);
+        headers?.forEach(tasksReq.headers.set);
+        final tasksRes = await tasksReq.close();
+        final tasksBody = await tasksRes.transform(utf8.decoder).join();
+        if (tasksRes.statusCode < 200 || tasksRes.statusCode >= 300) {
+          throw HttpException(
+            'Minerva tasks poll failed: HTTP ${tasksRes.statusCode}',
+            uri: tasksUri,
+          );
+        }
+
+        final decoded = jsonDecode(tasksBody);
+        final tasks = (decoded is Map ? decoded['tasks'] : null) as List<dynamic>? ?? const [];
+        Map<String, dynamic>? matched;
+        for (final item in tasks) {
+          if (item is Map<String, dynamic>) {
+            if ((gid != null && item['gid']?.toString() == gid) ||
+                item['rom_id'] == romId) {
+              matched = item;
+              break;
+            }
+          }
+        }
+
+        if (matched == null) {
+          missingPolls++;
+          if (missingPolls >= 5) {
+            throw HttpException('Minerva BT task disappeared', uri: tasksUri);
+          }
+          continue;
+        }
+        missingPolls = 0;
+
+        final status = matched['status']?.toString() ?? '';
+        if (status == 'completed') {
+          return true;
+        }
+        if (status == 'error' || status == 'removed') {
+          final err = matched['error']?.toString();
+          throw HttpException(
+            (err != null && err.isNotEmpty) ? err : 'Minerva BT download failed',
+            uri: tasksUri,
+          );
+        }
+
+        final total = (matched['total_length'] as num?)?.toInt() ?? 0;
+        final completed = (matched['completed_length'] as num?)?.toInt() ?? 0;
+        final speedBytes = (matched['download_speed'] as num?)?.toDouble() ?? 0.0;
+        if (_progressController?.isClosed == false) {
+          _progressController?.add(DownloadProgress(
+            status: DownloadStatus.downloading,
+            progress: total > 0 ? (completed / total).clamp(0.0, 1.0) : 0.0,
+            receivedBytes: completed,
+            totalBytes: total > 0 ? total : null,
+            downloadSpeed: speedBytes > 0 ? speedBytes / 1024.0 : null,
+          ));
+        }
+      }
+      return true;
+    } finally {
+      client.close(force: true);
     }
   }
 
