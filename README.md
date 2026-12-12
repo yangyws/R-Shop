@@ -1,6 +1,8 @@
 # 🎮 R-Shop
 
 > **Language / 語言：** [English](README.md) | [繁體中文](README.zh-TW.md)
+>
+> **Companion Server / 搭配伺服器：** Supports Minerva Cloud BT on-demand downloads with [yangyws/romm-custom](https://github.com/yangyws/romm-custom)（支援搭配 `romm-custom` 進行雲端 BT 按需下載與遠端暫停／取消）。
 
 **The fastest way to turn your retro library into a console-like experience on Android.**
 
