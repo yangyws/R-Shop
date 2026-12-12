@@ -69,11 +69,16 @@ class RommProvider implements SourceProvider {
       final downloadUrl = _api.buildRomDownloadUrl(_baseUrl, rom);
       final coverUrl = _api.buildCoverUrl(_baseUrl, rom);
 
+      final rawName = rom.name.trim();
+      final displayName =
+          (rawName.isEmpty || rom.missingFromFs || rawName == rom.fileName)
+              ? GameItem.cleanDisplayName(
+                  rawName.isNotEmpty ? rawName : rom.fileName)
+              : rawName;
+
       games.add(GameItem(
         filename: rom.fileName,
-        displayName: rom.name.isNotEmpty
-            ? rom.name
-            : GameItem.cleanDisplayName(rom.fileName),
+        displayName: displayName,
         url: downloadUrl,
         cachedCoverUrl: coverUrl,
         providerConfig: config,

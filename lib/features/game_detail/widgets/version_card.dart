@@ -109,6 +109,37 @@ class SingleVersionDisplay extends StatelessWidget {
                             label: metadata.fileType.toUpperCase(),
                             alpha: isFocused ? 0.5 : 0.3,
                           ),
+                          if (!isInstalled && variant.isMinervaCloud)
+                            Container(
+                              padding: const EdgeInsets.symmetric(
+                                horizontal: 5,
+                                vertical: 1.5,
+                              ),
+                              decoration: BoxDecoration(
+                                color: const Color(0xFF0284C7)
+                                    .withValues(alpha: 0.85),
+                                borderRadius: BorderRadius.circular(4),
+                              ),
+                              child: const Row(
+                                mainAxisSize: MainAxisSize.min,
+                                children: [
+                                  Icon(
+                                    Icons.cloud_download_outlined,
+                                    size: 10,
+                                    color: Colors.white,
+                                  ),
+                                  SizedBox(width: 3),
+                                  Text(
+                                    '雲端 BT',
+                                    style: TextStyle(
+                                      fontSize: 9,
+                                      fontWeight: FontWeight.w700,
+                                      color: Colors.white,
+                                    ),
+                                  ),
+                                ],
+                              ),
+                            ),
                           if (variant.providerConfig != null)
                             _TagPill(
                               label: variant.providerConfig!.shortLabel,
