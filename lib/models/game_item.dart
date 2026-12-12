@@ -47,6 +47,17 @@ class GameItem {
   /// True when this RomM item is a cloud-only Minerva BT entry (`missing_from_fs`).
   bool get isMinervaCloud => url.endsWith(minervaBtFragment);
 
+  /// Short source badge label for ready (non-BT) remote providers.
+  static String? remoteSourceBadgeLabel(ProviderConfig? config) {
+    if (config == null) return null;
+    return switch (config.type) {
+      ProviderType.romm => 'RomM',
+      ProviderType.smb => 'SMB',
+      ProviderType.ftp => 'FTP',
+      ProviderType.web => 'Web',
+    };
+  }
+
   GameItem copyWith({
     String? url,
     String? cachedCoverUrl,

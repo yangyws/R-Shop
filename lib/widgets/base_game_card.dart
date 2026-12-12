@@ -20,6 +20,7 @@ class BaseGameCard extends StatelessWidget {
   // Optional badges
   final bool isFavorite;
   final bool isCloudOnly;
+  final String? readySourceLabel;
   final String? systemLabel;
   final int variantCount;
   final String? providerLabel;
@@ -69,6 +70,7 @@ class BaseGameCard extends StatelessWidget {
     required this.isSelected,
     this.isFavorite = false,
     this.isCloudOnly = false,
+    this.readySourceLabel,
     required this.accentColor,
     required this.onTap,
     this.systemLabel,
@@ -154,11 +156,15 @@ class BaseGameCard extends StatelessWidget {
                       accentColor: accentColor,
                     ),
                   ),
-                // Top-left badges (system + installed / cloud BT)
-                if (systemLabel != null || isInstalled || isCloudOnly)
+                // Top-left badges (system + installed / remote source / cloud BT)
+                if (systemLabel != null ||
+                    isInstalled ||
+                    readySourceLabel != null ||
+                    isCloudOnly)
                   Positioned(
                     top: padding,
                     left: padding,
+                    right: padding + (rs.isSmall ? 24.0 : 32.0),
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
@@ -182,14 +188,34 @@ class BaseGameCard extends StatelessWidget {
                               ),
                             ),
                           ),
-                        if (isInstalled) ...[
+                        if (isInstalled ||
+                            readySourceLabel != null ||
+                            isCloudOnly) ...[
                           if (systemLabel != null)
                             SizedBox(height: rs.isSmall ? 2.0 : 3.0),
-                          _InstalledBadge(isSmall: rs.isSmall),
-                        ] else if (isCloudOnly) ...[
-                          if (systemLabel != null)
-                            SizedBox(height: rs.isSmall ? 2.0 : 3.0),
-                          _CloudBtBadge(isSmall: rs.isSmall),
+                          FittedBox(
+                            fit: BoxFit.scaleDown,
+                            alignment: Alignment.centerLeft,
+                            child: Row(
+                              mainAxisSize: MainAxisSize.min,
+                              children: [
+                                if (isInstalled)
+                                  _InstalledBadge(isSmall: rs.isSmall),
+                                if (isInstalled &&
+                                    (readySourceLabel != null || isCloudOnly))
+                                  SizedBox(width: rs.isSmall ? 2.5 : 3.5),
+                                if (readySourceLabel != null)
+                                  _ReadySourceBadge(
+                                    label: readySourceLabel!,
+                                    isSmall: rs.isSmall,
+                                  ),
+                                if (readySourceLabel != null && isCloudOnly)
+                                  SizedBox(width: rs.isSmall ? 2.5 : 3.5),
+                                if (isCloudOnly)
+                                  _CloudBtBadge(isSmall: rs.isSmall),
+                              ],
+                            ),
+                          ),
                         ],
                       ],
                     ),
@@ -704,6 +730,51 @@ class _DownloadRevealOverlay extends StatelessWidget {
           ],
         );
       },
+    );
+  }
+}
+
+class _ReadySourceBadge extends StatelessWidget {
+  final String label;
+  final bool isSmall;
+
+  const _ReadySourceBadge({required this.label, required this.isSmall});
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      padding: EdgeInsets.symmetric(
+        horizontal: isSmall ? 4.0 : 5.0,
+        vertical: isSmall ? 1.5 : 2.0,
+      ),
+      decoration: BoxDecoration(
+        color: const Color(0xFF0F766E).withValues(alpha: 0.92),
+        borderRadius: BorderRadius.circular(3),
+        border: Border.all(
+          color: Colors.tealAccent.withValues(alpha: 0.55),
+          width: 0.6,
+        ),
+      ),
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Icon(
+            Icons.dns_outlined,
+            size: isSmall ? 8.0 : 10.0,
+            color: Colors.white,
+          ),
+          SizedBox(width: isSmall ? 2.0 : 3.0),
+          Text(
+            label,
+            style: TextStyle(
+              fontSize: isSmall ? 6.0 : 7.5,
+              fontWeight: FontWeight.w800,
+              color: Colors.white,
+              letterSpacing: 0.3,
+            ),
+          ),
+        ],
+      ),
     );
   }
 }

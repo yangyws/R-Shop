@@ -109,7 +109,7 @@ class SingleVersionDisplay extends StatelessWidget {
                             label: metadata.fileType.toUpperCase(),
                             alpha: isFocused ? 0.5 : 0.3,
                           ),
-                          if (!isInstalled && variant.isMinervaCloud)
+                          if (variant.isMinervaCloud)
                             Container(
                               padding: const EdgeInsets.symmetric(
                                 horizontal: 5,
@@ -132,6 +132,41 @@ class SingleVersionDisplay extends StatelessWidget {
                                   Text(
                                     '雲端 BT',
                                     style: TextStyle(
+                                      fontSize: 9,
+                                      fontWeight: FontWeight.w700,
+                                      color: Colors.white,
+                                    ),
+                                  ),
+                                ],
+                              ),
+                            )
+                          else if (GameItem.remoteSourceBadgeLabel(
+                                variant.providerConfig) !=
+                              null)
+                            Container(
+                              padding: const EdgeInsets.symmetric(
+                                horizontal: 5,
+                                vertical: 1.5,
+                              ),
+                              decoration: BoxDecoration(
+                                color: const Color(0xFF0F766E)
+                                    .withValues(alpha: 0.85),
+                                borderRadius: BorderRadius.circular(4),
+                              ),
+                              child: Row(
+                                mainAxisSize: MainAxisSize.min,
+                                children: [
+                                  const Icon(
+                                    Icons.dns_outlined,
+                                    size: 10,
+                                    color: Colors.white,
+                                  ),
+                                  const SizedBox(width: 3),
+                                  Text(
+                                    GameItem.remoteSourceBadgeLabel(
+                                      variant.providerConfig,
+                                    )!,
+                                    style: const TextStyle(
                                       fontSize: 9,
                                       fontWeight: FontWeight.w700,
                                       color: Colors.white,
