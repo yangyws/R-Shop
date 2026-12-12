@@ -61,17 +61,25 @@ class HomeGridView extends ConsumerWidget {
             if (index == systems.length) {
               // Library item — sum all system counts
               int totalRemote = 0;
+              int totalCloudBt = 0;
               int totalLocal = 0;
               if (sourceCounts != null) {
                 for (final c in sourceCounts.values) {
                   totalRemote += c.remote;
+                  totalCloudBt += c.cloudBt;
                   totalLocal += c.local;
                 }
               }
               return RepaintBoundary(
                 key: itemKeys[index],
-                child: _buildLibraryItem(context, isSelected, index,
-                    totalRemote: totalRemote, totalLocal: totalLocal),
+                child: _buildLibraryItem(
+                  context,
+                  isSelected,
+                  index,
+                  totalRemote: totalRemote,
+                  totalCloudBt: totalCloudBt,
+                  totalLocal: totalLocal,
+                ),
               );
             }
             final system = systems[index];
@@ -87,7 +95,9 @@ class HomeGridView extends ConsumerWidget {
   }
 
   Widget _buildLibraryItem(BuildContext context, bool isSelected, int index,
-      {required int totalRemote, required int totalLocal}) {
+      {required int totalRemote,
+      required int totalCloudBt,
+      required int totalLocal}) {
     const accentColor = Colors.cyanAccent;
     final selectedScale = rs.isSmall ? 1.08 : 1.1;
     final borderSelected = rs.isSmall ? 2.0 : 3.0;
@@ -194,7 +204,7 @@ class HomeGridView extends ConsumerWidget {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       mainAxisSize: MainAxisSize.min,
                       children: [
-                        if (totalRemote > 0 || totalLocal > 0)
+                        if (totalRemote > 0 || totalCloudBt > 0 || totalLocal > 0)
                           Padding(
                             padding: const EdgeInsets.only(bottom: 4),
                             child: FittedBox(
@@ -204,12 +214,20 @@ class HomeGridView extends ConsumerWidget {
                                 mainAxisSize: MainAxisSize.min,
                                 children: [
                                   if (totalRemote > 0) _GridCountPill(
-                                    icon: Icons.cloud_outlined,
+                                    icon: Icons.dns_outlined,
                                     count: totalRemote,
                                     color: accentColor,
                                     isSmall: rs.isSmall,
                                   ),
-                                  if (totalRemote > 0 && totalLocal > 0)
+                                  if (totalRemote > 0 && (totalCloudBt > 0 || totalLocal > 0))
+                                    const SizedBox(width: 4),
+                                  if (totalCloudBt > 0) _GridCountPill(
+                                    icon: Icons.cloud_download_outlined,
+                                    count: totalCloudBt,
+                                    color: Colors.lightBlueAccent,
+                                    isSmall: rs.isSmall,
+                                  ),
+                                  if (totalCloudBt > 0 && totalLocal > 0)
                                     const SizedBox(width: 4),
                                   if (totalLocal > 0) _GridCountPill(
                                     icon: Icons.folder_outlined,
@@ -276,7 +294,7 @@ class HomeGridView extends ConsumerWidget {
   }
 
   Widget _buildGridItem(BuildContext context, SystemModel system, bool isSelected, int index,
-      ({int remote, int local})? counts) {
+      ({int remote, int cloudBt, int local})? counts) {
     final accentColor = system.accentColor;
     final selectedScale = rs.isSmall ? 1.08 : 1.1;
     final borderSelected = rs.isSmall ? 2.0 : 3.0;
@@ -373,7 +391,7 @@ class HomeGridView extends ConsumerWidget {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       mainAxisSize: MainAxisSize.min,
                       children: [
-                        if (counts != null && (counts.remote > 0 || counts.local > 0))
+                        if (counts != null && (counts.remote > 0 || counts.cloudBt > 0 || counts.local > 0))
                           Padding(
                             padding: const EdgeInsets.only(bottom: 4),
                             child: FittedBox(
@@ -383,12 +401,20 @@ class HomeGridView extends ConsumerWidget {
                                 mainAxisSize: MainAxisSize.min,
                                 children: [
                                   if (counts.remote > 0) _GridCountPill(
-                                    icon: Icons.cloud_outlined,
+                                    icon: Icons.dns_outlined,
                                     count: counts.remote,
                                     color: system.textAccentColor,
                                     isSmall: rs.isSmall,
                                   ),
-                                  if (counts.remote > 0 && counts.local > 0)
+                                  if (counts.remote > 0 && (counts.cloudBt > 0 || counts.local > 0))
+                                    const SizedBox(width: 4),
+                                  if (counts.cloudBt > 0) _GridCountPill(
+                                    icon: Icons.cloud_download_outlined,
+                                    count: counts.cloudBt,
+                                    color: Colors.lightBlueAccent,
+                                    isSmall: rs.isSmall,
+                                  ),
+                                  if (counts.cloudBt > 0 && counts.local > 0)
                                     const SizedBox(width: 4),
                                   if (counts.local > 0) _GridCountPill(
                                     icon: Icons.folder_outlined,

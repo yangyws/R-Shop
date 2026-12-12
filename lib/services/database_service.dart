@@ -415,6 +415,27 @@ class DatabaseService {
     };
   }
 
+  /// Returns RomM/NAS remote counts and Minerva cloud-only BT counts per system slug.
+  Future<Map<String, ({int remote, int cloudBt})>>
+      getRemoteAndCloudGameCountsPerSystem() async {
+    final db = await database;
+    final rows = await db.rawQuery('''
+      SELECT systemSlug,
+             SUM(CASE WHEN url LIKE '%#minerva_bt' THEN 0 ELSE 1 END) AS remote_count,
+             SUM(CASE WHEN url LIKE '%#minerva_bt' THEN 1 ELSE 0 END) AS cloud_bt_count
+      FROM $_tableName
+      WHERE provider_config IS NOT NULL
+      GROUP BY systemSlug
+    ''');
+    return {
+      for (final row in rows)
+        row['systemSlug'] as String: (
+          remote: (row['remote_count'] as int?) ?? 0,
+          cloudBt: (row['cloud_bt_count'] as int?) ?? 0,
+        ),
+    };
+  }
+
   Future<void> updateGameCover(String filename, String coverUrl) async {
     final db = await database;
     await db.update(

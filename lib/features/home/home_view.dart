@@ -718,25 +718,37 @@ class _HomeViewState extends ConsumerState<HomeView>
     return countsAsync.when(
       data: (counts) {
         final c = counts[system.id];
-        if (c == null || (c.remote == 0 && c.local == 0)) return const SizedBox.shrink();
+        if (c == null || (c.remote == 0 && c.cloudBt == 0 && c.local == 0)) {
+          return const SizedBox.shrink();
+        }
         return Padding(
           padding: const EdgeInsets.only(bottom: 8),
-          child: Row(
-            mainAxisAlignment: MainAxisAlignment.center,
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              if (c.remote > 0) _GameCountPill(
-                icon: Icons.cloud_outlined,
-                count: c.remote,
-                color: system.accentColor.forText,
-              ),
-              if (c.remote > 0 && c.local > 0) const SizedBox(width: 6),
-              if (c.local > 0) _GameCountPill(
-                icon: Icons.folder_outlined,
-                count: c.local,
-                color: system.accentColor.forText,
-              ),
-            ],
+          child: FittedBox(
+            fit: BoxFit.scaleDown,
+            child: Row(
+              mainAxisAlignment: MainAxisAlignment.center,
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                if (c.remote > 0) _GameCountPill(
+                  icon: Icons.dns_outlined,
+                  count: c.remote,
+                  color: system.accentColor.forText,
+                ),
+                if (c.remote > 0 && (c.cloudBt > 0 || c.local > 0))
+                  const SizedBox(width: 6),
+                if (c.cloudBt > 0) _GameCountPill(
+                  icon: Icons.cloud_download_outlined,
+                  count: c.cloudBt,
+                  color: Colors.lightBlueAccent,
+                ),
+                if (c.cloudBt > 0 && c.local > 0) const SizedBox(width: 6),
+                if (c.local > 0) _GameCountPill(
+                  icon: Icons.folder_outlined,
+                  count: c.local,
+                  color: system.accentColor.forText,
+                ),
+              ],
+            ),
           ),
         );
       },
@@ -750,30 +762,44 @@ class _HomeViewState extends ConsumerState<HomeView>
     return countsAsync.when(
       data: (counts) {
         int totalRemote = 0;
+        int totalCloudBt = 0;
         int totalLocal = 0;
         for (final c in counts.values) {
           totalRemote += c.remote;
+          totalCloudBt += c.cloudBt;
           totalLocal += c.local;
         }
-        if (totalRemote == 0 && totalLocal == 0) return const SizedBox.shrink();
+        if (totalRemote == 0 && totalCloudBt == 0 && totalLocal == 0) {
+          return const SizedBox.shrink();
+        }
         return Padding(
           padding: const EdgeInsets.only(bottom: 8),
-          child: Row(
-            mainAxisAlignment: MainAxisAlignment.center,
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              if (totalRemote > 0) _GameCountPill(
-                icon: Icons.cloud_outlined,
-                count: totalRemote,
-                color: Colors.cyanAccent,
-              ),
-              if (totalRemote > 0 && totalLocal > 0) const SizedBox(width: 6),
-              if (totalLocal > 0) _GameCountPill(
-                icon: Icons.folder_outlined,
-                count: totalLocal,
-                color: Colors.cyanAccent,
-              ),
-            ],
+          child: FittedBox(
+            fit: BoxFit.scaleDown,
+            child: Row(
+              mainAxisAlignment: MainAxisAlignment.center,
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                if (totalRemote > 0) _GameCountPill(
+                  icon: Icons.dns_outlined,
+                  count: totalRemote,
+                  color: Colors.cyanAccent,
+                ),
+                if (totalRemote > 0 && (totalCloudBt > 0 || totalLocal > 0))
+                  const SizedBox(width: 6),
+                if (totalCloudBt > 0) _GameCountPill(
+                  icon: Icons.cloud_download_outlined,
+                  count: totalCloudBt,
+                  color: Colors.lightBlueAccent,
+                ),
+                if (totalCloudBt > 0 && totalLocal > 0) const SizedBox(width: 6),
+                if (totalLocal > 0) _GameCountPill(
+                  icon: Icons.folder_outlined,
+                  count: totalLocal,
+                  color: Colors.cyanAccent,
+                ),
+              ],
+            ),
           ),
         );
       },

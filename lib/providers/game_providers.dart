@@ -88,16 +88,15 @@ final visibleSystemsProvider = FutureProvider<List<SystemModel>>((ref) async {
 // Game metadata (RomM / IGDB)
 // ---------------------------------------------------------------------------
 
-/// Batch query returning remote and local game counts for every system slug.
-/// Remote = DB count (games with a provider_config).
-/// Local = filesystem count of ROM files in each system's targetFolder.
+/// Batch query returning remote (RomM/NAS), cloud BT (Minerva), and local
+/// (on-device) game counts for every system slug.
 final systemSourceCountsProvider =
-    FutureProvider<Map<String, ({int remote, int local})>>((ref) async {
+    FutureProvider<Map<String, ({int remote, int cloudBt, int local})>>((ref) async {
   // Re-fetch after each system completes sync (not just on isSyncing transition)
   ref.watch(librarySyncServiceProvider.select((s) => s.completedSystems));
   ref.watch(gameDbChangedProvider);
   final db = ref.read(libraryDbProvider);
-  final remoteCounts = await db.getRemoteGameCountsPerSystem();
+  final remoteCounts = await db.getRemoteAndCloudGameCountsPerSystem();
   final installed = await ref.watch(installedFilesProvider.future);
 
   final archiveExts = SystemModel.archiveExtensions
@@ -116,7 +115,8 @@ final systemSourceCountsProvider =
   return {
     for (final id in systemIds)
       id: (
-        remote: remoteCounts[id] ?? 0,
+        remote: remoteCounts[id]?.remote ?? 0,
+        cloudBt: remoteCounts[id]?.cloudBt ?? 0,
         local: _countRomFiles(installed.bySystem[id], extsBySystem[id]),
       ),
   };
