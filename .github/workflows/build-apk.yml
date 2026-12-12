@@ -41,20 +41,26 @@ jobs:
       - name: Build release APK
         run: flutter build apk --release
 
+      - name: Extract app version
+        id: version
+        run: |
+          VERSION=$(grep '^version:' pubspec.yaml | awk '{print $2}' | cut -d'+' -f1)
+          echo "app_version=$VERSION" >> "$GITHUB_OUTPUT"
+
       - name: Rename APK artifact
         run: |
           mkdir -p dist
-          cp build/app/outputs/flutter-apk/app-release.apk dist/R-Shop-zh-release.apk
+          cp build/app/outputs/flutter-apk/app-release.apk "dist/R-Shop-v${{ steps.version.outputs.app_version }}-zh.apk"
 
       - name: Upload APK artifact
         uses: actions/upload-artifact@v4
         with:
-          name: R-Shop-zh-release-apk
-          path: dist/R-Shop-zh-release.apk
+          name: R-Shop-v${{ steps.version.outputs.app_version }}-zh-apk
+          path: dist/R-Shop-v${{ steps.version.outputs.app_version }}-zh.apk
           retention-days: 30
 
       - name: Create GitHub Release on tag
         if: startsWith(github.ref, 'refs/tags/')
         uses: softprops/action-gh-release@v2
         with:
-          files: dist/R-Shop-zh-release.apk
+          files: dist/R-Shop-v${{ steps.version.outputs.app_version }}-zh.apk
