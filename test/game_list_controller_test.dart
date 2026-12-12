@@ -624,8 +624,9 @@ void main() {
         databaseService: db,
         storage: storage,
       );
-      await Future.delayed(Duration.zero);
-      await Future.delayed(Duration.zero);
+      for (var i = 0; i < 20 && c.state.activeFilters.selectedRegions.isEmpty; i++) {
+        await Future.delayed(const Duration(milliseconds: 10));
+      }
 
       expect(c.state.activeFilters.selectedRegions, contains('USA'));
       // USA filter active → only Mario (USA) passes, Zelda (Europe) filtered out
@@ -659,8 +660,9 @@ void main() {
         databaseService: db,
         storage: storage,
       );
-      await Future.delayed(Duration.zero);
-      await Future.delayed(Duration.zero);
+      for (var i = 0; i < 20 && c.state.activeFilters.selectedRegions.isEmpty; i++) {
+        await Future.delayed(const Duration(milliseconds: 10));
+      }
 
       // Should not crash, filters should be empty
       expect(c.state.activeFilters.isEmpty, true);
@@ -679,8 +681,9 @@ void main() {
         unifiedService: service,
         databaseService: db,
       );
-      await Future.delayed(Duration.zero);
-      await Future.delayed(Duration.zero);
+      for (var i = 0; i < 20 && c.state.activeFilters.selectedRegions.isEmpty; i++) {
+        await Future.delayed(const Duration(milliseconds: 10));
+      }
 
       // Should not crash even without storage
       c.toggleRegionFilter('USA');
@@ -701,8 +704,9 @@ void main() {
         databaseService: db,
         storage: storage,
       );
-      await Future.delayed(Duration.zero);
-      await Future.delayed(Duration.zero);
+      for (var i = 0; i < 20 && c.state.activeFilters.selectedRegions.isEmpty; i++) {
+        await Future.delayed(const Duration(milliseconds: 10));
+      }
 
       expect(c.state.isLocalOnly, true);
       // Non-existent folder → empty games
