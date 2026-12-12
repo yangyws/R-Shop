@@ -21,6 +21,7 @@ class DownloadItemCard extends StatelessWidget {
   final bool isHovered;
   final bool isMinervaPaused;
   final VoidCallback? onTogglePause;
+  final VoidCallback? onLongPress;
 
   const DownloadItemCard({
     super.key,
@@ -32,6 +33,7 @@ class DownloadItemCard extends StatelessWidget {
     this.isHovered = false,
     this.isMinervaPaused = false,
     this.onTogglePause,
+    this.onLongPress,
   });
 
   @override
@@ -49,6 +51,7 @@ class DownloadItemCard extends StatelessWidget {
       onExit: (_) => onHover(false),
       child: GestureDetector(
         onTap: onTap,
+        onLongPress: onLongPress,
         child: AnimatedContainer(
           duration: const Duration(milliseconds: 200),
           curve: Curves.easeOutCubic,

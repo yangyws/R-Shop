@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:math';
 
 import 'package:flutter/material.dart';
@@ -415,8 +416,13 @@ class _DownloadModalState extends ConsumerState<_DownloadModal>
     });
   }
 
+  Timer? _aLongPressTimer;
+  bool _aLongPressHandled = false;
+  DownloadItem? _aPendingItem;
+
   @override
   void dispose() {
+    _aLongPressTimer?.cancel();
     _modalFocusNode.dispose();
     _panelController.dispose();
     _staggerController.dispose();
@@ -480,11 +486,29 @@ class _DownloadModalState extends ConsumerState<_DownloadModal>
   }
 
   KeyEventResult _handleKeyEvent(FocusNode node, KeyEvent event) {
-    if (event is! KeyDownEvent && event is! KeyRepeatEvent) {
+    final key = event.logicalKey;
+    final isConfirmKey = key == LogicalKeyboardKey.gameButtonA ||
+        key == LogicalKeyboardKey.enter ||
+        key == LogicalKeyboardKey.space;
+
+    if (event is KeyUpEvent && isConfirmKey) {
+      if (_aPendingItem != null) {
+        final item = _aPendingItem!;
+        _aLongPressTimer?.cancel();
+        _aLongPressTimer = null;
+        _aPendingItem = null;
+        if (!_aLongPressHandled) {
+          _performAction(item);
+        }
+        _aLongPressHandled = false;
+        return KeyEventResult.handled;
+      }
       return KeyEventResult.ignored;
     }
 
-    final key = event.logicalKey;
+    if (event is! KeyDownEvent && event is! KeyRepeatEvent) {
+      return KeyEventResult.ignored;
+    }
 
     if (key == LogicalKeyboardKey.gameButtonB ||
         key == LogicalKeyboardKey.escape ||
@@ -494,15 +518,28 @@ class _DownloadModalState extends ConsumerState<_DownloadModal>
       return KeyEventResult.handled;
     }
 
-    if (key == LogicalKeyboardKey.gameButtonA ||
-        key == LogicalKeyboardKey.enter ||
-        key == LogicalKeyboardKey.space) {
+    if (isConfirmKey) {
+      if (event is KeyRepeatEvent) return KeyEventResult.handled;
       if (!_debouncer.canPerformAction()) return KeyEventResult.handled;
       final items = _allItems;
       final targetId = _hoveredItemId ?? _focusedItemId;
       final targetIdx = _indexOfId(targetId, items);
       if (targetIdx >= 0) {
-        _performAction(items[targetIdx]);
+        final target = items[targetIdx];
+        final qm = ref.read(downloadQueueManagerProvider);
+        if (target.isActive && qm.isMinervaBtActive(target.id)) {
+          _aLongPressTimer?.cancel();
+          _aLongPressHandled = false;
+          _aPendingItem = target;
+          _aLongPressTimer = Timer(const Duration(milliseconds: 600), () {
+            if (!mounted) return;
+            _aLongPressHandled = true;
+            _aPendingItem = null;
+            ref.read(downloadQueueManagerProvider).cancelDownload(target.id);
+          });
+        } else {
+          _performAction(target);
+        }
       }
       return KeyEventResult.handled;
     }
@@ -597,15 +634,22 @@ class _DownloadModalState extends ConsumerState<_DownloadModal>
     final hasFinished = items.any((i) => i.isFinished);
 
     final l = L.of(context);
+    final qm = ref.watch(downloadQueueManagerProvider);
     final HudAction? aAction;
     if (targetItem != null) {
-      final label = targetItem.isActive
-          ? l.downloads_actionCancel
-          : targetItem.isFailed
-              ? l.downloads_actionRetry
-              : targetItem.status == DownloadStatus.queued
-                  ? l.downloads_actionRemove
-                  : l.downloads_actionClear;
+      final isBtActive =
+          targetItem.isActive && qm.isMinervaBtActive(targetItem.id);
+      final label = isBtActive
+          ? (qm.isMinervaBtPaused(targetItem.id)
+              ? '繼續 / 長按取消'
+              : '暫停 / 長按取消')
+          : targetItem.isActive
+              ? l.downloads_actionCancel
+              : targetItem.isFailed
+                  ? l.downloads_actionRetry
+                  : targetItem.status == DownloadStatus.queued
+                      ? l.downloads_actionRemove
+                      : l.downloads_actionClear;
       aAction = HudAction(label, onTap: () => _performAction(targetItem));
     } else {
       aAction = null;
@@ -853,6 +897,8 @@ class _DownloadModalState extends ConsumerState<_DownloadModal>
             onTogglePause:
                 isBtActive ? () => qm.toggleMinervaPause(item.id) : null,
             onTap: () => _performAction(item),
+            onLongPress:
+                isBtActive ? () => qm.cancelDownload(item.id) : null,
             onHover: (isHovering) {
               setState(() => _hoveredItemId = isHovering ? item.id : null);
               WidgetsBinding.instance.addPostFrameCallback((_) {
@@ -867,7 +913,12 @@ class _DownloadModalState extends ConsumerState<_DownloadModal>
 
   void _performAction(DownloadItem item) {
     if (item.isActive) {
-      ref.read(downloadQueueManagerProvider).cancelDownload(item.id);
+      final qm = ref.read(downloadQueueManagerProvider);
+      if (qm.isMinervaBtActive(item.id)) {
+        qm.toggleMinervaPause(item.id);
+      } else {
+        qm.cancelDownload(item.id);
+      }
     } else if (item.isFailed) {
       ref.read(downloadQueueManagerProvider).retryDownload(item.id);
     } else if (item.status == DownloadStatus.queued) {
