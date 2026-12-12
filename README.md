@@ -1,5 +1,7 @@
 # 🎮 R-Shop
 
+> **Language / 語言：** [English](README.md) | [繁體中文](README.zh-TW.md)
+
 **The fastest way to turn your retro library into a console-like experience on Android.**
 
 R-Shop is a controller-first game manager for Android handhelds and TVs. Connect your local folders, RomM server, or network shares, and browse your collection through a polished UI that feels closer to an eShop than a file browser.
