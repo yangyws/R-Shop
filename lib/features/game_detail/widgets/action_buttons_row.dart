@@ -37,6 +37,9 @@ class ActionButtonsRow extends StatelessWidget {
   /// Download progress (0.0–1.0) when [downloadButtonState] is [DownloadButtonState.downloading].
   final double downloadProgress;
 
+  /// True when the selected RomM variant is a cloud-only Minerva BT entry.
+  final bool isCloudBt;
+
   /// Renders only the primary action button (Download/Delete/Manage).
   const ActionButtonsRow.primaryOnly({
     super.key,
@@ -47,6 +50,7 @@ class ActionButtonsRow extends StatelessWidget {
     required this.hintText,
     this.isSectionFocused = false,
     this.downloadProgress = 0.0,
+    this.isCloudBt = false,
   })  : _mode = _Mode.primary,
         isFavorite = null,
         isShareEnabled = null,
@@ -76,7 +80,8 @@ class ActionButtonsRow extends StatelessWidget {
         variantCount = null,
         onPrimaryAction = null,
         hintText = null,
-        downloadProgress = 0.0;
+        downloadProgress = 0.0,
+        isCloudBt = false;
 
   @override
   Widget build(BuildContext context) {
@@ -99,6 +104,7 @@ class ActionButtonsRow extends StatelessWidget {
           isFocused: isSectionFocused,
           onTap: onPrimaryAction,
           progress: downloadProgress,
+          isCloudBt: isCloudBt,
         ),
         if (hintText != null && hintText!.isNotEmpty) ...[
           SizedBox(height: rs.spacing.xs),
@@ -175,6 +181,7 @@ class _PrimaryActionButton extends StatelessWidget {
   final bool isFocused;
   final VoidCallback? onTap;
   final double progress;
+  final bool isCloudBt;
 
   const _PrimaryActionButton({
     required this.state,
@@ -183,6 +190,7 @@ class _PrimaryActionButton extends StatelessWidget {
     required this.isFocused,
     this.onTap,
     this.progress = 0.0,
+    this.isCloudBt = false,
   });
 
   @override
@@ -200,11 +208,20 @@ class _PrimaryActionButton extends StatelessWidget {
 
     switch (state) {
       case DownloadButtonState.download:
-        bgColor = accentColor.withValues(alpha: isFocused ? 0.25 : 0.15);
-        borderColor = accentColor.withValues(alpha: isFocused ? 0.7 : 0.4);
-        textColor = accentColor.forText;
-        icon = Icons.download_rounded;
-        label = isMulti ? l.gameDetail_manageFiles : l.gameDetail_download;
+        if (isCloudBt) {
+          const btColor = Colors.lightBlueAccent;
+          bgColor = btColor.withValues(alpha: isFocused ? 0.25 : 0.15);
+          borderColor = btColor.withValues(alpha: isFocused ? 0.8 : 0.45);
+          textColor = btColor;
+          icon = Icons.cloud_download_rounded;
+          label = isMulti ? '雲端 BT（選擇版本）' : '雲端 BT 下載';
+        } else {
+          bgColor = accentColor.withValues(alpha: isFocused ? 0.25 : 0.15);
+          borderColor = accentColor.withValues(alpha: isFocused ? 0.7 : 0.4);
+          textColor = accentColor.forText;
+          icon = Icons.download_rounded;
+          label = isMulti ? l.gameDetail_manageFiles : l.gameDetail_download;
+        }
         showProgressFill = false;
       case DownloadButtonState.adding:
         bgColor = accentColor.withValues(alpha: 0.1);

@@ -19,6 +19,7 @@ class BaseGameCard extends StatelessWidget {
 
   // Optional badges
   final bool isFavorite;
+  final bool isCloudOnly;
   final String? systemLabel;
   final int variantCount;
   final String? providerLabel;
@@ -67,6 +68,7 @@ class BaseGameCard extends StatelessWidget {
     required this.isInstalled,
     required this.isSelected,
     this.isFavorite = false,
+    this.isCloudOnly = false,
     required this.accentColor,
     required this.onTap,
     this.systemLabel,
@@ -152,8 +154,8 @@ class BaseGameCard extends StatelessWidget {
                       accentColor: accentColor,
                     ),
                   ),
-                // Top-left badges (system + installed)
-                if (systemLabel != null || isInstalled)
+                // Top-left badges (system + installed / cloud BT)
+                if (systemLabel != null || isInstalled || isCloudOnly)
                   Positioned(
                     top: padding,
                     left: padding,
@@ -184,6 +186,10 @@ class BaseGameCard extends StatelessWidget {
                           if (systemLabel != null)
                             SizedBox(height: rs.isSmall ? 2.0 : 3.0),
                           _InstalledBadge(isSmall: rs.isSmall),
+                        ] else if (isCloudOnly) ...[
+                          if (systemLabel != null)
+                            SizedBox(height: rs.isSmall ? 2.0 : 3.0),
+                          _CloudBtBadge(isSmall: rs.isSmall),
                         ],
                       ],
                     ),
@@ -698,6 +704,50 @@ class _DownloadRevealOverlay extends StatelessWidget {
           ],
         );
       },
+    );
+  }
+}
+
+class _CloudBtBadge extends StatelessWidget {
+  final bool isSmall;
+
+  const _CloudBtBadge({required this.isSmall});
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      padding: EdgeInsets.symmetric(
+        horizontal: isSmall ? 4.0 : 5.0,
+        vertical: isSmall ? 1.5 : 2.0,
+      ),
+      decoration: BoxDecoration(
+        color: const Color(0xFF0284C7).withValues(alpha: 0.92),
+        borderRadius: BorderRadius.circular(3),
+        border: Border.all(
+          color: Colors.lightBlueAccent.withValues(alpha: 0.6),
+          width: 0.6,
+        ),
+      ),
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Icon(
+            Icons.cloud_download_outlined,
+            size: isSmall ? 8.0 : 10.0,
+            color: Colors.white,
+          ),
+          SizedBox(width: isSmall ? 2.0 : 3.0),
+          Text(
+            'BT',
+            style: TextStyle(
+              fontSize: isSmall ? 6.0 : 7.5,
+              fontWeight: FontWeight.w800,
+              color: Colors.white,
+              letterSpacing: 0.4,
+            ),
+          ),
+        ],
+      ),
     );
   }
 }

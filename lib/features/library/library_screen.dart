@@ -1343,6 +1343,7 @@ class _LibraryScreenState extends ConsumerState<LibraryScreen>
               memCacheWidth: optimalCacheWidth,
               scrollSuppression: _scrollSuppression,
               isInstalled: isInstalled,
+              isCloudOnly: !isInstalled && entry.url.endsWith(GameItem.minervaBtFragment),
               isSelected: isSelected,
               isFavorite: isFavorite,
               raAchievementCount: raMatch?.achievementCount,

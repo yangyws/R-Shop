@@ -374,13 +374,38 @@ class DownloadService {
     final client = _httpClient;
     if (client == null) throw StateError('DownloadService has been disposed');
 
+    final isMinervaTagged = handle.url.endsWith(GameItem.minervaBtFragment);
+    final cleanUrl = isMinervaTagged
+        ? handle.url.substring(0, handle.url.length - GameItem.minervaBtFragment.length)
+        : handle.url;
+
+    if (isMinervaTagged && depth == 0) {
+      final match = _rommContentUrlRe.firstMatch(cleanUrl);
+      if (match != null) {
+        final triggered = await _triggerAndWaitForMinervaBt(
+          match.group(1)!,
+          int.parse(match.group(2)!),
+          handle.headers,
+        );
+        if (_isCancelled) return;
+        if (triggered) {
+          return _downloadHttp(
+            HttpDownloadHandle(url: cleanUrl, headers: handle.headers),
+            tempFile,
+            depth: depth + 1,
+            quickConnect: quickConnect,
+          );
+        }
+      }
+    }
+
     // Check for existing partial download (resume support)
     int existingBytes = 0;
     if (await tempFile.exists()) {
       existingBytes = await tempFile.length();
     }
 
-    final uri = Uri.parse(handle.url);
+    final uri = Uri.parse(cleanUrl);
     final request = await client.openUrl('GET', uri);
 
     request.headers.set('User-Agent',
@@ -442,7 +467,7 @@ class DownloadService {
         await response.drain<void>();
       }
       if (response.statusCode == 404 && depth == 0) {
-        final match = _rommContentUrlRe.firstMatch(handle.url);
+        final match = _rommContentUrlRe.firstMatch(cleanUrl);
         if (match != null) {
           final triggered = await _triggerAndWaitForMinervaBt(
             match.group(1)!,
@@ -452,7 +477,7 @@ class DownloadService {
           if (triggered) {
             if (_isCancelled) return;
             return _downloadHttp(
-              handle,
+              HttpDownloadHandle(url: cleanUrl, headers: handle.headers),
               tempFile,
               depth: depth + 1,
               quickConnect: quickConnect,

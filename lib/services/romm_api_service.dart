@@ -86,6 +86,7 @@ class RommRom {
   final String? ageRatings;
   final int? fileSizeBytes;
   final List<RommSibling> siblings;
+  final bool missingFromFs;
 
   const RommRom({
     required this.id,
@@ -109,6 +110,7 @@ class RommRom {
     this.ageRatings,
     this.fileSizeBytes,
     this.siblings = const [],
+    this.missingFromFs = false,
   });
 
   factory RommRom.fromJson(Map<String, dynamic> json) {
@@ -206,6 +208,7 @@ class RommRom {
       ageRatings: parsedAgeRatings,
       fileSizeBytes: fileSize,
       siblings: parsedSiblings,
+      missingFromFs: json['missing_from_fs'] as bool? ?? false,
     );
   }
 
@@ -422,7 +425,8 @@ class RommApiService {
   String buildRomDownloadUrl(String baseUrl, RommRom rom) {
     final base = effectiveUrl(_normalizeBaseUrl(baseUrl));
     final encodedFileName = Uri.encodeComponent(rom.fileName);
-    return '$base/api/roms/${rom.id}/content/$encodedFileName';
+    final suffix = rom.missingFromFs ? '#minerva_bt' : '';
+    return '$base/api/roms/${rom.id}/content/$encodedFileName$suffix';
   }
 
   String? buildCoverUrl(String baseUrl, RommRom rom) {

@@ -22,6 +22,8 @@ class AlternativeSource {
 }
 
 class GameItem {
+  static const String minervaBtFragment = '#minerva_bt';
+
   final String filename;
   final String displayName;
   final String url;
@@ -41,6 +43,9 @@ class GameItem {
     this.isFolder = false,
     this.alternativeSources = const [],
   });
+
+  /// True when this RomM item is a cloud-only Minerva BT entry (`missing_from_fs`).
+  bool get isMinervaCloud => url.endsWith(minervaBtFragment);
 
   GameItem copyWith({
     String? url,

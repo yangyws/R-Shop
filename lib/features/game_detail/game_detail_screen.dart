@@ -1318,13 +1318,17 @@ class _GameDetailScreenState extends ConsumerState<GameDetailScreen>
       }
     }
 
+    final isCloudBt =
+        !state.isVariantInstalled && controller.selectedVariant.isMinervaCloud;
+
     return ActionButtonsRow.primaryOnly(
       accentColor: widget.system.textAccentColor,
       downloadButtonState: buttonState,
       downloadProgress: progress,
+      isCloudBt: isCloudBt,
       variantCount: isMultiRom ? widget.variants.length : null,
       onPrimaryAction: controller.performAction,
-      hintText: _getButtonHintText(state, isMultiRom),
+      hintText: _getButtonHintText(state, isMultiRom, isCloudBt: isCloudBt),
       isSectionFocused: isFocused,
     );
   }
@@ -1378,11 +1382,16 @@ class _GameDetailScreenState extends ConsumerState<GameDetailScreen>
     return DownloadButtonState.download;
   }
 
-  String _getButtonHintText(GameDetailState state, bool isMultiRom) {
+  String _getButtonHintText(
+    GameDetailState state,
+    bool isMultiRom, {
+    bool isCloudBt = false,
+  }) {
     final l = L.of(context);
     if (state.isAddingToQueue) return '';
     if (isMultiRom) return l.gameDetail_pressAPickVersion;
     if (state.isVariantInstalled) return l.gameDetail_pressAManage;
+    if (isCloudBt) return '按 [A] 透過 NAS BT 下載並同步至本機';
     return l.gameDetail_pressADownload;
   }
 }

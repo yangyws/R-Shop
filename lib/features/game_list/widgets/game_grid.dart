@@ -278,6 +278,7 @@ class _GameGridState extends ConsumerState<GameGrid> {
           cachedUrl: cachedUrl,
           variantCount: variants.length,
           isInstalled: isInstalled,
+          isCloudOnly: !isInstalled && variants.every((v) => v.isMinervaCloud),
           isSelected: isSelected,
           isFavorite: isFavorite,
           accentColor: widget.system.accentColor,
