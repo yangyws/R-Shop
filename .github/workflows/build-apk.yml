@@ -39,7 +39,7 @@ jobs:
         run: flutter test
 
       - name: Build release APK
-        run: flutter build apk --release --android-skip-build-dependency-validation
+        run: flutter build apk --release
 
       - name: Extract app version
         id: version
