@@ -36,7 +36,7 @@ R-Shop 是一款專為遊戲控制器優先設計的 Android 復古遊戲管理�
 
 本分支同步自上游 `AverageConsumer/R-Shop`（`1.8.0`，已內建繁體中文介面與多端點備援網址），並額外加入以下實用修正與整合：
 
-- **RomM Minerva BT 按需下載整合（搭配 [yangyws/romm-custom](https://github.com/yangyws/romm-custom)）**：當 RomM 遊戲尚未落地至 NAS 本機（`missing_from_fs: true`）時，卡片與版本清單會顯示藍色 `☁ BT` 徽章，首頁也會獨立統計「RomM 本地／雲端 BT／掌機本地」三種數量；點擊下載自動透過 `/api/minerva/download-rom/{id}` 觸發 NAS Aria2 BT 下載，支援於 App 內即時顯示進度、暫停／繼續／取消，完成後自動接續下載至掌機。
+- **RomM Minerva BT 按需下載整合（搭配 [yangyws/romm-minerva-bt](https://github.com/yangyws/romm-minerva-bt)）**：當 RomM 遊戲尚未落地至 NAS 本機（`missing_from_fs: true`）時，卡片與版本清單會顯示藍色 `☁ BT` 徽章，首頁也會獨立統計「RomM 本地／雲端 BT／掌機本地」三種數量；點擊下載自動透過 `/api/minerva/download-rom/{id}` 觸發 NAS Aria2 BT 下載，支援於 App 內即時顯示進度、暫停／繼續／取消，完成後自動接續下載至掌機。
 - **首頁網格卡片數量標籤溢位修正**：為卡片數量膠囊加上 `FittedBox(fit: BoxFit.scaleDown)`，避免縮小格線或遊戲數量達數萬款時文字超出邊框。
 - **Flutter `3.50.1` 與 GitHub Actions 自動建置**：更新 Gradle `9.5.0` / AGP `9.3.1` / `intl` 相容性設定，每次推送至 `main-zh` 自動跑完測試、編譯 Release APK（`R-Shop-1.8.0-zh.apk`）並發佈至 [GitHub Releases](https://github.com/yangyws/R-Shop/releases)。
 
