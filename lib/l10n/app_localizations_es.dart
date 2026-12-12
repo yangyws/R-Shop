@@ -69,6 +69,9 @@ class LEs extends L {
   String get common_favorite => 'Favorito';
 
   @override
+  String get common_share => 'Compartir';
+
+  @override
   String get common_unfavorite => 'Quitar favorito';
 
   @override
@@ -250,6 +253,13 @@ class LEs extends L {
 
   @override
   String get gameDetail_noAchievementsFound => 'No se encontraron logros';
+
+  @override
+  String get gameDetail_noMetadata => 'Sin información adicional';
+
+  @override
+  String get gameDetail_noMetadataHint =>
+      'Las descripciones y capturas se cargan automáticamente desde RomM cuando están disponibles.';
 
   @override
   String get gameDetail_retroachievements => 'RETROACHIEVEMENTS';
@@ -1109,8 +1119,7 @@ class LEs extends L {
   String get gameList_syncingLibrary => 'Sincronizando biblioteca…';
 
   @override
-  String get gameList_localFilesOnly =>
-      'Solo archivos locales · Añade un proveedor para más';
+  String get gameList_localFilesOnly => 'Local';
 
   @override
   String get gameList_pressMenuHint => 'Pulsa  +  para el menú';
@@ -1283,17 +1292,6 @@ class LEs extends L {
 
   @override
   String get onboarding_serverType => 'Tipo de servidor';
-
-  @override
-  String get onboarding_folderExplanationTitle =>
-      'Configura la ruta de tu biblioteca';
-
-  @override
-  String get onboarding_folderExplanationMessage =>
-      'R-Shop necesita una carpeta base para guardar los juegos que descargues. Esto ayuda a organizar tus archivos y es necesario para los permisos de carpetas de Android.\n\nTe recomendamos crear una carpeta llamada \'ROMs\' y seleccionarla.';
-
-  @override
-  String get onboarding_continueToPicker => 'Seleccionar carpeta';
 
   @override
   String get onboarding_hangOn => 'Un momento, probando la conexión...';
@@ -1634,111 +1632,45 @@ class LEs extends L {
   }
 
   @override
-  String get sources_connectionRoute => 'Ruta de conexión';
+  String get sources_endpoints => 'Direcciones de conexión';
 
   @override
-  String get sources_routeAuto => 'Automático';
+  String get sources_primaryAddress => 'Dirección principal';
 
   @override
-  String get sources_routeAutoHint =>
-      'Usar la ruta más rápida que responda; se comprueba de nuevo cuando cambia la red';
+  String get sources_alternativeAddresses => 'Direcciones alternativas';
 
   @override
-  String get sources_routeInUse => 'En uso';
+  String get sources_endpointHint =>
+      'Introduce una URL base alternativa por línea, por orden de prioridad. Usa direcciones del mismo servidor y biblioteca, con las mismas credenciales. Cada sincronización intenta primero la dirección principal. Déjalo vacío para desactivar el cambio automático.';
 
   @override
-  String get sources_routePinned => 'Bloqueada';
+  String get sources_endpointInvalid =>
+      'Introduce URL base HTTP(S) válidas sin credenciales, parámetros ni fragmentos.';
 
   @override
-  String get sources_routeReachable => 'Accesible';
+  String get sources_endpointSaveFailed =>
+      'No se pudieron guardar las direcciones. Inténtalo de nuevo.';
 
   @override
-  String get sources_routeNoAnswer => 'Sin respuesta';
+  String get onboarding_continueToPicker => 'Seleccionar carpeta';
 
   @override
-  String get sources_routeChecking => 'Comprobando…';
+  String get onboarding_folderExplanationMessage =>
+      'R-Shop necesita una carpeta base para guardar los juegos que descargues. Esto ayuda a organizar tus archivos y es necesario para los permisos de carpetas de Android.\n\nTe recomendamos crear una carpeta llamada \'ROMs\' y seleccionarla.';
 
   @override
-  String sources_routeLatencyMs(int ms) {
-    return '$ms ms';
-  }
-
-  @override
-  String sources_routeAutoPicks(String route) {
-    return 'Usaría $route';
-  }
-
-  @override
-  String get sources_routeAutoNoneReachable => 'No respondió ninguna';
-
-  @override
-  String get sources_routeFastest => 'La más rápida';
-
-  @override
-  String get sources_routeReleasePin =>
-      'Quita el bloqueo y vuelve a elegir la más rápida';
-
-  @override
-  String get sources_routeOwnLogin => 'Inicio de sesión propio';
-
-  @override
-  String get sources_routeAuthTitle => 'Inicio de sesión de esta ruta';
-
-  @override
-  String get sources_routeAuthHint =>
-      'Déjalo en blanco para usar el inicio de sesión de la fuente. Rellénalo solo si esta dirección pide otro.';
-
-  @override
-  String get sources_routeAuthInherited =>
-      'Usa el inicio de sesión de la fuente';
-
-  @override
-  String get sources_routeAuthOwn => 'Esta ruta inicia sesión por su cuenta';
-
-  @override
-  String get sources_routeOnlyOne => 'Esta fuente solo tiene una ruta';
-
-  @override
-  String get sources_addRoute => 'Añadir ruta';
-
-  @override
-  String get sources_editRoute => 'Editar ruta';
-
-  @override
-  String get sources_removeRoute => 'Eliminar ruta';
-
-  @override
-  String get sources_routeDuplicate =>
-      'Esta fuente ya tiene una ruta a esa dirección';
+  String get onboarding_folderExplanationTitle =>
+      'Configura la ruta de tu biblioteca';
 
   @override
   String get sources_activeSource => 'En uso';
 
   @override
-  String get sources_switchSource => 'Cambiar fuente';
+  String get sources_addRoute => 'Añadir ruta';
 
   @override
-  String get sources_prevSource => 'Fuente anterior';
-
-  @override
-  String get sources_nextSource => 'Fuente siguiente';
-
-  @override
-  String get sources_setFallback => 'Fuente de respaldo';
-
-  @override
-  String get sources_fallbackNone => 'Ninguna';
-
-  @override
-  String get sources_fallbackShort => 'Respaldo';
-
-  @override
-  String get sources_routeSameServerHint =>
-      'Todas las rutas llegan al mismo servidor. Una ruta puede llevar su propio inicio de sesión si esa dirección pide otro.';
-
-  @override
-  String get sources_routeCannotRemoveLast =>
-      'No se puede eliminar la última ruta';
+  String get sources_connectionRoute => 'Ruta de conexión';
 
   @override
   String sources_countLabel(num count) {
@@ -1752,18 +1684,16 @@ class LEs extends L {
   }
 
   @override
-  String get sources_useThisShort => 'Usar esta';
+  String get sources_editRoute => 'Editar ruta';
 
   @override
-  String get sources_stopUsingShort => 'Dejar de usar';
+  String get sources_fallbackNone => 'Ninguna';
 
   @override
-  String get sources_removeConfirmTitle => '¿Eliminar la fuente?';
+  String get sources_fallbackShort => 'Respaldo';
 
   @override
-  String sources_removeConfirmMessage(String name) {
-    return '¿Eliminar \"$name\"? Su lista desaparece de la biblioteca, pero los juegos ya descargados en este dispositivo se conservan.';
-  }
+  String get sources_groupAddMember => 'Añadir una fuente';
 
   @override
   String get sources_groupBadge => 'Grupo';
@@ -1776,26 +1706,37 @@ class LEs extends L {
       'Para dos direcciones que en realidad son el mismo servidor';
 
   @override
-  String get sources_groupPickMember => 'Elige la fuente con la que agrupar';
+  String get sources_groupDissolve => 'Deshacer el grupo';
 
   @override
-  String get sources_groupSameTypeOnly =>
-      'Solo se pueden agrupar fuentes del mismo tipo';
+  String sources_groupDissolveConfirm(String name) {
+    return 'La lista compartida se queda con «$name»; las demás tendrán que sincronizar de nuevo.';
+  }
 
   @override
-  String get sources_groupNoCandidates => 'No hay otra fuente de este tipo';
+  String get sources_groupDissolveTitle => '¿Deshacer el grupo?';
+
+  @override
+  String get sources_groupLeave => 'Salir del grupo';
+
+  @override
+  String sources_groupLeaveConfirm(String name) {
+    return '«$name» no conserva ningún juego y tendrá que sincronizar de nuevo. La lista compartida se queda en el grupo.';
+  }
+
+  @override
+  String get sources_groupLeaveTitle => '¿Salir del grupo?';
 
   @override
   String get sources_groupManage => 'Ajustes del grupo';
 
   @override
-  String get sources_groupRename => 'Renombrar grupo';
+  String get sources_groupMemberHint => '▶ la saca del grupo; [A] reordena';
 
   @override
-  String get sources_groupNameLabel => 'Nombre del grupo';
-
-  @override
-  String get sources_groupModeTitle => 'Qué miembro se usa';
+  String sources_groupMembersCount(int count) {
+    return '$count fuentes';
+  }
 
   @override
   String get sources_groupModeAuto => 'Automático';
@@ -1812,37 +1753,26 @@ class LEs extends L {
       'Usa la primera de tu orden que responda';
 
   @override
+  String get sources_groupModeTitle => 'Qué miembro se usa';
+
+  @override
+  String get sources_groupNameLabel => 'Nombre del grupo';
+
+  @override
+  String get sources_groupNoCandidates => 'No hay otra fuente de este tipo';
+
+  @override
+  String get sources_groupPickMember => 'Elige la fuente con la que agrupar';
+
+  @override
   String get sources_groupPreferred => 'Primera opción';
 
   @override
-  String get sources_groupAddMember => 'Añadir una fuente';
+  String get sources_groupRename => 'Renombrar grupo';
 
   @override
-  String get sources_groupLeave => 'Salir del grupo';
-
-  @override
-  String sources_groupLeaveConfirm(String name) {
-    return '«$name» no conserva ningún juego y tendrá que sincronizar de nuevo. La lista compartida se queda en el grupo.';
-  }
-
-  @override
-  String get sources_groupLeaveTitle => '¿Salir del grupo?';
-
-  @override
-  String get sources_groupDissolve => 'Deshacer el grupo';
-
-  @override
-  String sources_groupDissolveConfirm(String name) {
-    return 'La lista compartida se queda con «$name»; las demás tendrán que sincronizar de nuevo.';
-  }
-
-  @override
-  String get sources_groupDissolveTitle => '¿Deshacer el grupo?';
-
-  @override
-  String sources_groupMembersCount(int count) {
-    return '$count fuentes';
-  }
+  String get sources_groupSameTypeOnly =>
+      'Solo se pueden agrupar fuentes del mismo tipo';
 
   @override
   String sources_groupUsing(String name) {
@@ -1850,10 +1780,96 @@ class LEs extends L {
   }
 
   @override
+  String get sources_moveDown => 'Bajar';
+
+  @override
   String get sources_moveUp => 'Subir';
 
   @override
-  String get sources_moveDown => 'Bajar';
+  String get sources_nextSource => 'Fuente siguiente';
+
+  @override
+  String get sources_prevSource => 'Fuente anterior';
+
+  @override
+  String sources_removeConfirmMessage(String name) {
+    return '¿Eliminar \"$name\"? Su lista desaparece de la biblioteca, pero los juegos ya descargados en este dispositivo se conservan.';
+  }
+
+  @override
+  String get sources_removeConfirmTitle => '¿Eliminar la fuente?';
+
+  @override
+  String get sources_removeRoute => 'Eliminar ruta';
+
+  @override
+  String sources_removeRouteConfirm(String name) {
+    return '¿Quitar «$name»? Los juegos en caché de esta fuente se quedan; solo desaparece la dirección.';
+  }
+
+  @override
+  String get sources_reorderHint =>
+      'Muévelo con arriba y abajo, y pulsa otra vez para terminar';
+
+  @override
+  String get sources_routeAuthHint =>
+      'Déjalo en blanco para usar el inicio de sesión de la fuente. Rellénalo solo si esta dirección pide otro.';
+
+  @override
+  String get sources_routeAuthInherited =>
+      'Usa el inicio de sesión de la fuente';
+
+  @override
+  String get sources_routeAuthOwn => 'Esta ruta inicia sesión por su cuenta';
+
+  @override
+  String get sources_routeAuthTitle => 'Inicio de sesión de esta ruta';
+
+  @override
+  String get sources_routeAuto => 'Automático';
+
+  @override
+  String get sources_routeAutoHint =>
+      'Usar la ruta más rápida que responda; se comprueba de nuevo cuando cambia la red';
+
+  @override
+  String get sources_routeAutoNoneReachable => 'No respondió ninguna';
+
+  @override
+  String sources_routeAutoPicks(String route) {
+    return 'Usaría $route';
+  }
+
+  @override
+  String get sources_routeCannotRemoveLast =>
+      'No se puede eliminar la última ruta';
+
+  @override
+  String get sources_routeChecking => 'Comprobando…';
+
+  @override
+  String get sources_routeDuplicate =>
+      'Esta fuente ya tiene una ruta a esa dirección';
+
+  @override
+  String get sources_routeFastest => 'La más rápida';
+
+  @override
+  String get sources_routeInUse => 'En uso';
+
+  @override
+  String sources_routeLatencyMs(int ms) {
+    return '$ms ms';
+  }
+
+  @override
+  String get sources_routeLock => 'Bloquear en esta ruta';
+
+  @override
+  String get sources_routeNoAnswer => 'Sin respuesta';
+
+  @override
+  String get sources_routeOnlyOne => 'Esta fuente solo tiene una ruta';
 
   @override
   String get sources_routeOrdered => 'Mi orden';
@@ -1863,27 +1879,41 @@ class LEs extends L {
       'Usar la primera ruta de tu orden que responda';
 
   @override
-  String get sources_reorderHint =>
-      'Muévelo con arriba y abajo, y pulsa otra vez para terminar';
+  String get sources_routeOwnLogin => 'Inicio de sesión propio';
 
   @override
-  String get sources_groupMemberHint => '▶ la saca del grupo; [A] reordena';
+  String get sources_routePinned => 'Bloqueada';
+
+  @override
+  String get sources_routeReachable => 'Accesible';
+
+  @override
+  String get sources_routeReleasePin =>
+      'Quita el bloqueo y vuelve a elegir la más rápida';
 
   @override
   String get sources_routeRowHint =>
       'Selecciona la fila para reordenarla; pulsa ▶ para los iconos: editar o quitar';
 
   @override
-  String get sources_routeUse => 'Usar esta ruta';
-
-  @override
-  String get sources_routeLock => 'Bloquear en esta ruta';
+  String get sources_routeSameServerHint =>
+      'Todas las rutas llegan al mismo servidor. Una ruta puede llevar su propio inicio de sesión si esa dirección pide otro.';
 
   @override
   String get sources_routeUnlock => 'Desbloquear';
 
   @override
-  String sources_removeRouteConfirm(String name) {
-    return '¿Quitar «$name»? Los juegos en caché de esta fuente se quedan; solo desaparece la dirección.';
-  }
+  String get sources_routeUse => 'Usar esta ruta';
+
+  @override
+  String get sources_setFallback => 'Fuente de respaldo';
+
+  @override
+  String get sources_stopUsingShort => 'Dejar de usar';
+
+  @override
+  String get sources_switchSource => 'Cambiar fuente';
+
+  @override
+  String get sources_useThisShort => 'Usar esta';
 }

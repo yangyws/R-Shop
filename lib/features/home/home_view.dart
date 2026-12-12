@@ -122,7 +122,7 @@ class _HomeViewState extends ConsumerState<HomeView>
         final oldIds = _configuredSystems.map((s) => s.id).toList();
         final newIds = filtered.map((s) => s.id).toList();
         final changed = oldIds.length != newIds.length ||
-            !oldIds.every((id) => newIds.contains(id));
+            !oldIds.every(newIds.contains);
         if (!changed) return;
         if (filtered.isEmpty) {
           setState(() => _configuredSystems = []);
@@ -460,7 +460,6 @@ class _HomeViewState extends ConsumerState<HomeView>
         QuickMenuItem(
           label: l.common_downloads,
           icon: Icons.download_rounded,
-          shortcutHint: null,
           onSelect: () => toggleDownloadOverlay(ref),
           highlight: true,
         ),
@@ -662,6 +661,8 @@ class _HomeViewState extends ConsumerState<HomeView>
         child: ScreenLayout(
           backgroundColor: Colors.black,
           accentColor: accentColor,
+          glowIntensity: isGrid ? 1.7 : 1.0,
+          secondaryGlow: isGrid,
           useSafeArea: false,
           padding: EdgeInsets.zero,
           body: Stack(
@@ -753,9 +754,9 @@ class _HomeViewState extends ConsumerState<HomeView>
           '${system.manufacturer} · ${system.releaseYear}',
           textAlign: TextAlign.center,
           style: TextStyle(
-            fontSize: rs.isSmall ? 11 : 14,
-            fontWeight: FontWeight.w400,
-            color: Colors.grey[500],
+            fontSize: rs.isSmall ? 13 : 16,
+            fontWeight: FontWeight.w500,
+            color: Colors.white.withValues(alpha: 0.6),
             letterSpacing: 3,
           ),
         ),
@@ -1017,9 +1018,9 @@ class _HomeViewState extends ConsumerState<HomeView>
               '${system.manufacturer} · ${system.releaseYear}',
               textAlign: TextAlign.center,
               style: TextStyle(
-                fontSize: rs.isSmall ? 11 : 14,
-                fontWeight: FontWeight.w400,
-                color: Colors.grey[500],
+                fontSize: rs.isSmall ? 13 : 16,
+                fontWeight: FontWeight.w500,
+                color: Colors.white.withValues(alpha: 0.6),
                 letterSpacing: 3,
               ),
             ),

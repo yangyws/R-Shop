@@ -13,6 +13,7 @@ import 'config_storage_service.dart';
 import 'database_service.dart';
 import 'romm_pairing_service.dart';
 import 'source_resolver.dart';
+import 'http_endpoint_failover.dart';
 
 /// Snapshot exposed by [SourcesNotifier].
 @immutable
@@ -179,6 +180,16 @@ class SourcesNotifier extends StateNotifier<SourcesState> {
       replaceMappingsForSource: sourceId,
       addMappings: addMap,
     );
+  }
+
+  Future<void> setFallbackUrls(String id, List<String> urls) async {
+    await ready;
+    final source = state.sources.firstWhere((s) => s.id == id);
+    if (source.type != SourceType.romm && source.type != SourceType.web) {
+      throw ArgumentError('Alternative URLs require a RomM or Web source');
+    }
+    final routes = HttpEndpointRoutes(source.url ?? '', urls);
+    await updateSource(source.copyWith(fallbackUrls: routes.bases.skip(1).toList()));
   }
 
   /// Removes [id] from the sources list, drops its per-system mappings,

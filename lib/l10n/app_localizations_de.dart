@@ -69,6 +69,9 @@ class LDe extends L {
   String get common_favorite => 'Favorit';
 
   @override
+  String get common_share => 'Teilen';
+
+  @override
   String get common_unfavorite => 'Entfernen';
 
   @override
@@ -251,6 +254,13 @@ class LDe extends L {
 
   @override
   String get gameDetail_noAchievementsFound => 'Keine Achievements gefunden';
+
+  @override
+  String get gameDetail_noMetadata => 'Keine zusätzlichen Infos';
+
+  @override
+  String get gameDetail_noMetadataHint =>
+      'Beschreibungen und Screenshots werden automatisch aus RomM geladen, wenn verfügbar.';
 
   @override
   String get gameDetail_retroachievements => 'RETROACHIEVEMENTS';
@@ -1110,8 +1120,7 @@ class LDe extends L {
   String get gameList_syncingLibrary => 'Bibliothek wird synchronisiert…';
 
   @override
-  String get gameList_localFilesOnly =>
-      'Nur lokale Dateien · Füge eine Quelle hinzu für Downloads';
+  String get gameList_localFilesOnly => 'Lokal';
 
   @override
   String get gameList_pressMenuHint => 'Drücke  +  für Menü';
@@ -1283,16 +1292,6 @@ class LDe extends L {
 
   @override
   String get onboarding_serverType => 'Servertyp';
-
-  @override
-  String get onboarding_folderExplanationTitle => 'Bibliothekspfad einrichten';
-
-  @override
-  String get onboarding_folderExplanationMessage =>
-      'R-Shop braucht einen Basisordner, um deine heruntergeladenen Spiele zu speichern. Das hilft beim Ordnen deiner Dateien und ist für die Android-Ordnerberechtigungen erforderlich.\n\nWir empfehlen, einen Ordner namens \'ROMs\' anzulegen und ihn auszuwählen.';
-
-  @override
-  String get onboarding_continueToPicker => 'Ordner wählen';
 
   @override
   String get onboarding_hangOn => 'Moment, teste die Verbindung...';
@@ -1634,110 +1633,44 @@ class LDe extends L {
   }
 
   @override
-  String get sources_connectionRoute => 'Verbindungsweg';
+  String get sources_endpoints => 'Verbindungsadressen';
 
   @override
-  String get sources_routeAuto => 'Automatisch';
+  String get sources_primaryAddress => 'Primäre Adresse';
 
   @override
-  String get sources_routeAutoHint =>
-      'Den schnellsten Weg nutzen, der antwortet – wird bei Netzwechsel neu geprüft';
+  String get sources_alternativeAddresses => 'Alternative Adressen';
 
   @override
-  String get sources_routeInUse => 'In Verwendung';
+  String get sources_endpointHint =>
+      'Eine alternative Basis-URL pro Zeile, nach Priorität. Verwende Adressen desselben Servers und derselben Bibliothek; die Anmeldung bleibt gleich. Bei jedem Sync wird zuerst die primäre Adresse versucht. Leer lassen, um Failover auszuschalten.';
 
   @override
-  String get sources_routePinned => 'Gesperrt';
+  String get sources_endpointInvalid =>
+      'Gültige HTTP(S)-Basis-URLs ohne eingebettete Zugangsdaten, Abfrageparameter oder Fragmente eingeben.';
 
   @override
-  String get sources_routeReachable => 'Erreichbar';
+  String get sources_endpointSaveFailed =>
+      'Verbindungsadressen konnten nicht gespeichert werden. Bitte erneut versuchen.';
 
   @override
-  String get sources_routeNoAnswer => 'Keine Antwort';
+  String get onboarding_continueToPicker => 'Ordner wählen';
 
   @override
-  String get sources_routeChecking => 'Wird geprüft…';
+  String get onboarding_folderExplanationMessage =>
+      'R-Shop braucht einen Basisordner, um deine heruntergeladenen Spiele zu speichern. Das hilft beim Ordnen deiner Dateien und ist für die Android-Ordnerberechtigungen erforderlich.\n\nWir empfehlen, einen Ordner namens \'ROMs\' anzulegen und ihn auszuwählen.';
 
   @override
-  String sources_routeLatencyMs(int ms) {
-    return '$ms ms';
-  }
-
-  @override
-  String sources_routeAutoPicks(String route) {
-    return 'Würde $route nutzen';
-  }
-
-  @override
-  String get sources_routeAutoNoneReachable => 'Nichts hat geantwortet';
-
-  @override
-  String get sources_routeFastest => 'Am schnellsten';
-
-  @override
-  String get sources_routeReleasePin =>
-      'Hebt die Sperre auf und wählt wieder den schnellsten Weg';
-
-  @override
-  String get sources_routeOwnLogin => 'Eigene Anmeldung';
-
-  @override
-  String get sources_routeAuthTitle => 'Anmeldung für diesen Weg';
-
-  @override
-  String get sources_routeAuthHint =>
-      'Leer lassen, um die Anmeldung der Quelle zu nutzen. Nur ausfüllen, wenn diese Adresse eine andere verlangt.';
-
-  @override
-  String get sources_routeAuthInherited => 'Nutzt die Anmeldung der Quelle';
-
-  @override
-  String get sources_routeAuthOwn => 'Dieser Weg meldet sich selbst an';
-
-  @override
-  String get sources_routeOnlyOne => 'Diese Quelle hat nur einen Weg';
-
-  @override
-  String get sources_addRoute => 'Weg hinzufügen';
-
-  @override
-  String get sources_editRoute => 'Weg bearbeiten';
-
-  @override
-  String get sources_removeRoute => 'Weg entfernen';
-
-  @override
-  String get sources_routeDuplicate =>
-      'Diese Quelle hat bereits einen Weg zu dieser Adresse';
+  String get onboarding_folderExplanationTitle => 'Bibliothekspfad einrichten';
 
   @override
   String get sources_activeSource => 'In Verwendung';
 
   @override
-  String get sources_switchSource => 'Quelle wechseln';
+  String get sources_addRoute => 'Weg hinzufügen';
 
   @override
-  String get sources_prevSource => 'Vorherige Quelle';
-
-  @override
-  String get sources_nextSource => 'Nächste Quelle';
-
-  @override
-  String get sources_setFallback => 'Ersatzquelle';
-
-  @override
-  String get sources_fallbackNone => 'Keine';
-
-  @override
-  String get sources_fallbackShort => 'Ersatz';
-
-  @override
-  String get sources_routeSameServerHint =>
-      'Alle Wege erreichen denselben Server. Ein Weg kann eine eigene Anmeldung mitbringen, wenn diese Adresse eine andere verlangt.';
-
-  @override
-  String get sources_routeCannotRemoveLast =>
-      'Der letzte Weg kann nicht entfernt werden';
+  String get sources_connectionRoute => 'Verbindungsweg';
 
   @override
   String sources_countLabel(num count) {
@@ -1751,18 +1684,16 @@ class LDe extends L {
   }
 
   @override
-  String get sources_useThisShort => 'Diese nutzen';
+  String get sources_editRoute => 'Weg bearbeiten';
 
   @override
-  String get sources_stopUsingShort => 'Nicht mehr nutzen';
+  String get sources_fallbackNone => 'Keine';
 
   @override
-  String get sources_removeConfirmTitle => 'Quelle entfernen?';
+  String get sources_fallbackShort => 'Ersatz';
 
   @override
-  String sources_removeConfirmMessage(String name) {
-    return '\"$name\" entfernen? Ihre Liste verschwindet aus der Bibliothek, bereits heruntergeladene Spiele bleiben erhalten.';
-  }
+  String get sources_groupAddMember => 'Quelle hinzufügen';
 
   @override
   String get sources_groupBadge => 'Gruppe';
@@ -1775,26 +1706,38 @@ class LDe extends L {
       'Für zwei Adressen, die in Wirklichkeit derselbe Server sind';
 
   @override
-  String get sources_groupPickMember => 'Quelle zum Gruppieren wählen';
+  String get sources_groupDissolve => 'Gruppe auflösen';
 
   @override
-  String get sources_groupSameTypeOnly =>
-      'Nur Quellen desselben Typs lassen sich gruppieren';
+  String sources_groupDissolveConfirm(String name) {
+    return 'Die gemeinsame Liste bleibt bei „$name“; die anderen synchronisieren neu.';
+  }
 
   @override
-  String get sources_groupNoCandidates => 'Keine weitere Quelle dieses Typs';
+  String get sources_groupDissolveTitle => 'Gruppe auflösen?';
+
+  @override
+  String get sources_groupLeave => 'Gruppe verlassen';
+
+  @override
+  String sources_groupLeaveConfirm(String name) {
+    return '„$name“ behält keine Spiele und muss neu synchronisieren. Die gemeinsame Liste bleibt bei der Gruppe.';
+  }
+
+  @override
+  String get sources_groupLeaveTitle => 'Gruppe verlassen?';
 
   @override
   String get sources_groupManage => 'Gruppeneinstellungen';
 
   @override
-  String get sources_groupRename => 'Gruppe umbenennen';
+  String get sources_groupMemberHint =>
+      '▶ nimmt sie aus der Gruppe, [A] sortiert';
 
   @override
-  String get sources_groupNameLabel => 'Gruppenname';
-
-  @override
-  String get sources_groupModeTitle => 'Welches Mitglied genutzt wird';
+  String sources_groupMembersCount(int count) {
+    return '$count Quellen';
+  }
 
   @override
   String get sources_groupModeAuto => 'Automatisch';
@@ -1811,37 +1754,26 @@ class LDe extends L {
       'Nimmt die erste in deiner Reihenfolge, die antwortet';
 
   @override
+  String get sources_groupModeTitle => 'Welches Mitglied genutzt wird';
+
+  @override
+  String get sources_groupNameLabel => 'Gruppenname';
+
+  @override
+  String get sources_groupNoCandidates => 'Keine weitere Quelle dieses Typs';
+
+  @override
+  String get sources_groupPickMember => 'Quelle zum Gruppieren wählen';
+
+  @override
   String get sources_groupPreferred => 'Erste Wahl';
 
   @override
-  String get sources_groupAddMember => 'Quelle hinzufügen';
+  String get sources_groupRename => 'Gruppe umbenennen';
 
   @override
-  String get sources_groupLeave => 'Gruppe verlassen';
-
-  @override
-  String sources_groupLeaveConfirm(String name) {
-    return '„$name“ behält keine Spiele und muss neu synchronisieren. Die gemeinsame Liste bleibt bei der Gruppe.';
-  }
-
-  @override
-  String get sources_groupLeaveTitle => 'Gruppe verlassen?';
-
-  @override
-  String get sources_groupDissolve => 'Gruppe auflösen';
-
-  @override
-  String sources_groupDissolveConfirm(String name) {
-    return 'Die gemeinsame Liste bleibt bei „$name“; die anderen synchronisieren neu.';
-  }
-
-  @override
-  String get sources_groupDissolveTitle => 'Gruppe auflösen?';
-
-  @override
-  String sources_groupMembersCount(int count) {
-    return '$count Quellen';
-  }
+  String get sources_groupSameTypeOnly =>
+      'Nur Quellen desselben Typs lassen sich gruppieren';
 
   @override
   String sources_groupUsing(String name) {
@@ -1849,10 +1781,95 @@ class LDe extends L {
   }
 
   @override
+  String get sources_moveDown => 'Nach unten';
+
+  @override
   String get sources_moveUp => 'Nach oben';
 
   @override
-  String get sources_moveDown => 'Nach unten';
+  String get sources_nextSource => 'Nächste Quelle';
+
+  @override
+  String get sources_prevSource => 'Vorherige Quelle';
+
+  @override
+  String sources_removeConfirmMessage(String name) {
+    return '\"$name\" entfernen? Ihre Liste verschwindet aus der Bibliothek, bereits heruntergeladene Spiele bleiben erhalten.';
+  }
+
+  @override
+  String get sources_removeConfirmTitle => 'Quelle entfernen?';
+
+  @override
+  String get sources_removeRoute => 'Weg entfernen';
+
+  @override
+  String sources_removeRouteConfirm(String name) {
+    return '„$name“ entfernen? Die zwischengespeicherten Spiele bleiben, nur die Adresse verschwindet.';
+  }
+
+  @override
+  String get sources_reorderHint =>
+      'Mit Auf und Ab verschieben, dann nochmals drücken zum Beenden';
+
+  @override
+  String get sources_routeAuthHint =>
+      'Leer lassen, um die Anmeldung der Quelle zu nutzen. Nur ausfüllen, wenn diese Adresse eine andere verlangt.';
+
+  @override
+  String get sources_routeAuthInherited => 'Nutzt die Anmeldung der Quelle';
+
+  @override
+  String get sources_routeAuthOwn => 'Dieser Weg meldet sich selbst an';
+
+  @override
+  String get sources_routeAuthTitle => 'Anmeldung für diesen Weg';
+
+  @override
+  String get sources_routeAuto => 'Automatisch';
+
+  @override
+  String get sources_routeAutoHint =>
+      'Den schnellsten Weg nutzen, der antwortet – wird bei Netzwechsel neu geprüft';
+
+  @override
+  String get sources_routeAutoNoneReachable => 'Nichts hat geantwortet';
+
+  @override
+  String sources_routeAutoPicks(String route) {
+    return 'Würde $route nutzen';
+  }
+
+  @override
+  String get sources_routeCannotRemoveLast =>
+      'Der letzte Weg kann nicht entfernt werden';
+
+  @override
+  String get sources_routeChecking => 'Wird geprüft…';
+
+  @override
+  String get sources_routeDuplicate =>
+      'Diese Quelle hat bereits einen Weg zu dieser Adresse';
+
+  @override
+  String get sources_routeFastest => 'Am schnellsten';
+
+  @override
+  String get sources_routeInUse => 'In Verwendung';
+
+  @override
+  String sources_routeLatencyMs(int ms) {
+    return '$ms ms';
+  }
+
+  @override
+  String get sources_routeLock => 'Auf diese Route sperren';
+
+  @override
+  String get sources_routeNoAnswer => 'Keine Antwort';
+
+  @override
+  String get sources_routeOnlyOne => 'Diese Quelle hat nur einen Weg';
 
   @override
   String get sources_routeOrdered => 'Meine Reihenfolge';
@@ -1862,28 +1879,41 @@ class LDe extends L {
       'Den ersten Weg in deiner Reihenfolge nutzen, der antwortet';
 
   @override
-  String get sources_reorderHint =>
-      'Mit Auf und Ab verschieben, dann nochmals drücken zum Beenden';
+  String get sources_routeOwnLogin => 'Eigene Anmeldung';
 
   @override
-  String get sources_groupMemberHint =>
-      '▶ nimmt sie aus der Gruppe, [A] sortiert';
+  String get sources_routePinned => 'Gesperrt';
+
+  @override
+  String get sources_routeReachable => 'Erreichbar';
+
+  @override
+  String get sources_routeReleasePin =>
+      'Hebt die Sperre auf und wählt wieder den schnellsten Weg';
 
   @override
   String get sources_routeRowHint =>
       'Zeile auswählen zum Umsortieren; ▶ für die Symbole: bearbeiten oder entfernen';
 
   @override
-  String get sources_routeUse => 'Diesen Weg nutzen';
-
-  @override
-  String get sources_routeLock => 'Auf diese Route sperren';
+  String get sources_routeSameServerHint =>
+      'Alle Wege erreichen denselben Server. Ein Weg kann eine eigene Anmeldung mitbringen, wenn diese Adresse eine andere verlangt.';
 
   @override
   String get sources_routeUnlock => 'Sperre aufheben';
 
   @override
-  String sources_removeRouteConfirm(String name) {
-    return '„$name“ entfernen? Die zwischengespeicherten Spiele bleiben, nur die Adresse verschwindet.';
-  }
+  String get sources_routeUse => 'Diesen Weg nutzen';
+
+  @override
+  String get sources_setFallback => 'Ersatzquelle';
+
+  @override
+  String get sources_stopUsingShort => 'Nicht mehr nutzen';
+
+  @override
+  String get sources_switchSource => 'Quelle wechseln';
+
+  @override
+  String get sources_useThisShort => 'Diese nutzen';
 }

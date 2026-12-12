@@ -69,6 +69,9 @@ class LZh extends L {
   String get common_favorite => '收藏';
 
   @override
+  String get common_share => '分享';
+
+  @override
   String get common_unfavorite => '取消收藏';
 
   @override
@@ -249,6 +252,12 @@ class LZh extends L {
 
   @override
   String get gameDetail_noAchievementsFound => '找不到成就';
+
+  @override
+  String get gameDetail_noMetadata => '沒有中繼資料';
+
+  @override
+  String get gameDetail_noMetadataHint => 'RomM 提供的遊戲說明與螢幕截圖會自動載入。';
 
   @override
   String get gameDetail_retroachievements => 'RETROACHIEVEMENTS';
@@ -1252,16 +1261,6 @@ class LZh extends L {
   String get onboarding_serverType => '伺服器類型';
 
   @override
-  String get onboarding_folderExplanationTitle => '設定您的遊戲庫路徑';
-
-  @override
-  String get onboarding_folderExplanationMessage =>
-      'R-Shop 需要您選擇一個資料夾來存放下載的遊戲。這能幫助 App 整理您的遊戲檔案，並獲得 Android 的存取權限。\n\n建議您可以建立一個名為「ROMs」的資料夾並選擇它。';
-
-  @override
-  String get onboarding_continueToPicker => '開始選擇';
-
-  @override
   String get onboarding_hangOn => '請稍候，正在測試連線...';
 
   @override
@@ -1581,92 +1580,50 @@ class LZh extends L {
   }
 
   @override
-  String get sources_connectionRoute => '連線方式';
+  String get sources_endpoints => '連線位址';
 
   @override
-  String get sources_routeAuto => '自動選擇';
+  String get sources_primaryAddress => '主要位址';
 
   @override
-  String get sources_routeAutoHint => '用回應最快的那條，網路變了會重新選';
+  String get sources_alternativeAddresses => '備用位址';
 
   @override
-  String get sources_routeInUse => '使用中';
+  String get sources_endpointHint =>
+      '依優先順序，每行輸入一個備用基底網址。請使用相同伺服器與遊戲庫的位址，登入資訊會共用。每次同步都會先嘗試主要位址。留空可停用自動切換。';
 
   @override
-  String get sources_routePinned => '已鎖定';
+  String get sources_endpointInvalid => '請輸入有效的 HTTP(S) 基底網址，不可包含登入資訊、查詢參數或片段。';
 
   @override
-  String get sources_routeReachable => '連得上';
+  String get sources_endpointSaveFailed => '無法儲存連線位址，請再試一次。';
 
   @override
-  String get sources_routeNoAnswer => '沒有回應';
+  String get onboarding_continueToPicker => '開始選擇';
 
   @override
-  String get sources_routeChecking => '檢查中…';
+  String get onboarding_folderExplanationMessage =>
+      'R-Shop 需要您選擇一個資料夾來存放下載的遊戲。這能幫助 App 整理您的遊戲檔案，並獲得 Android 的存取權限。\n\n建議您可以建立一個名為「ROMs」的資料夾並選擇它。';
 
   @override
-  String sources_routeLatencyMs(int ms) {
-    return '$ms ms';
-  }
-
-  @override
-  String sources_routeAutoPicks(String route) {
-    return '會選「$route」';
-  }
-
-  @override
-  String get sources_routeAutoNoneReachable => '沒有任何連線方式有回應';
-
-  @override
-  String get sources_routeFastest => '最快';
-
-  @override
-  String get sources_routeReleasePin => '解除鎖定，重新選最快的那條';
-
-  @override
-  String get sources_routeOwnLogin => '專屬登入';
-
-  @override
-  String get sources_routeAuthTitle => '這條連線方式的登入資訊';
-
-  @override
-  String get sources_routeAuthHint => '留空就沿用來源的登入資訊；只有這個位址要求另一組登入時才填。';
-
-  @override
-  String get sources_routeAuthInherited => '沿用來源的登入資訊';
-
-  @override
-  String get sources_routeAuthOwn => '這條連線方式用自己的登入資訊';
-
-  @override
-  String get sources_routeOnlyOne => '這個來源只有一條連線方式';
-
-  @override
-  String get sources_addRoute => '新增連線方式';
-
-  @override
-  String get sources_editRoute => '編輯連線方式';
-
-  @override
-  String get sources_removeRoute => '刪除這條連線方式';
-
-  @override
-  String get sources_routeDuplicate => '這個來源已經有一條指向同一個位址的連線方式';
+  String get onboarding_folderExplanationTitle => '設定您的遊戲庫路徑';
 
   @override
   String get sources_activeSource => '使用中';
 
   @override
-  String get sources_switchSource => '切換來源';
+  String get sources_addRoute => '新增連線方式';
 
   @override
-  String get sources_prevSource => '上一個來源';
+  String get sources_connectionRoute => '連線方式';
 
   @override
-  String get sources_nextSource => '下一個來源';
+  String sources_countLabel(num count) {
+    return '$count 個來源';
+  }
 
   @override
-  String get sources_setFallback => '代理來源';
+  String get sources_editRoute => '編輯連線方式';
 
   @override
   String get sources_fallbackNone => '不設定';
@@ -1675,30 +1632,7 @@ class LZh extends L {
   String get sources_fallbackShort => '代理';
 
   @override
-  String get sources_routeSameServerHint =>
-      '這些都是通往同一台伺服器的路。某個位址要求另一組登入時，可以只幫那一條設定登入資訊。';
-
-  @override
-  String get sources_routeCannotRemoveLast => '最後一條連線方式不能移除';
-
-  @override
-  String sources_countLabel(num count) {
-    return '$count 個來源';
-  }
-
-  @override
-  String get sources_useThisShort => '目前使用這個';
-
-  @override
-  String get sources_stopUsingShort => '取消使用';
-
-  @override
-  String get sources_removeConfirmTitle => '移除來源？';
-
-  @override
-  String sources_removeConfirmMessage(String name) {
-    return '確定要移除「$name」嗎？這個來源的清單會從圖書館消失，但已經下載到裝置上的遊戲會保留。';
-  }
+  String get sources_groupAddMember => '加入來源';
 
   @override
   String get sources_groupBadge => '群組';
@@ -1710,25 +1644,37 @@ class LZh extends L {
   String get sources_groupCreateHint => '適用於實際上是同一台伺服器的兩個位址';
 
   @override
-  String get sources_groupPickMember => '選擇要一起設成群組的來源';
+  String get sources_groupDissolve => '解散群組';
 
   @override
-  String get sources_groupSameTypeOnly => '只能和同類型的來源設成群組';
+  String sources_groupDissolveConfirm(String name) {
+    return '共用的清單留給「$name」，其他來源要重新同步。';
+  }
 
   @override
-  String get sources_groupNoCandidates => '沒有其他同類型的來源';
+  String get sources_groupDissolveTitle => '要解散群組嗎？';
+
+  @override
+  String get sources_groupLeave => '退出群組';
+
+  @override
+  String sources_groupLeaveConfirm(String name) {
+    return '「$name」不會留下任何遊戲清單，要重新同步。共用的清單留在群組裡。';
+  }
+
+  @override
+  String get sources_groupLeaveTitle => '要退出群組嗎？';
 
   @override
   String get sources_groupManage => '群組設定';
 
   @override
-  String get sources_groupRename => '重新命名群組';
+  String get sources_groupMemberHint => '按 ▶ 可以讓它退出群組；按 [A] 調整順序';
 
   @override
-  String get sources_groupNameLabel => '群組名稱';
-
-  @override
-  String get sources_groupModeTitle => '要用哪一台';
+  String sources_groupMembersCount(int count) {
+    return '$count 個來源';
+  }
 
   @override
   String get sources_groupModeAuto => '自動選擇';
@@ -1743,37 +1689,25 @@ class LZh extends L {
   String get sources_groupModeOrderedHint => '照你排的順序，用第一個通的';
 
   @override
+  String get sources_groupModeTitle => '要用哪一台';
+
+  @override
+  String get sources_groupNameLabel => '群組名稱';
+
+  @override
+  String get sources_groupNoCandidates => '沒有其他同類型的來源';
+
+  @override
+  String get sources_groupPickMember => '選擇要一起設成群組的來源';
+
+  @override
   String get sources_groupPreferred => '第一順位';
 
   @override
-  String get sources_groupAddMember => '加入來源';
+  String get sources_groupRename => '重新命名群組';
 
   @override
-  String get sources_groupLeave => '退出群組';
-
-  @override
-  String sources_groupLeaveConfirm(String name) {
-    return '「$name」不會留下任何遊戲清單，要重新同步。共用的清單留在群組裡。';
-  }
-
-  @override
-  String get sources_groupLeaveTitle => '要退出群組嗎？';
-
-  @override
-  String get sources_groupDissolve => '解散群組';
-
-  @override
-  String sources_groupDissolveConfirm(String name) {
-    return '共用的清單留給「$name」，其他來源要重新同步。';
-  }
-
-  @override
-  String get sources_groupDissolveTitle => '要解散群組嗎？';
-
-  @override
-  String sources_groupMembersCount(int count) {
-    return '$count 個來源';
-  }
+  String get sources_groupSameTypeOnly => '只能和同類型的來源設成群組';
 
   @override
   String sources_groupUsing(String name) {
@@ -1781,10 +1715,90 @@ class LZh extends L {
   }
 
   @override
+  String get sources_moveDown => '往下移';
+
+  @override
   String get sources_moveUp => '往上移';
 
   @override
-  String get sources_moveDown => '往下移';
+  String get sources_nextSource => '下一個來源';
+
+  @override
+  String get sources_prevSource => '上一個來源';
+
+  @override
+  String sources_removeConfirmMessage(String name) {
+    return '確定要移除「$name」嗎？這個來源的清單會從圖書館消失，但已經下載到裝置上的遊戲會保留。';
+  }
+
+  @override
+  String get sources_removeConfirmTitle => '移除來源？';
+
+  @override
+  String get sources_removeRoute => '刪除這條連線方式';
+
+  @override
+  String sources_removeRouteConfirm(String name) {
+    return '確定要移除「$name」嗎？這個來源的遊戲清單會留著，消失的只有這個位址。';
+  }
+
+  @override
+  String get sources_reorderHint => '用上下鍵移動位置，再按一次完成';
+
+  @override
+  String get sources_routeAuthHint => '留空就沿用來源的登入資訊；只有這個位址要求另一組登入時才填。';
+
+  @override
+  String get sources_routeAuthInherited => '沿用來源的登入資訊';
+
+  @override
+  String get sources_routeAuthOwn => '這條連線方式用自己的登入資訊';
+
+  @override
+  String get sources_routeAuthTitle => '這條連線方式的登入資訊';
+
+  @override
+  String get sources_routeAuto => '自動選擇';
+
+  @override
+  String get sources_routeAutoHint => '用回應最快的那條，網路變了會重新選';
+
+  @override
+  String get sources_routeAutoNoneReachable => '沒有任何連線方式有回應';
+
+  @override
+  String sources_routeAutoPicks(String route) {
+    return '會選「$route」';
+  }
+
+  @override
+  String get sources_routeCannotRemoveLast => '最後一條連線方式不能移除';
+
+  @override
+  String get sources_routeChecking => '檢查中…';
+
+  @override
+  String get sources_routeDuplicate => '這個來源已經有一條指向同一個位址的連線方式';
+
+  @override
+  String get sources_routeFastest => '最快';
+
+  @override
+  String get sources_routeInUse => '使用中';
+
+  @override
+  String sources_routeLatencyMs(int ms) {
+    return '$ms ms';
+  }
+
+  @override
+  String get sources_routeLock => '鎖定這條路線';
+
+  @override
+  String get sources_routeNoAnswer => '沒有回應';
+
+  @override
+  String get sources_routeOnlyOne => '這個來源只有一條連線方式';
 
   @override
   String get sources_routeOrdered => '照我排的順序';
@@ -1793,25 +1807,39 @@ class LZh extends L {
   String get sources_routeOrderedHint => '照你排的順序，用第一條通的';
 
   @override
-  String get sources_reorderHint => '用上下鍵移動位置，再按一次完成';
+  String get sources_routeOwnLogin => '專屬登入';
 
   @override
-  String get sources_groupMemberHint => '按 ▶ 可以讓它退出群組；按 [A] 調整順序';
+  String get sources_routePinned => '已鎖定';
+
+  @override
+  String get sources_routeReachable => '連得上';
+
+  @override
+  String get sources_routeReleasePin => '解除鎖定，重新選最快的那條';
 
   @override
   String get sources_routeRowHint => '選這一列排順序；按 ▶ 移到右邊的圖示：修改或移除';
 
   @override
-  String get sources_routeUse => '使用這條路線';
-
-  @override
-  String get sources_routeLock => '鎖定這條路線';
+  String get sources_routeSameServerHint =>
+      '這些都是通往同一台伺服器的路。某個位址要求另一組登入時，可以只幫那一條設定登入資訊。';
 
   @override
   String get sources_routeUnlock => '解除鎖定';
 
   @override
-  String sources_removeRouteConfirm(String name) {
-    return '確定要移除「$name」嗎？這個來源的遊戲清單會留著，消失的只有這個位址。';
-  }
+  String get sources_routeUse => '使用這條路線';
+
+  @override
+  String get sources_setFallback => '代理來源';
+
+  @override
+  String get sources_stopUsingShort => '取消使用';
+
+  @override
+  String get sources_switchSource => '切換來源';
+
+  @override
+  String get sources_useThisShort => '目前使用這個';
 }

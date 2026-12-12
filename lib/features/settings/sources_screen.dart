@@ -14,6 +14,7 @@ import '../../models/system_model.dart';
 import '../../providers/app_providers.dart';
 import '../../providers/game_providers.dart';
 import '../../providers/library_providers.dart';
+import '../../widgets/state_views.dart';
 import '../../providers/source_health_providers.dart';
 import '../../services/romm_api_service.dart';
 import '../../services/romm_pairing_service.dart';
@@ -28,6 +29,7 @@ import '../pairing/qr_pairing_screen.dart';
 import '../sources/fallback_picker_overlay.dart';
 import '../sources/manual_source_add_screen.dart';
 import '../sources/source_mappings_screen.dart';
+import '../sources/source_endpoints_screen.dart';
 
 /// Verwaltungs-Screen für alle gepairten / konfigurierten [Source]s.
 ///
@@ -615,7 +617,15 @@ class _SourcesScreenState extends ConsumerState<SourcesScreen>
     }
   }
 
-
+  Future<void> _editEndpoints(Source source) async {
+    setState(() => _activeActionsSource = null);
+    await Navigator.of(context).push<bool>(MaterialPageRoute(
+        builder: (_) => SourceEndpointsScreen(source: source)));
+    if (!mounted) return;
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted) _cardFocusNodes[source.id]?.requestFocus();
+    });
+  }
   void _closeSourceActions() {
     if (_activeActionsSource == null) return;
     final source = _activeActionsSource!;
@@ -789,10 +799,47 @@ class _SourcesScreenState extends ConsumerState<SourcesScreen>
                   child: state.loading
                       ? const Center(child: CircularProgressIndicator())
                       : state.sources.isEmpty
-                          ? _EmptyState(
-                              rs: rs,
-                              focusNode: _addEmptyFocus,
-                              onAdd: _addSource,
+                          ? EmptyStateView(
+                              icon: Icons.cloud_off_outlined,
+                              title: L.of(context).sources_noSourcesYet,
+                              subtitle:
+                                  L.of(context).sources_noSourcesDescription,
+                              action: ConsoleFocusable(
+                                focusNode: _addEmptyFocus,
+                                autofocus: true,
+                                onSelect: _addSource,
+                                child: Container(
+                                  padding: EdgeInsets.symmetric(
+                                    horizontal: rs.spacing.lg,
+                                    vertical: rs.spacing.md,
+                                  ),
+                                  decoration: BoxDecoration(
+                                    color: AppTheme.primaryColor
+                                        .withValues(alpha: 0.2),
+                                    borderRadius: BorderRadius.circular(8),
+                                    border: Border.all(
+                                      color: AppTheme.primaryColor,
+                                      width: 2,
+                                    ),
+                                  ),
+                                  child: Row(
+                                    mainAxisSize: MainAxisSize.min,
+                                    children: [
+                                      const Icon(Icons.add,
+                                          color: AppTheme.primaryColor),
+                                      const SizedBox(width: 8),
+                                      Text(
+                                        L.of(context).sources_addSource,
+                                        style: const TextStyle(
+                                          color: AppTheme.primaryColor,
+                                          fontWeight: FontWeight.w600,
+                                          letterSpacing: 1,
+                                        ),
+                                      ),
+                                    ],
+                                  ),
+                                ),
+                              ),
                             )
                           : _SourceList(
                               sources: state.sources,
@@ -825,6 +872,7 @@ class _SourcesScreenState extends ConsumerState<SourcesScreen>
                 onToggleActive: () =>
                     _toggleActiveSource(_activeActionsSource!),
                 hasOtherSources: state.sources.length > 1,
+                onEditEndpoints: () => _editEndpoints(_activeActionsSource!),
               ),
             if (_showTypePicker)
               _SourceTypePickerOverlay(
@@ -925,89 +973,6 @@ class _Header extends StatelessWidget {
             ),
           ),
         ],
-      ),
-    );
-  }
-}
-
-class _EmptyState extends StatelessWidget {
-  const _EmptyState({
-    required this.rs,
-    required this.focusNode,
-    required this.onAdd,
-  });
-  final Responsive rs;
-  final FocusNode focusNode;
-  final VoidCallback onAdd;
-
-  @override
-  Widget build(BuildContext context) {
-    return Center(
-      child: ConstrainedBox(
-        constraints: const BoxConstraints(maxWidth: 480),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Icon(
-              Icons.cloud_off_outlined,
-              size: rs.isSmall ? 56 : 72,
-              color: Colors.white24,
-            ),
-            SizedBox(height: rs.spacing.lg),
-            Text(
-              L.of(context).sources_noSourcesYet,
-              style: TextStyle(
-                color: Colors.white,
-                fontSize: rs.isSmall ? 16 : 20,
-                fontWeight: FontWeight.w600,
-              ),
-            ),
-            SizedBox(height: rs.spacing.sm),
-            Padding(
-              padding: EdgeInsets.symmetric(horizontal: rs.spacing.lg),
-              child: Text(
-                L.of(context).sources_noSourcesDescription,
-                textAlign: TextAlign.center,
-                style: TextStyle(
-                  color: Colors.grey.shade500,
-                  fontSize: rs.isSmall ? 11 : 13,
-                ),
-              ),
-            ),
-            SizedBox(height: rs.spacing.lg),
-            ConsoleFocusable(
-              focusNode: focusNode,
-              autofocus: true,
-              onSelect: onAdd,
-              child: Container(
-                padding: EdgeInsets.symmetric(
-                  horizontal: rs.spacing.lg,
-                  vertical: rs.spacing.md,
-                ),
-                decoration: BoxDecoration(
-                  color: AppTheme.primaryColor.withValues(alpha: 0.2),
-                  borderRadius: BorderRadius.circular(8),
-                  border: Border.all(color: AppTheme.primaryColor, width: 2),
-                ),
-                child: Row(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    const Icon(Icons.add, color: AppTheme.primaryColor),
-                    const SizedBox(width: 8),
-                    Text(
-                      L.of(context).sources_addSource,
-                      style: const TextStyle(
-                        color: AppTheme.primaryColor,
-                        fontWeight: FontWeight.w600,
-                        letterSpacing: 1,
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-            ),
-          ],
-        ),
       ),
     );
   }
@@ -1395,7 +1360,7 @@ class _SourceCard extends ConsumerWidget {
                           ),
                           child: Text(
                             L.of(context).sources_borrowed,
-                            style: TextStyle(
+                            style: const TextStyle(
                               color: Colors.lightBlueAccent,
                               fontSize: 9,
                               fontWeight: FontWeight.w700,
@@ -1415,7 +1380,7 @@ class _SourceCard extends ConsumerWidget {
                           ),
                           child: Text(
                             L.of(context).sources_off,
-                            style: TextStyle(
+                            style: const TextStyle(
                               color: Colors.white54,
                               fontSize: 9,
                               fontWeight: FontWeight.w700,
@@ -1534,6 +1499,7 @@ class _SourceActionsOverlay extends ConsumerStatefulWidget {
     required this.onToggleActive,
     required this.isActive,
     required this.hasOtherSources,
+    required this.onEditEndpoints,
   });
 
   final Source source;
@@ -1546,6 +1512,7 @@ class _SourceActionsOverlay extends ConsumerStatefulWidget {
   final VoidCallback onToggleActive;
   final bool isActive;
   final bool hasOtherSources;
+  final VoidCallback onEditEndpoints;
 
   @override
   ConsumerState<_SourceActionsOverlay> createState() =>
@@ -1553,9 +1520,23 @@ class _SourceActionsOverlay extends ConsumerStatefulWidget {
 }
 
 class _SourceActionsOverlayState extends ConsumerState<_SourceActionsOverlay> {
-  final FocusNode _scopeFocus =
-      FocusNode(debugLabel: 'source_actions_overlay');
+  final FocusNode _scopeFocus = FocusNode(debugLabel: 'source_actions_overlay');
   int _selectedIndex = 0;
+  final _actionKeys = <int, GlobalKey>{};
+
+  void _scrollSelectedIntoView() {
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted) return;
+      final selected = _actionKeys[_selectedIndex]?.currentContext;
+      if (selected != null) {
+        Scrollable.ensureVisible(
+          selected,
+          alignment: 0.5,
+          duration: const Duration(milliseconds: 100),
+        );
+      }
+    });
+  }
 
   /// Build the ordered list of actions for the current source. Re-pair is
   /// only offered for RomM sources because the QR/code flow is RomM-only.
@@ -1563,6 +1544,12 @@ class _SourceActionsOverlayState extends ConsumerState<_SourceActionsOverlay> {
     final src = widget.source;
     final l = L.of(context);
     return [
+      if (src.type == SourceType.romm || src.type == SourceType.web)
+        _OverlayAction(
+          icon: Icons.alt_route,
+          label: l.sources_endpoints,
+          onActivate: widget.onEditEndpoints,
+        ),
       if (src.type == SourceType.romm)
         _OverlayAction(
           icon: Icons.qr_code_2,
@@ -1580,6 +1567,12 @@ class _SourceActionsOverlayState extends ConsumerState<_SourceActionsOverlay> {
         label: '代理設定',
         onActivate: widget.onEditFallback,
       ),
+      if (src.type == SourceType.romm || src.type == SourceType.web)
+        _OverlayAction(
+          icon: Icons.dns_outlined,
+          label: '備用網址 / 端點',
+          onActivate: widget.onEditEndpoints,
+        ),
       _OverlayAction(
         icon: src.enabled ? Icons.toggle_off : Icons.toggle_on,
         label: src.enabled ? l.sources_disable : l.sources_enable,
@@ -1617,6 +1610,7 @@ class _SourceActionsOverlayState extends ConsumerState<_SourceActionsOverlay> {
       setState(() {
         _selectedIndex = (_selectedIndex - 1 + count) % count;
       });
+      _scrollSelectedIntoView();
       ref.read(feedbackServiceProvider).tick();
       return KeyEventResult.handled;
     }
@@ -1624,6 +1618,7 @@ class _SourceActionsOverlayState extends ConsumerState<_SourceActionsOverlay> {
       setState(() {
         _selectedIndex = (_selectedIndex + 1) % count;
       });
+      _scrollSelectedIntoView();
       ref.read(feedbackServiceProvider).tick();
       return KeyEventResult.handled;
     }
@@ -1693,99 +1688,100 @@ class _SourceActionsOverlayState extends ConsumerState<_SourceActionsOverlay> {
                   // by 39px once the routes and backup entries were added.
                   child: SingleChildScrollView(
                     child: Column(
-                    mainAxisSize: MainAxisSize.min,
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(
-                        src.name,
-                        style: const TextStyle(
-                          color: Colors.white,
-                          fontSize: 18,
-                          fontWeight: FontWeight.w600,
-                        ),
-                      ),
-                      const SizedBox(height: 4),
-                      Row(
-                        children: [
-                          Expanded(
-                            child: Text(
-                              src.hostLabel,
-                              overflow: TextOverflow.ellipsis,
-                              style: const TextStyle(
-                                color: Colors.white54,
-                                fontSize: 12,
-                                fontFamily: 'monospace',
-                              ),
-                            ),
+                      mainAxisSize: MainAxisSize.min,
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          src.name,
+                          style: const TextStyle(
+                            color: Colors.white,
+                            fontSize: 18,
+                            fontWeight: FontWeight.w600,
                           ),
-                          // Second entry for "show this source": the row eye
-                          // is touch-only, this one answers [X] as well. A
-                          // corner icon rather than another row — the menu
-                          // already outgrew a 3.92" screen once.
-                          GestureDetector(
-                            behavior: HitTestBehavior.opaque,
-                            onTap: widget.onToggleActive,
-                            child: Padding(
-                              padding: const EdgeInsets.only(left: 8),
-                              // Icon only. A bare "X" beside it read as a
-                              // close button, and spelling out a button name
-                              // here would go stale against the user's
-                              // controller layout anyway — the footer hint
-                              // is where the key belongs.
-                              //
-                              // A tick, not an eye: this marks the source in
-                              // use. The eye means what is on screen, and the
-                              // two must not wear the same icon.
-                              child: Icon(
-                                widget.isActive
-                                    ? Icons.check_circle
-                                    : Icons.radio_button_unchecked,
-                                size: 18,
-                                color: widget.isActive
-                                    ? const Color(0xFF7BC67B)
-                                    : Colors.white38,
+                        ),
+                        const SizedBox(height: 4),
+                        Row(
+                          children: [
+                            Expanded(
+                              child: Text(
+                                src.hostLabel,
+                                overflow: TextOverflow.ellipsis,
+                                style: const TextStyle(
+                                  color: Colors.white54,
+                                  fontSize: 12,
+                                  fontFamily: 'monospace',
+                                ),
                               ),
                             ),
+                            // Second entry for "show this source": the row eye
+                            // is touch-only, this one answers [X] as well. A
+                            // corner icon rather than another row — the menu
+                            // already outgrew a 3.92" screen once.
+                            GestureDetector(
+                              behavior: HitTestBehavior.opaque,
+                              onTap: widget.onToggleActive,
+                              child: Padding(
+                                padding: const EdgeInsets.only(left: 8),
+                                // Icon only. A bare "X" beside it read as a
+                                // close button, and spelling out a button name
+                                // here would go stale against the user's
+                                // controller layout anyway — the footer hint
+                                // is where the key belongs.
+                                //
+                                // A tick, not an eye: this marks the source in
+                                // use. The eye means what is on screen, and the
+                                // two must not wear the same icon.
+                                child: Icon(
+                                  widget.isActive
+                                      ? Icons.check_circle
+                                      : Icons.radio_button_unchecked,
+                                  size: 18,
+                                  color: widget.isActive
+                                      ? const Color(0xFF7BC67B)
+                                      : Colors.white38,
+                                ),
+                              ),
+                            ),
+                          ],
+                        ),
+                        const SizedBox(height: 20),
+                        for (int i = 0; i < actions.length; i++) ...[
+                          if (i > 0) const SizedBox(height: 8),
+                          _OverlayButton(
+                            key: _actionKeys.putIfAbsent(i, GlobalKey.new),
+                            icon: actions[i].icon,
+                            label: actions[i].label,
+                            selected: _selectedIndex == i,
+                            destructive: actions[i].destructive,
+                            subdued: actions[i].cancelStyle,
+                            // Tapping runs the action outright rather than just
+                            // moving the cursor to it — a second tap to confirm
+                            // what you already touched is pure friction.
+                            onTap: () {
+                              setState(() => _selectedIndex = i);
+                              _activate();
+                            },
                           ),
                         ],
-                      ),
-                      const SizedBox(height: 20),
-                      for (int i = 0; i < actions.length; i++) ...[
-                        if (i > 0) const SizedBox(height: 8),
-                        _OverlayButton(
-                          icon: actions[i].icon,
-                          label: actions[i].label,
-                          selected: _selectedIndex == i,
-                          destructive: actions[i].destructive,
-                          subdued: actions[i].cancelStyle,
-                          // Tapping runs the action outright rather than just
-                          // moving the cursor to it — a second tap to confirm
-                          // what you already touched is pure friction.
-                          onTap: () {
-                            setState(() => _selectedIndex = i);
-                            _activate();
-                          },
+                        const SizedBox(height: 12),
+                        // Real buttons, not a typed-out line. The old one was a
+                        // hardcoded Chinese string that named [A]/[X]/[B] — wrong
+                        // on two of the three controller layouts, untranslated in
+                        // the other six languages, and dead under a finger.
+                        ConsoleHud(
+                          embedded: true,
+                          dpad: (label: '↑↓', action: l.common_navigate),
+                          a: HudAction(l.common_select, onTap: _activate),
+                          b: HudAction(l.common_back, onTap: widget.onClose),
+                          x: HudAction(
+                            widget.isActive
+                                ? l.sources_stopUsingShort
+                                : l.sources_useThisShort,
+                            onTap: widget.onToggleActive,
+                          ),
                         ),
                       ],
-                      const SizedBox(height: 12),
-                      // Real buttons, not a typed-out line. The old one was a
-                      // hardcoded Chinese string that named [A]/[X]/[B] — wrong
-                      // on two of the three controller layouts, untranslated in
-                      // the other six languages, and dead under a finger.
-                      ConsoleHud(
-                        embedded: true,
-                        dpad: (label: '↑↓', action: l.common_navigate),
-                        a: HudAction(l.common_select, onTap: _activate),
-                        b: HudAction(l.common_back, onTap: widget.onClose),
-                        x: HudAction(
-                          widget.isActive
-                              ? l.sources_stopUsingShort
-                              : l.sources_useThisShort,
-                          onTap: widget.onToggleActive,
-                        ),
-                      ),
-                    ],
-                  ),
+                    ),
                   ),
                 ),
               ),
@@ -1815,6 +1811,7 @@ class _OverlayAction {
 
 class _OverlayButton extends StatelessWidget {
   const _OverlayButton({
+    super.key,
     required this.icon,
     required this.label,
     required this.selected,
@@ -2022,7 +2019,7 @@ class _SourceTypePickerOverlayState
                     children: [
                       Text(
                         l.sources_addSource,
-                        style: TextStyle(
+                        style: const TextStyle(
                           color: Colors.white,
                           fontSize: 18,
                           fontWeight: FontWeight.w600,
@@ -2101,7 +2098,7 @@ class _TypeOptionTile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final color = AppTheme.primaryColor;
+    const color = AppTheme.primaryColor;
     return GestureDetector(
       behavior: HitTestBehavior.opaque,
       onTap: onTap,
