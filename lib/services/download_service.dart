@@ -160,6 +160,18 @@ class DownloadService {
       await _smbService.cancelDownload(smbId);
     }
 
+    // Cancel active Minerva BT task on RomM NAS
+    final mBase = _activeMinervaBaseUrl;
+    final mGid = _activeMinervaGid;
+    final mHeaders = _activeMinervaHeaders;
+    _activeMinervaBaseUrl = null;
+    _activeMinervaGid = null;
+    _activeMinervaHeaders = null;
+    _isMinervaPaused = false;
+    if (mBase != null && mGid != null) {
+      await _sendMinervaTaskAction(mBase, mGid, 'DELETE', '', mHeaders);
+    }
+
     // Close active FTP connections
     try {
       await _activeConnectionCleanup?.call();
@@ -1318,6 +1330,58 @@ class DownloadService {
   @visibleForTesting
   static Duration minervaPollInterval = const Duration(milliseconds: 1500);
 
+  String? _activeMinervaBaseUrl;
+  String? _activeMinervaGid;
+  Map<String, String>? _activeMinervaHeaders;
+  bool _isMinervaPaused = false;
+
+  bool get hasActiveMinervaTask => _activeMinervaGid != null;
+  bool get isMinervaPaused => _isMinervaPaused;
+
+  /// Pauses or resumes the active Minerva BT task on the RomM NAS.
+  Future<bool> toggleMinervaPause() async {
+    final base = _activeMinervaBaseUrl;
+    final gid = _activeMinervaGid;
+    if (base == null || gid == null) return false;
+    final action = _isMinervaPaused ? 'resume' : 'pause';
+    final ok = await _sendMinervaTaskAction(
+      base,
+      gid,
+      'POST',
+      '/$action',
+      _activeMinervaHeaders,
+    );
+    if (ok) {
+      _isMinervaPaused = !_isMinervaPaused;
+    }
+    return _isMinervaPaused;
+  }
+
+  Future<bool> _sendMinervaTaskAction(
+    String baseUrl,
+    String gid,
+    String method,
+    String suffix,
+    Map<String, String>? headers,
+  ) async {
+    final client = HttpClient()
+      ..connectionTimeout = NetworkTimeouts.httpConnect
+      ..idleTimeout = NetworkTimeouts.httpIdle;
+    try {
+      final uri = Uri.parse('$baseUrl/api/minerva/tasks/$gid$suffix');
+      final req = await client.openUrl(method, uri);
+      headers?.forEach(req.headers.set);
+      final res = await req.close();
+      await res.drain<void>();
+      return res.statusCode >= 200 && res.statusCode < 300;
+    } catch (e) {
+      debugPrint('DownloadService: Minerva $method $suffix failed: $e');
+      return false;
+    } finally {
+      client.close(force: true);
+    }
+  }
+
   /// Triggers an on-demand Minerva Aria2 BT download on a custom RomM server
   /// when a cloud-only ROM returns HTTP 404, polls `/api/minerva/tasks` until
   /// the NAS finishes importing the file, and returns `true` if ready to retry
@@ -1360,6 +1424,11 @@ class DownloadService {
         }
       } catch (_) {}
 
+      _activeMinervaBaseUrl = baseUrl;
+      _activeMinervaGid = gid;
+      _activeMinervaHeaders = headers;
+      _isMinervaPaused = false;
+
       final tasksUri = Uri.parse('$baseUrl/api/minerva/tasks');
       var missingPolls = 0;
       while (!_isCancelled) {
@@ -1399,7 +1468,14 @@ class DownloadService {
         }
         missingPolls = 0;
 
+        final matchedGid = matched['gid']?.toString();
+        if (matchedGid != null && matchedGid.isNotEmpty) {
+          gid = matchedGid;
+          _activeMinervaGid = matchedGid;
+        }
+
         final status = matched['status']?.toString() ?? '';
+        _isMinervaPaused = status == 'paused';
         if (status == 'completed') {
           return true;
         }
@@ -1426,6 +1502,10 @@ class DownloadService {
       }
       return true;
     } finally {
+      _activeMinervaBaseUrl = null;
+      _activeMinervaGid = null;
+      _activeMinervaHeaders = null;
+      _isMinervaPaused = false;
       client.close(force: true);
     }
   }

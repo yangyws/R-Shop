@@ -19,6 +19,8 @@ class DownloadItemCard extends StatelessWidget {
   final ValueChanged<bool> onHover;
   final bool isFocused;
   final bool isHovered;
+  final bool isMinervaPaused;
+  final VoidCallback? onTogglePause;
 
   const DownloadItemCard({
     super.key,
@@ -28,6 +30,8 @@ class DownloadItemCard extends StatelessWidget {
     required this.onHover,
     this.isFocused = false,
     this.isHovered = false,
+    this.isMinervaPaused = false,
+    this.onTogglePause,
   });
 
   @override
@@ -154,6 +158,38 @@ class DownloadItemCard extends StatelessWidget {
                     ),
                   ),
                   SizedBox(width: rs.spacing.sm),
+                  // Optional Minerva BT pause/resume button
+                  if (onTogglePause != null && item.isActive) ...[
+                    GestureDetector(
+                      onTap: onTogglePause,
+                      child: Container(
+                        padding: const EdgeInsets.all(6),
+                        decoration: BoxDecoration(
+                          color: (isMinervaPaused
+                                  ? Colors.amber
+                                  : Colors.lightBlueAccent)
+                              .withValues(alpha: 0.18),
+                          borderRadius: BorderRadius.circular(8),
+                          border: Border.all(
+                            color: (isMinervaPaused
+                                    ? Colors.amber
+                                    : Colors.lightBlueAccent)
+                                .withValues(alpha: 0.55),
+                          ),
+                        ),
+                        child: Icon(
+                          isMinervaPaused
+                              ? Icons.play_arrow_rounded
+                              : Icons.pause_rounded,
+                          size: rs.isSmall ? 16 : 18,
+                          color: isMinervaPaused
+                              ? Colors.amber
+                              : Colors.lightBlueAccent,
+                        ),
+                      ),
+                    ),
+                    SizedBox(width: rs.spacing.xs),
+                  ],
                   // Action button
                   DownloadActionButton(
                     item: item,

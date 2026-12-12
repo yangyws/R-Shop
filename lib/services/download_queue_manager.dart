@@ -244,6 +244,19 @@ class DownloadQueueManager extends ChangeNotifier {
     return id;
   }
 
+  bool isMinervaBtActive(String id) =>
+      _downloadServices[id]?.hasActiveMinervaTask ?? false;
+
+  bool isMinervaBtPaused(String id) =>
+      _downloadServices[id]?.isMinervaPaused ?? false;
+
+  Future<void> toggleMinervaPause(String id) async {
+    final svc = _downloadServices[id];
+    if (svc == null || !svc.hasActiveMinervaTask) return;
+    await svc.toggleMinervaPause();
+    _safeNotify();
+  }
+
   Future<void> cancelDownload(String id) async {
     final item = _state.getDownloadById(id);
     if (item == null) return;

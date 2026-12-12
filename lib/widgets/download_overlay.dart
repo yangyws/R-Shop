@@ -841,19 +841,26 @@ class _DownloadModalState extends ConsumerState<_DownloadModal>
           begin: const Offset(0, 0.15),
           end: Offset.zero,
         ).animate(itemAnimation),
-        child: DownloadItemCard(
-          item: item,
-          index: index,
-          isFocused: item.id == _focusedItemId,
-          isHovered: item.id == _hoveredItemId,
-          onTap: () => _performAction(item),
-          onHover: (isHovering) {
-            setState(() => _hoveredItemId = isHovering ? item.id : null);
-            WidgetsBinding.instance.addPostFrameCallback((_) {
-              if (mounted) _checkHudOverlap();
-            });
-          },
-        ),
+        child: Builder(builder: (context) {
+          final qm = ref.watch(downloadQueueManagerProvider);
+          final isBtActive = qm.isMinervaBtActive(item.id);
+          return DownloadItemCard(
+            item: item,
+            index: index,
+            isFocused: item.id == _focusedItemId,
+            isHovered: item.id == _hoveredItemId,
+            isMinervaPaused: qm.isMinervaBtPaused(item.id),
+            onTogglePause:
+                isBtActive ? () => qm.toggleMinervaPause(item.id) : null,
+            onTap: () => _performAction(item),
+            onHover: (isHovering) {
+              setState(() => _hoveredItemId = isHovering ? item.id : null);
+              WidgetsBinding.instance.addPostFrameCallback((_) {
+                if (mounted) _checkHudOverlap();
+              });
+            },
+          );
+        }),
       ),
     );
   }
