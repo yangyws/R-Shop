@@ -24,7 +24,7 @@ android {
     }
 
     defaultConfig {
-        applicationId = "com.retro.rshop"
+        applicationId = "com.retro.rshop.tw"
 
         // Version values are pulled from pubspec.yaml automatically
         minSdk = flutter.minSdkVersion
