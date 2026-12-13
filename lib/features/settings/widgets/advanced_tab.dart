@@ -12,6 +12,7 @@ import '../../../services/thumbnail_service.dart';
 import '../../../utils/friendly_error.dart';
 import '../../../widgets/console_notification.dart';
 import '../models/settings_entry.dart';
+import 'priority_order_dialog.dart';
 import 'settings_list_view.dart';
 
 class SettingsAdvancedTab extends ConsumerStatefulWidget {
@@ -128,6 +129,8 @@ class _SettingsAdvancedTabState extends ConsumerState<SettingsAdvancedTab> {
     final l = L.of(context);
     final syncTimeout = ref.watch(syncTimeoutProvider);
     final syncCooldown = ref.watch(syncCooldownProvider);
+    final titleLangOrder = ref.watch(titleLanguagePriorityProvider);
+    final regionOrder = ref.watch(regionPriorityProvider);
     final allowHttp = ref.watch(allowNonLanHttpProvider);
     final maxDownloads =
         ref.watch(downloadQueueManagerProvider).state.maxConcurrent;
@@ -179,6 +182,44 @@ class _SettingsAdvancedTabState extends ConsumerState<SettingsAdvancedTab> {
             onCycle: () {
               ref.read(syncCooldownProvider.notifier).cycle();
               ref.read(feedbackServiceProvider).tick();
+            },
+          ),
+          SettingsEntry.nav(
+            icon: Icons.translate_outlined,
+            title: '遊戲名稱語言優先順序',
+            subtitle: formatTitleLangOrder(titleLangOrder),
+            onSelect: () {
+              final feedback = ref.read(feedbackServiceProvider);
+              feedback.tick();
+              showPriorityOrderDialog(
+                context: context,
+                title: '遊戲名稱語言優先順序',
+                icon: Icons.translate_outlined,
+                initialOrder: titleLangOrder,
+                labels: titleLangLabels,
+                onTick: feedback.tick,
+                onSave: (order) =>
+                    ref.read(titleLanguagePriorityProvider.notifier).setOrder(order),
+              );
+            },
+          ),
+          SettingsEntry.nav(
+            icon: Icons.public_outlined,
+            title: '遊戲地區優先順序',
+            subtitle: formatRegionOrder(regionOrder),
+            onSelect: () {
+              final feedback = ref.read(feedbackServiceProvider);
+              feedback.tick();
+              showPriorityOrderDialog(
+                context: context,
+                title: '遊戲地區優先順序',
+                icon: Icons.public_outlined,
+                initialOrder: regionOrder,
+                labels: regionLabels,
+                onTick: feedback.tick,
+                onSave: (order) =>
+                    ref.read(regionPriorityProvider.notifier).setOrder(order),
+              );
             },
           ),
         ]),
