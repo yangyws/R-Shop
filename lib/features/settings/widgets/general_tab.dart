@@ -19,6 +19,25 @@ const _localeNames = <String, String>{
   'zh': '繁體中文',
 };
 
+String _formatTitleLangOrder(List<String> order) {
+  const labels = {'zh': '繁中', 'ja': '日文', 'en': '英文'};
+  return order.map((c) => labels[c] ?? c.toUpperCase()).join(' > ');
+}
+
+String _formatRegionOrder(List<String> order) {
+  if (order.isEmpty) return '台/港/亞 > 日 > 美 > 歐';
+  const labels = {
+    'TW': '台',
+    'HK': '港',
+    'AS': '亞',
+    'JP': '日',
+    'US': '美',
+    'EU': '歐',
+    'W': '世界',
+  };
+  return order.take(5).map((c) => labels[c] ?? c).join(' > ');
+}
+
 class SettingsGeneralTab extends ConsumerWidget {
   final FocusNode firstFocusNode;
 
@@ -31,6 +50,8 @@ class SettingsGeneralTab extends ConsumerWidget {
     final hideEmpty = ref.watch(hideEmptyConsolesProvider);
     final layout = ref.watch(controllerLayoutProvider);
     final localeOverride = ref.watch(localeProvider);
+    final titleLangOrder = ref.watch(titleLanguagePriorityProvider);
+    final regionOrder = ref.watch(regionPriorityProvider);
     final localeName = localeOverride == null
         ? l.settings_languageSystem
         : _localeNames[localeOverride.languageCode] ?? localeOverride.languageCode;
@@ -111,6 +132,24 @@ class SettingsGeneralTab extends ConsumerWidget {
             onCycle: () {
               ref.read(feedbackServiceProvider).tick();
               ref.read(localeProvider.notifier).cycle(L.supportedLocales);
+            },
+          ),
+          SettingsEntry.cycle(
+            title: '遊戲名稱語言優先順序',
+            subtitle: _formatTitleLangOrder(titleLangOrder),
+            displayValue: titleLangOrder.map((c) => c.toUpperCase()).join('>'),
+            onCycle: () {
+              ref.read(feedbackServiceProvider).tick();
+              ref.read(titleLanguagePriorityProvider.notifier).cycle();
+            },
+          ),
+          SettingsEntry.cycle(
+            title: '遊戲地區優先順序',
+            subtitle: _formatRegionOrder(regionOrder),
+            displayValue: regionOrder.take(4).join('>'),
+            onCycle: () {
+              ref.read(feedbackServiceProvider).tick();
+              ref.read(regionPriorityProvider.notifier).cycle();
             },
           ),
         ]),

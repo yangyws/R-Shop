@@ -67,6 +67,14 @@ class _FakeStorageService extends StorageService {
   @override
   Future<void> setLocaleOverride(String? code) async {}
   @override
+  List<String> getTitleLanguagePriority() => ['zh', 'ja', 'en'];
+  @override
+  Future<void> setTitleLanguagePriority(List<String> order) async {}
+  @override
+  List<String> getRegionPriority() => ['TW', 'HK', 'AS', 'JP', 'US', 'EU', 'W'];
+  @override
+  Future<void> setRegionPriority(List<String> order) async {}
+  @override
   int getSyncTimeoutSeconds() => 60;
   @override
   Future<void> setSyncTimeoutSeconds(int value) async {}

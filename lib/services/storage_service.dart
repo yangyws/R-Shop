@@ -36,6 +36,10 @@ class StorageService {
   static const _hideEmptyConsolesKey = 'hide_empty_consoles';
   static const _startHintShownKey = 'start_hint_shown';
   static const _localeOverrideKey = 'locale_override';
+  static const titleLanguagePriorityKey = 'title_language_priority';
+  static const defaultTitleLanguageOrder = ['zh', 'ja', 'en'];
+  static const regionPriorityKey = 'region_priority';
+  static const defaultRegionOrder = ['TW', 'HK', 'AS', 'JP', 'US', 'EU', 'W'];
   static const _syncTimeoutSecondsKey = 'sync_timeout_seconds';
   static const _syncCooldownMinutesKey = 'sync_cooldown_minutes';
   static const _lastSyncPrefix = 'last_sync_';
@@ -416,6 +420,36 @@ class StorageService {
     } else {
       await _prefs!.setString(_localeOverrideKey, code);
     }
+  }
+
+  // Title language priority order (e.g. ['zh', 'ja', 'en'])
+  List<String> getTitleLanguagePriority() {
+    _ensureInitialized();
+    final raw = _prefs!.getStringList(titleLanguagePriorityKey);
+    if (raw == null || raw.isEmpty) {
+      return List<String>.from(defaultTitleLanguageOrder);
+    }
+    return raw;
+  }
+
+  Future<void> setTitleLanguagePriority(List<String> order) async {
+    _ensureInitialized();
+    await _prefs!.setStringList(titleLanguagePriorityKey, order);
+  }
+
+  // Region priority order (e.g. ['TW', 'HK', 'AS', 'JP', 'US', 'EU', 'W'])
+  List<String> getRegionPriority() {
+    _ensureInitialized();
+    final raw = _prefs!.getStringList(regionPriorityKey);
+    if (raw == null || raw.isEmpty) {
+      return List<String>.from(defaultRegionOrder);
+    }
+    return raw;
+  }
+
+  Future<void> setRegionPriority(List<String> order) async {
+    _ensureInitialized();
+    await _prefs!.setStringList(regionPriorityKey, order);
   }
 
   // Hide Empty Consoles

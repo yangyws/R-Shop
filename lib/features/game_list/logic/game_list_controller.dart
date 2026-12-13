@@ -252,6 +252,28 @@ class GameListController extends ChangeNotifier {
       languageCache[game.filename] = GameMetadata.extractLanguages(game.filename);
     }
 
+    List<String> regionOrder = StorageService.defaultRegionOrder;
+    try {
+      final customOrder = _storage?.getRegionPriority();
+      if (customOrder != null && customOrder.isNotEmpty) {
+        regionOrder = customOrder;
+      }
+    } catch (_) {
+      // MockStorageService in unit tests may not stub getRegionPriority
+    }
+    for (final list in groupedGames.values) {
+      if (list.length > 1) {
+        list.sort((a, b) {
+          final ra = GameMetadata.regionPriorityRank(
+              regionCache[a.filename]!, regionOrder);
+          final rb = GameMetadata.regionPriorityRank(
+              regionCache[b.filename]!, regionOrder);
+          if (ra != rb) return ra.compareTo(rb);
+          return a.filename.compareTo(b.filename);
+        });
+      }
+    }
+
     final options = buildFilterOptions(
       groupedGames: groupedGames,
       regionCache: regionCache,

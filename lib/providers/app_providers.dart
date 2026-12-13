@@ -322,6 +322,61 @@ final localeProvider =
   return LocaleNotifier(storage);
 });
 
+const titleLanguagePresets = <List<String>>[
+  ['zh', 'ja', 'en'],
+  ['zh', 'en', 'ja'],
+  ['ja', 'zh', 'en'],
+  ['ja', 'en', 'zh'],
+  ['en', 'zh', 'ja'],
+];
+
+class TitleLanguagePriorityNotifier extends StateNotifier<List<String>> {
+  final StorageService _storage;
+
+  TitleLanguagePriorityNotifier(this._storage)
+      : super(_storage.getTitleLanguagePriority());
+
+  Future<void> cycle() async {
+    final current = state.join(',');
+    final idx = titleLanguagePresets.indexWhere((p) => p.join(',') == current);
+    final next = titleLanguagePresets[(idx + 1) % titleLanguagePresets.length];
+    state = next;
+    await _storage.setTitleLanguagePriority(next);
+  }
+}
+
+final titleLanguagePriorityProvider =
+    StateNotifierProvider<TitleLanguagePriorityNotifier, List<String>>((ref) {
+  return TitleLanguagePriorityNotifier(ref.read(storageServiceProvider));
+});
+
+const regionPriorityPresets = <List<String>>[
+  ['TW', 'HK', 'AS', 'JP', 'US', 'EU', 'W'],
+  ['TW', 'HK', 'AS', 'US', 'JP', 'EU', 'W'],
+  ['JP', 'TW', 'HK', 'AS', 'US', 'EU', 'W'],
+  ['US', 'TW', 'HK', 'AS', 'JP', 'EU', 'W'],
+  ['EU', 'US', 'JP', 'TW', 'HK', 'AS', 'W'],
+];
+
+class RegionPriorityNotifier extends StateNotifier<List<String>> {
+  final StorageService _storage;
+
+  RegionPriorityNotifier(this._storage) : super(_storage.getRegionPriority());
+
+  Future<void> cycle() async {
+    final current = state.join(',');
+    final idx = regionPriorityPresets.indexWhere((p) => p.join(',') == current);
+    final next = regionPriorityPresets[(idx + 1) % regionPriorityPresets.length];
+    state = next;
+    await _storage.setRegionPriority(next);
+  }
+}
+
+final regionPriorityProvider =
+    StateNotifierProvider<RegionPriorityNotifier, List<String>>((ref) {
+  return RegionPriorityNotifier(ref.read(storageServiceProvider));
+});
+
 final favoriteGamesProvider =
     StateNotifierProvider<FavoriteGamesNotifier, List<String>>((ref) {
   return FavoriteGamesNotifier(ref.read(storageServiceProvider));

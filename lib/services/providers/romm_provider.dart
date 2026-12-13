@@ -1,16 +1,19 @@
 import 'dart:convert';
 
 import 'package:flutter/foundation.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../models/config/provider_config.dart';
 import '../../models/config/system_config.dart';
 import '../../models/game_item.dart';
 import '../../models/game_metadata_info.dart';
+import '../../utils/game_metadata.dart';
 import '../database_service.dart';
 import '../download_handle.dart';
 import '../http_endpoint_failover.dart';
 import '../romm_api_service.dart';
 import '../source_provider.dart';
+import '../storage_service.dart';
 
 export '../../models/game_metadata_info.dart' show SiblingInfo;
 
@@ -61,6 +64,16 @@ class RommProvider implements SourceProvider {
     }
 
     final roms = await _api.fetchRoms(_baseUrl, platformId, auth: _auth);
+    List<String> titleLangOrder = StorageService.defaultTitleLanguageOrder;
+    try {
+      final prefs = await SharedPreferences.getInstance();
+      final saved = prefs.getStringList(StorageService.titleLanguagePriorityKey);
+      if (saved != null && saved.isNotEmpty) {
+        titleLangOrder = saved;
+      }
+    } catch (_) {
+      // Ignore in unit tests without SharedPreferences binding
+    }
     final games = <GameItem>[];
     final metadata = <GameMetadataInfo>[];
     final now = DateTime.now().millisecondsSinceEpoch;
@@ -70,11 +83,16 @@ class RommProvider implements SourceProvider {
       final coverUrl = _api.buildCoverUrl(_baseUrl, rom);
 
       final rawName = rom.name.trim();
-      final displayName =
+      final baseName =
           (rawName.isEmpty || rom.missingFromFs || rawName == rom.fileName)
               ? GameItem.cleanDisplayName(
                   rawName.isNotEmpty ? rawName : rom.fileName)
               : rawName;
+      final displayName = GameMetadata.resolvePreferredTitle(
+        originalTitle: baseName,
+        alternativeNames: rom.alternativeNames,
+        priorityOrder: titleLangOrder,
+      );
 
       games.add(GameItem(
         filename: rom.fileName,

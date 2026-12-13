@@ -75,6 +75,66 @@ class GameMetadata {
     return name;
   }
 
+  static final RegExp _kanaRe = RegExp(r'[\u3040-\u30ff]');
+  static final RegExp _cjkRe = RegExp(r'[\u4e00-\u9fff]');
+
+  static bool _matchesLangScript(String title, String lang) {
+    switch (lang) {
+      case 'ja':
+        return _kanaRe.hasMatch(title);
+      case 'zh':
+        return _cjkRe.hasMatch(title) && !_kanaRe.hasMatch(title);
+      case 'en':
+        return !_cjkRe.hasMatch(title) && !_kanaRe.hasMatch(title);
+      default:
+        return false;
+    }
+  }
+
+  /// Picks the preferred game title across [originalTitle] and [alternativeNames]
+  /// according to [priorityOrder] (e.g. `['zh', 'ja', 'en']`).
+  static String resolvePreferredTitle({
+    required String originalTitle,
+    required List<String> alternativeNames,
+    List<String> priorityOrder = const ['zh', 'ja', 'en'],
+  }) {
+    final candidates = <String>[
+      originalTitle.trim(),
+      ...alternativeNames.map((e) => e.trim()),
+    ].where((s) => s.isNotEmpty).toList();
+
+    for (final lang in priorityOrder) {
+      for (final title in candidates) {
+        if (_matchesLangScript(title, lang)) {
+          return title;
+        }
+      }
+    }
+    return originalTitle;
+  }
+
+  static String? _regionCodeFromName(String regionName) {
+    final low = regionName.toLowerCase();
+    if (low.contains('taiwan')) return 'TW';
+    if (low.contains('hong kong')) return 'HK';
+    if (low.contains('china')) return 'CN';
+    if (low.contains('asia')) return 'AS';
+    if (low.contains('japan')) return 'JP';
+    if (low.contains('usa')) return 'US';
+    if (low.contains('europe')) return 'EU';
+    if (low.contains('world')) return 'W';
+    if (low.contains('korea')) return 'KR';
+    return null;
+  }
+
+  /// Lower rank means higher priority according to [priorityOrder].
+  static int regionPriorityRank(RegionInfo info, List<String> priorityOrder) {
+    final code = _regionCodeFromName(info.name);
+    if (code == null) return priorityOrder.length + 1;
+    final idx = priorityOrder.indexOf(code);
+    return idx >= 0 ? idx : priorityOrder.length;
+  }
+
   /// Like [cleanTitle] but preserves parenthesized/bracketed tags (region,
   /// version, etc.) so that multiple ROM variants remain distinguishable.
   static String fileTitle(String filename) {

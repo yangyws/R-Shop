@@ -86,6 +86,7 @@ class RommRom {
   final String? ageRatings;
   final int? fileSizeBytes;
   final List<RommSibling> siblings;
+  final List<String> alternativeNames;
   final bool missingFromFs;
 
   const RommRom({
@@ -110,6 +111,7 @@ class RommRom {
     this.ageRatings,
     this.fileSizeBytes,
     this.siblings = const [],
+    this.alternativeNames = const [],
     this.missingFromFs = false,
   });
 
@@ -208,6 +210,13 @@ class RommRom {
       ageRatings: parsedAgeRatings,
       fileSizeBytes: fileSize,
       siblings: parsedSiblings,
+      alternativeNames: json['alternative_names'] is List
+          ? (json['alternative_names'] as List)
+              .whereType<String>()
+              .map((s) => s.trim())
+              .where((s) => s.isNotEmpty)
+              .toList()
+          : const [],
       missingFromFs: json['missing_from_fs'] as bool? ?? false,
     );
   }
