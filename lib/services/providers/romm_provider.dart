@@ -78,10 +78,10 @@ class RommProvider implements SourceProvider {
     final metadata = <GameMetadataInfo>[];
     final now = DateTime.now().millisecondsSinceEpoch;
 
-    // Language-independent grouping:
-    // 1. Authoritative RomM metadata IDs (igdb / ss / moby / ra / siblings)
-    // 2. Union-Find over normalized baseName + alternativeNames so cross-region
-    //    titles (e.g. Rockman <-> Mega Man) merge regardless of display language.
+    // Language-independent grouping across ALL ROMs (local scraped + cloud):
+    // Union any two ROMs sharing an authoritative ID (igdb/ss/moby/ra/siblings)
+    // OR sharing a normalized title/alias token so local and cloud versions of the
+    // same game always merge into a single card.
     final baseNames = List<String>.filled(roms.length, '');
     final parent = List<int>.generate(roms.length, (i) => i);
     int find(int x) {
@@ -102,6 +102,16 @@ class RommProvider implements SourceProvider {
         s.toLowerCase().replaceAll(RegExp(r'[^a-z0-9\u4e00-\u9fff\u3040-\u30ff]+'), '');
 
     final seenTokenOwner = <String, int>{};
+    void linkToken(String token, int idx) {
+      if (token.isEmpty) return;
+      final owner = seenTokenOwner[token];
+      if (owner == null) {
+        seenTokenOwner[token] = idx;
+      } else {
+        union(owner, idx);
+      }
+    }
+
     for (var i = 0; i < roms.length; i++) {
       final rom = roms[i];
       final rawName = rom.name.trim();
@@ -111,21 +121,24 @@ class RommProvider implements SourceProvider {
                   rawName.isNotEmpty ? rawName : rom.fileName)
               : rawName;
       baseNames[i] = baseName;
-      if (rom.igdbId != null ||
-          rom.ssId != null ||
-          rom.mobyId != null ||
-          rom.raId != null ||
-          rom.siblings.isNotEmpty) {
-        continue;
+
+      if (rom.igdbId != null) linkToken('id:igdb:${rom.igdbId}', i);
+      if (rom.ssId != null) linkToken('id:ss:${rom.ssId}', i);
+      if (rom.mobyId != null) linkToken('id:moby:${rom.mobyId}', i);
+      if (rom.raId != null) linkToken('id:ra:${rom.raId}', i);
+      if (rom.siblings.isNotEmpty) {
+        var minId = rom.id;
+        for (final s in rom.siblings) {
+          if (s.id < minId) minId = s.id;
+        }
+        linkToken('id:sib:$minId', i);
       }
-      for (final candidate in [baseName, ...rom.alternativeNames]) {
+
+      final cleanFile = GameItem.cleanDisplayName(rom.fileName);
+      for (final candidate in [baseName, cleanFile, ...rom.alternativeNames]) {
         final k = normKey(candidate);
-        if (k.length < 2) continue;
-        final owner = seenTokenOwner[k];
-        if (owner == null) {
-          seenTokenOwner[k] = i;
-        } else {
-          union(owner, i);
+        if (k.length >= 2) {
+          linkToken('t:$k', i);
         }
       }
     }
@@ -142,25 +155,7 @@ class RommProvider implements SourceProvider {
         priorityOrder: titleLangOrder,
       );
 
-      final String groupKey;
-      if (rom.igdbId != null) {
-        groupKey = 'igdb:${rom.igdbId}';
-      } else if (rom.ssId != null) {
-        groupKey = 'ss:${rom.ssId}';
-      } else if (rom.mobyId != null) {
-        groupKey = 'moby:${rom.mobyId}';
-      } else if (rom.raId != null) {
-        groupKey = 'ra:${rom.raId}';
-      } else if (rom.siblings.isNotEmpty) {
-        var minId = rom.id;
-        for (final s in rom.siblings) {
-          if (s.id < minId) minId = s.id;
-        }
-        groupKey = 'sib:$minId';
-      } else {
-        final rootIdx = find(i);
-        groupKey = 'alias:${normKey(baseNames[rootIdx])}';
-      }
+      final groupKey = 'grp:${find(i)}';
 
       games.add(GameItem(
         filename: rom.fileName,
