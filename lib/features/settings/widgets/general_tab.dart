@@ -57,89 +57,221 @@ const _regionLabels = <String, String>{
 Future<void> _showPriorityOrderDialog({
   required BuildContext context,
   required String title,
+  required IconData icon,
   required List<String> initialOrder,
   required Map<String, String> labels,
+  required VoidCallback onTick,
   required Future<void> Function(List<String>) onSave,
 }) async {
   final items = List<String>.from(initialOrder);
   await showDialog<void>(
     context: context,
+    barrierColor: Colors.black.withValues(alpha: 0.72),
     builder: (ctx) => StatefulBuilder(
-      builder: (ctx, setState) => AlertDialog(
-        backgroundColor: const Color(0xFF1E1E1E),
-        title: Text(title, style: const TextStyle(color: Colors.white, fontSize: 16)),
-        content: SizedBox(
-          width: 340,
-          height: (items.length * 52.0).clamp(156.0, 360.0),
-          child: ReorderableListView.builder(
-            buildDefaultDragHandles: false,
-            itemCount: items.length,
-            onReorder: (oldIndex, newIndex) {
-              setState(() {
-                if (newIndex > oldIndex) newIndex -= 1;
-                final moved = items.removeAt(oldIndex);
-                items.insert(newIndex, moved);
-              });
-            },
-            itemBuilder: (context, index) {
-              final code = items[index];
-              return ListTile(
-                key: ValueKey(code),
-                dense: true,
-                contentPadding: const EdgeInsets.symmetric(horizontal: 4),
-                leading: ReorderableDragStartListener(
-                  index: index,
-                  child: const Padding(
-                    padding: EdgeInsets.all(6),
-                    child: Icon(Icons.drag_handle, color: Colors.white54, size: 20),
-                  ),
-                ),
-                title: Text(
-                  '${index + 1}. ${labels[code] ?? code}',
-                  style: const TextStyle(color: Colors.white, fontSize: 14),
-                ),
-                trailing: Row(
-                  mainAxisSize: MainAxisSize.min,
+      builder: (ctx, setState) => Dialog(
+        backgroundColor: const Color(0xFF141414),
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(16),
+          side: BorderSide(color: Colors.white.withValues(alpha: 0.14)),
+        ),
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(maxWidth: 380),
+          child: Padding(
+            padding: const EdgeInsets.fromLTRB(18, 16, 18, 14),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Row(
                   children: [
-                    IconButton(
-                      icon: const Icon(Icons.arrow_upward, size: 18),
-                      color: index > 0 ? Colors.white70 : Colors.white24,
-                      onPressed: index > 0
-                          ? () => setState(() {
-                                final m = items.removeAt(index);
-                                items.insert(index - 1, m);
-                              })
-                          : null,
+                    Container(
+                      padding: const EdgeInsets.all(7),
+                      decoration: BoxDecoration(
+                        color: Colors.redAccent.withValues(alpha: 0.16),
+                        borderRadius: BorderRadius.circular(10),
+                      ),
+                      child: Icon(icon, color: Colors.redAccent, size: 18),
                     ),
-                    IconButton(
-                      icon: const Icon(Icons.arrow_downward, size: 18),
-                      color: index < items.length - 1 ? Colors.white70 : Colors.white24,
-                      onPressed: index < items.length - 1
-                          ? () => setState(() {
-                                final m = items.removeAt(index);
-                                items.insert(index + 1, m);
-                              })
-                          : null,
+                    const SizedBox(width: 10),
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(
+                            title,
+                            style: const TextStyle(
+                              color: Colors.white,
+                              fontSize: 15,
+                              fontWeight: FontWeight.w700,
+                            ),
+                          ),
+                          const SizedBox(height: 2),
+                          Text(
+                            '拖曳左側把手或點 ▲▼ 調整順位',
+                            style: TextStyle(
+                              color: Colors.white.withValues(alpha: 0.55),
+                              fontSize: 11,
+                            ),
+                          ),
+                        ],
+                      ),
                     ),
                   ],
                 ),
-              );
-            },
+                const SizedBox(height: 12),
+                SizedBox(
+                  height: (items.length * 52.0).clamp(156.0, 364.0),
+                  child: ReorderableListView.builder(
+                    buildDefaultDragHandles: false,
+                    proxyDecorator: (child, index, animation) => Material(
+                      color: Colors.transparent,
+                      elevation: 6,
+                      child: child,
+                    ),
+                    itemCount: items.length,
+                    onReorder: (oldIndex, newIndex) {
+                      onTick();
+                      setState(() {
+                        if (newIndex > oldIndex) newIndex -= 1;
+                        final moved = items.removeAt(oldIndex);
+                        items.insert(newIndex, moved);
+                      });
+                    },
+                    itemBuilder: (context, index) {
+                      final code = items[index];
+                      return Container(
+                        key: ValueKey(code),
+                        margin: const EdgeInsets.only(bottom: 6),
+                        decoration: BoxDecoration(
+                          color: const Color(0xFF1D1D1D),
+                          borderRadius: BorderRadius.circular(10),
+                          border: Border.all(
+                            color: index == 0
+                                ? Colors.redAccent.withValues(alpha: 0.55)
+                                : Colors.white.withValues(alpha: 0.08),
+                          ),
+                        ),
+                        child: Row(
+                          children: [
+                            ReorderableDragStartListener(
+                              index: index,
+                              child: Padding(
+                                padding: const EdgeInsets.symmetric(
+                                    horizontal: 10, vertical: 12),
+                                child: Icon(
+                                  Icons.drag_indicator,
+                                  color: Colors.white.withValues(alpha: 0.45),
+                                  size: 18,
+                                ),
+                              ),
+                            ),
+                            Container(
+                              width: 22,
+                              height: 22,
+                              alignment: Alignment.center,
+                              decoration: BoxDecoration(
+                                color: index == 0
+                                    ? Colors.redAccent
+                                    : Colors.white.withValues(alpha: 0.12),
+                                borderRadius: BorderRadius.circular(6),
+                              ),
+                              child: Text(
+                                '${index + 1}',
+                                style: TextStyle(
+                                  color: index == 0
+                                      ? Colors.white
+                                      : Colors.white70,
+                                  fontSize: 11,
+                                  fontWeight: FontWeight.w700,
+                                ),
+                              ),
+                            ),
+                            const SizedBox(width: 10),
+                            Expanded(
+                              child: Text(
+                                labels[code] ?? code,
+                                style: const TextStyle(
+                                  color: Colors.white,
+                                  fontSize: 13.5,
+                                  fontWeight: FontWeight.w500,
+                                ),
+                              ),
+                            ),
+                            IconButton(
+                              visualDensity: VisualDensity.compact,
+                              icon: const Icon(Icons.keyboard_arrow_up, size: 20),
+                              color: index > 0
+                                  ? Colors.white70
+                                  : Colors.white.withValues(alpha: 0.18),
+                              onPressed: index > 0
+                                  ? () {
+                                      onTick();
+                                      setState(() {
+                                        final m = items.removeAt(index);
+                                        items.insert(index - 1, m);
+                                      });
+                                    }
+                                  : null,
+                            ),
+                            IconButton(
+                              visualDensity: VisualDensity.compact,
+                              icon: const Icon(Icons.keyboard_arrow_down, size: 20),
+                              color: index < items.length - 1
+                                  ? Colors.white70
+                                  : Colors.white.withValues(alpha: 0.18),
+                              onPressed: index < items.length - 1
+                                  ? () {
+                                      onTick();
+                                      setState(() {
+                                        final m = items.removeAt(index);
+                                        items.insert(index + 1, m);
+                                      });
+                                    }
+                                  : null,
+                            ),
+                            const SizedBox(width: 4),
+                          ],
+                        ),
+                      );
+                    },
+                  ),
+                ),
+                const SizedBox(height: 12),
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.end,
+                  children: [
+                    TextButton(
+                      onPressed: () {
+                        onTick();
+                        Navigator.of(ctx).pop();
+                      },
+                      style: TextButton.styleFrom(
+                        foregroundColor: Colors.white70,
+                      ),
+                      child: const Text('取消'),
+                    ),
+                    const SizedBox(width: 8),
+                    FilledButton(
+                      onPressed: () async {
+                        onTick();
+                        await onSave(items);
+                        if (ctx.mounted) Navigator.of(ctx).pop();
+                      },
+                      style: FilledButton.styleFrom(
+                        backgroundColor: Colors.redAccent,
+                        foregroundColor: Colors.white,
+                        shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(10),
+                        ),
+                      ),
+                      child: const Text('套用'),
+                    ),
+                  ],
+                ),
+              ],
+            ),
           ),
         ),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.of(ctx).pop(),
-            child: const Text('取消'),
-          ),
-          FilledButton(
-            onPressed: () async {
-              await onSave(items);
-              if (ctx.mounted) Navigator.of(ctx).pop();
-            },
-            child: const Text('套用'),
-          ),
-        ],
       ),
     ),
   );
@@ -246,12 +378,15 @@ class SettingsGeneralTab extends ConsumerWidget {
             title: '遊戲名稱語言優先順序',
             subtitle: _formatTitleLangOrder(titleLangOrder),
             onSelect: () {
-              ref.read(feedbackServiceProvider).tick();
+              final feedback = ref.read(feedbackServiceProvider);
+              feedback.tick();
               _showPriorityOrderDialog(
                 context: context,
-                title: '拖曳排序：遊戲名稱語言',
+                title: '遊戲名稱語言優先順序',
+                icon: Icons.translate_outlined,
                 initialOrder: titleLangOrder,
                 labels: _titleLangLabels,
+                onTick: feedback.tick,
                 onSave: (order) =>
                     ref.read(titleLanguagePriorityProvider.notifier).setOrder(order),
               );
@@ -262,12 +397,15 @@ class SettingsGeneralTab extends ConsumerWidget {
             title: '遊戲地區優先順序',
             subtitle: _formatRegionOrder(regionOrder),
             onSelect: () {
-              ref.read(feedbackServiceProvider).tick();
+              final feedback = ref.read(feedbackServiceProvider);
+              feedback.tick();
               _showPriorityOrderDialog(
                 context: context,
-                title: '拖曳排序：遊戲地區版本',
+                title: '遊戲地區優先順序',
+                icon: Icons.public_outlined,
                 initialOrder: regionOrder,
                 labels: _regionLabels,
+                onTick: feedback.tick,
                 onSave: (order) =>
                     ref.read(regionPriorityProvider.notifier).setOrder(order),
               );
