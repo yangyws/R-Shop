@@ -1641,4 +1641,90 @@ class LEn extends L {
   @override
   String get sources_endpointSaveFailed =>
       'Could not save connection addresses. Please try again.';
+
+  @override
+  String get settings_titleLangPriority => 'Title Language Priority';
+
+  @override
+  String get settings_regionPriority => 'Game Region Priority';
+
+  @override
+  String get settings_priorityReorderHint =>
+      'Drag the left handle or tap ▲▼ to reorder';
+
+  @override
+  String get settings_priorityApply => 'Apply';
+
+  @override
+  String get settings_langZh => 'Traditional Chinese';
+
+  @override
+  String get settings_langZhShort => 'ZH';
+
+  @override
+  String get settings_langJa => 'Japanese';
+
+  @override
+  String get settings_langJaShort => 'JA';
+
+  @override
+  String get settings_langEn => 'English';
+
+  @override
+  String get settings_langEnShort => 'EN';
+
+  @override
+  String get settings_regionTw => 'Taiwan (TW)';
+
+  @override
+  String get settings_regionTwShort => 'TW';
+
+  @override
+  String get settings_regionHk => 'Hong Kong (HK)';
+
+  @override
+  String get settings_regionHkShort => 'HK';
+
+  @override
+  String get settings_regionAs => 'Asia';
+
+  @override
+  String get settings_regionAsShort => 'AS';
+
+  @override
+  String get settings_regionJp => 'Japan';
+
+  @override
+  String get settings_regionJpShort => 'JP';
+
+  @override
+  String get settings_regionUs => 'USA';
+
+  @override
+  String get settings_regionUsShort => 'US';
+
+  @override
+  String get settings_regionEu => 'Europe';
+
+  @override
+  String get settings_regionEuShort => 'EU';
+
+  @override
+  String get settings_regionW => 'World';
+
+  @override
+  String get settings_regionWShort => 'World';
+
+  @override
+  String get gameDetail_cloudBtHint =>
+      'Press [A] to download via NAS BT and sync';
+
+  @override
+  String get gameDetail_cloudBtDownload => 'Cloud BT Download';
+
+  @override
+  String get gameDetail_cloudBtSelectVersion => 'Cloud BT (Select Version)';
+
+  @override
+  String get gameDetail_cloudBtTag => 'Cloud BT';
 }

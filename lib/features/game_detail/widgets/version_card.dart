@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../../l10n/app_localizations.dart';
 import '../../../models/game_item.dart';
 import '../../../models/system_model.dart';
 import '../../../utils/game_metadata.dart';
@@ -120,18 +121,18 @@ class SingleVersionDisplay extends StatelessWidget {
                                     .withValues(alpha: 0.85),
                                 borderRadius: BorderRadius.circular(4),
                               ),
-                              child: const Row(
+                              child: Row(
                                 mainAxisSize: MainAxisSize.min,
                                 children: [
-                                  Icon(
+                                  const Icon(
                                     Icons.cloud_download_outlined,
                                     size: 10,
                                     color: Colors.white,
                                   ),
-                                  SizedBox(width: 3),
+                                  const SizedBox(width: 3),
                                   Text(
-                                    '雲端 BT',
-                                    style: TextStyle(
+                                    L.of(context).gameDetail_cloudBtTag,
+                                    style: const TextStyle(
                                       fontSize: 9,
                                       fontWeight: FontWeight.w700,
                                       color: Colors.white,

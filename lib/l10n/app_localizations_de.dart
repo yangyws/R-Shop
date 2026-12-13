@@ -1652,4 +1652,89 @@ class LDe extends L {
   @override
   String get sources_endpointSaveFailed =>
       'Verbindungsadressen konnten nicht gespeichert werden. Bitte erneut versuchen.';
+
+  @override
+  String get settings_titleLangPriority => 'Titelsprachen-Priorität';
+
+  @override
+  String get settings_regionPriority => 'Spielregion-Priorität';
+
+  @override
+  String get settings_priorityReorderHint =>
+      'Linken Griff ziehen oder ▲▼ antippen';
+
+  @override
+  String get settings_priorityApply => 'Übernehmen';
+
+  @override
+  String get settings_langZh => 'Traditionelles Chinesisch';
+
+  @override
+  String get settings_langZhShort => 'ZH';
+
+  @override
+  String get settings_langJa => 'Japanisch';
+
+  @override
+  String get settings_langJaShort => 'JA';
+
+  @override
+  String get settings_langEn => 'Englisch';
+
+  @override
+  String get settings_langEnShort => 'EN';
+
+  @override
+  String get settings_regionTw => 'Taiwan (TW)';
+
+  @override
+  String get settings_regionTwShort => 'TW';
+
+  @override
+  String get settings_regionHk => 'Hongkong (HK)';
+
+  @override
+  String get settings_regionHkShort => 'HK';
+
+  @override
+  String get settings_regionAs => 'Asien';
+
+  @override
+  String get settings_regionAsShort => 'AS';
+
+  @override
+  String get settings_regionJp => 'Japan';
+
+  @override
+  String get settings_regionJpShort => 'JP';
+
+  @override
+  String get settings_regionUs => 'USA';
+
+  @override
+  String get settings_regionUsShort => 'US';
+
+  @override
+  String get settings_regionEu => 'Europa';
+
+  @override
+  String get settings_regionEuShort => 'EU';
+
+  @override
+  String get settings_regionW => 'Welt';
+
+  @override
+  String get settings_regionWShort => 'Welt';
+
+  @override
+  String get gameDetail_cloudBtHint => '[A] drücken für NAS-BT-Download & Sync';
+
+  @override
+  String get gameDetail_cloudBtDownload => 'Cloud-BT-Download';
+
+  @override
+  String get gameDetail_cloudBtSelectVersion => 'Cloud-BT (Version wählen)';
+
+  @override
+  String get gameDetail_cloudBtTag => 'Cloud BT';
 }

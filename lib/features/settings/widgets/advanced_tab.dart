@@ -186,17 +186,17 @@ class _SettingsAdvancedTabState extends ConsumerState<SettingsAdvancedTab> {
           ),
           SettingsEntry.nav(
             icon: Icons.translate_outlined,
-            title: '遊戲名稱語言優先順序',
-            subtitle: formatTitleLangOrder(titleLangOrder),
+            title: l.settings_titleLangPriority,
+            subtitle: formatTitleLangOrder(l, titleLangOrder),
             onSelect: () {
               final feedback = ref.read(feedbackServiceProvider);
               feedback.tick();
               showPriorityOrderDialog(
                 context: context,
-                title: '遊戲名稱語言優先順序',
+                title: l.settings_titleLangPriority,
                 icon: Icons.translate_outlined,
                 initialOrder: titleLangOrder,
-                labels: titleLangLabels,
+                labels: buildTitleLangLabels(l),
                 onTick: feedback.tick,
                 onSave: (order) =>
                     ref.read(titleLanguagePriorityProvider.notifier).setOrder(order),
@@ -205,17 +205,17 @@ class _SettingsAdvancedTabState extends ConsumerState<SettingsAdvancedTab> {
           ),
           SettingsEntry.nav(
             icon: Icons.public_outlined,
-            title: '遊戲地區優先順序',
-            subtitle: formatRegionOrder(regionOrder),
+            title: l.settings_regionPriority,
+            subtitle: formatRegionOrder(l, regionOrder),
             onSelect: () {
               final feedback = ref.read(feedbackServiceProvider);
               feedback.tick();
               showPriorityOrderDialog(
                 context: context,
-                title: '遊戲地區優先順序',
+                title: l.settings_regionPriority,
                 icon: Icons.public_outlined,
                 initialOrder: regionOrder,
-                labels: regionLabels,
+                labels: buildRegionLabels(l),
                 onTick: feedback.tick,
                 onSave: (order) =>
                     ref.read(regionPriorityProvider.notifier).setOrder(order),

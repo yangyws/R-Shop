@@ -3094,6 +3094,174 @@ abstract class L {
   /// In en, this message translates to:
   /// **'Could not save connection addresses. Please try again.'**
   String get sources_endpointSaveFailed;
+
+  /// No description provided for @settings_titleLangPriority.
+  ///
+  /// In en, this message translates to:
+  /// **'Title Language Priority'**
+  String get settings_titleLangPriority;
+
+  /// No description provided for @settings_regionPriority.
+  ///
+  /// In en, this message translates to:
+  /// **'Game Region Priority'**
+  String get settings_regionPriority;
+
+  /// No description provided for @settings_priorityReorderHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Drag the left handle or tap ▲▼ to reorder'**
+  String get settings_priorityReorderHint;
+
+  /// No description provided for @settings_priorityApply.
+  ///
+  /// In en, this message translates to:
+  /// **'Apply'**
+  String get settings_priorityApply;
+
+  /// No description provided for @settings_langZh.
+  ///
+  /// In en, this message translates to:
+  /// **'Traditional Chinese'**
+  String get settings_langZh;
+
+  /// No description provided for @settings_langZhShort.
+  ///
+  /// In en, this message translates to:
+  /// **'ZH'**
+  String get settings_langZhShort;
+
+  /// No description provided for @settings_langJa.
+  ///
+  /// In en, this message translates to:
+  /// **'Japanese'**
+  String get settings_langJa;
+
+  /// No description provided for @settings_langJaShort.
+  ///
+  /// In en, this message translates to:
+  /// **'JA'**
+  String get settings_langJaShort;
+
+  /// No description provided for @settings_langEn.
+  ///
+  /// In en, this message translates to:
+  /// **'English'**
+  String get settings_langEn;
+
+  /// No description provided for @settings_langEnShort.
+  ///
+  /// In en, this message translates to:
+  /// **'EN'**
+  String get settings_langEnShort;
+
+  /// No description provided for @settings_regionTw.
+  ///
+  /// In en, this message translates to:
+  /// **'Taiwan (TW)'**
+  String get settings_regionTw;
+
+  /// No description provided for @settings_regionTwShort.
+  ///
+  /// In en, this message translates to:
+  /// **'TW'**
+  String get settings_regionTwShort;
+
+  /// No description provided for @settings_regionHk.
+  ///
+  /// In en, this message translates to:
+  /// **'Hong Kong (HK)'**
+  String get settings_regionHk;
+
+  /// No description provided for @settings_regionHkShort.
+  ///
+  /// In en, this message translates to:
+  /// **'HK'**
+  String get settings_regionHkShort;
+
+  /// No description provided for @settings_regionAs.
+  ///
+  /// In en, this message translates to:
+  /// **'Asia'**
+  String get settings_regionAs;
+
+  /// No description provided for @settings_regionAsShort.
+  ///
+  /// In en, this message translates to:
+  /// **'AS'**
+  String get settings_regionAsShort;
+
+  /// No description provided for @settings_regionJp.
+  ///
+  /// In en, this message translates to:
+  /// **'Japan'**
+  String get settings_regionJp;
+
+  /// No description provided for @settings_regionJpShort.
+  ///
+  /// In en, this message translates to:
+  /// **'JP'**
+  String get settings_regionJpShort;
+
+  /// No description provided for @settings_regionUs.
+  ///
+  /// In en, this message translates to:
+  /// **'USA'**
+  String get settings_regionUs;
+
+  /// No description provided for @settings_regionUsShort.
+  ///
+  /// In en, this message translates to:
+  /// **'US'**
+  String get settings_regionUsShort;
+
+  /// No description provided for @settings_regionEu.
+  ///
+  /// In en, this message translates to:
+  /// **'Europe'**
+  String get settings_regionEu;
+
+  /// No description provided for @settings_regionEuShort.
+  ///
+  /// In en, this message translates to:
+  /// **'EU'**
+  String get settings_regionEuShort;
+
+  /// No description provided for @settings_regionW.
+  ///
+  /// In en, this message translates to:
+  /// **'World'**
+  String get settings_regionW;
+
+  /// No description provided for @settings_regionWShort.
+  ///
+  /// In en, this message translates to:
+  /// **'World'**
+  String get settings_regionWShort;
+
+  /// No description provided for @gameDetail_cloudBtHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Press [A] to download via NAS BT and sync'**
+  String get gameDetail_cloudBtHint;
+
+  /// No description provided for @gameDetail_cloudBtDownload.
+  ///
+  /// In en, this message translates to:
+  /// **'Cloud BT Download'**
+  String get gameDetail_cloudBtDownload;
+
+  /// No description provided for @gameDetail_cloudBtSelectVersion.
+  ///
+  /// In en, this message translates to:
+  /// **'Cloud BT (Select Version)'**
+  String get gameDetail_cloudBtSelectVersion;
+
+  /// No description provided for @gameDetail_cloudBtTag.
+  ///
+  /// In en, this message translates to:
+  /// **'Cloud BT'**
+  String get gameDetail_cloudBtTag;
 }
 
 class _LDelegate extends LocalizationsDelegate<L> {

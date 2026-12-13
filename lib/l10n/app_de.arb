@@ -1,11 +1,8 @@
 {
   "@@locale": "de",
-
   "appTitle": "R-Shop",
-
   "settings_language": "Sprache",
   "settings_languageSystem": "Systemstandard",
-
   "common_back": "Zurück",
   "common_close": "Schließen",
   "common_cancel": "Abbrechen",
@@ -30,7 +27,6 @@
   "common_move": "Bewegen",
   "common_drop": "Ablegen",
   "common_grab": "Greifen",
-
   "confirm_deleteTitle": "ROM löschen?",
   "confirm_deleteMessage": "Willst du diese Version von {gameTitle} wirklich löschen?",
   "confirm_exitTitle": "App beenden?",
@@ -40,13 +36,11 @@
   "confirm_deleteButton": "LÖSCHEN",
   "confirm_exitButton": "BEENDEN",
   "confirm_resetButton": "RESET",
-  "confirm_gamepadHint": "\u2190 \u2192 Wählen   A Bestätigen   B Abbrechen",
-
+  "confirm_gamepadHint": "← → Wählen   A Bestätigen   B Abbrechen",
   "exit_title": "APP BEENDEN",
   "exit_message": "Bist du sicher, dass du beenden willst?",
   "exit_confirmButton": "BEENDEN",
   "exit_cancelButton": "BLEIBEN",
-
   "downloads_title": "Downloads",
   "downloads_activeCount": "{count} aktiv",
   "downloads_noDownloads": "Keine Downloads",
@@ -58,7 +52,6 @@
   "downloads_actionRemove": "Entfernen",
   "downloads_actionClear": "Löschen",
   "downloads_clearDone": "Fertige löschen",
-
   "downloadStatus_downloading": "Lädt herunter...",
   "downloadStatus_extracting": "Entpacken...",
   "downloadStatus_installing": "Installieren...",
@@ -66,22 +59,17 @@
   "downloadStatus_complete": "Fertig",
   "downloadStatus_cancelled": "Abgebrochen",
   "downloadStatus_failed": "Fehler",
-
   "storage_free": "{size} frei",
   "storage_veryLow": "Sehr wenig Speicher: {freeSpace}",
   "storage_gettingLow": "Speicher wird knapp: {freeSpace}",
-
   "sync_progress": "Sync {completed}/{total}",
   "sync_singleSystemFailed": "{system}-Sync fehlgeschlagen",
   "sync_multipleSystemsFailed": "{count} Systeme fehlgeschlagen",
   "sync_raProgress": "Achievements {completed}/{total}",
   "sync_raFailed": "RA-Sync fehlgeschlagen",
-
   "toast_addedToQueue": "Zur Warteschlange hinzugefügt",
   "toast_configRecovered": "Konfiguration aus Backup wiederhergestellt",
-
   "gameCard_variantCount": "{count, plural, =1{1 Variante} other{{count} Varianten}}",
-
   "gameDetail_achievements": "Achievements",
   "gameDetail_mastered": "GEMEISTERT",
   "gameDetail_noAchievementsFound": "Keine Achievements gefunden",
@@ -133,7 +121,6 @@
   "gameDetail_pressAManage": "A drücken zum Verwalten",
   "gameDetail_pressADownload": "A drücken zum Download",
   "gameDetail_errorPrefix": "Fehler: {error}",
-
   "settings_title": "EINSTELLUNGEN",
   "settings_tabGeneral": "Allgemein",
   "settings_tabAudio": "Audio",
@@ -205,20 +192,18 @@
   "settings_noErrorLog": "Kein Fehlerlog vorhanden",
   "settings_configImported": "Konfiguration importiert!",
   "settings_controllerXboxFull": "Xbox (A/B & X/Y getauscht)",
-  "settings_controllerPlaystationFull": "PlayStation (\u2715 \u25CB \u25A1 \u25B3)",
+  "settings_controllerPlaystationFull": "PlayStation (✕ ○ □ △)",
   "settings_allCoversCached": "Alle Cover gecacht",
-  "settings_downloadCoverArt": "Cover f\u00fcr alle Spiele herunterladen",
+  "settings_downloadCoverArt": "Cover für alle Spiele herunterladen",
   "settings_coverCacheInfo": "{size} ({count} gecacht)",
   "settings_coversRemaining": "{count} verbleibend (~{size} MB)",
   "settings_coversProgress": "{completed} / {total} Spiele",
-
   "configMode_title": "KONSOLENEINSTELLUNGEN",
   "configMode_globalTitle": "GLOBALE EINSTELLUNGEN",
   "configMode_noFolderSet": "Kein Ordner gewählt",
   "configMode_notConfigured": "Nicht konfiguriert",
   "configMode_export": "Exportieren",
   "configMode_import": "Importieren",
-
   "systemDetail_sectionStorage": "Speicher",
   "systemDetail_selectRomFolder": "ROM-Ordner wählen",
   "systemDetail_tapToChangeFolder": "Tippen zum Ändern",
@@ -230,7 +215,6 @@
   "systemDetail_autoSyncEnabled": "Synchronisiert automatisch (mit Cooldown)",
   "systemDetail_autoSyncDisabled": "Nur manuell über Startmenü",
   "systemDetail_sectionSources": "Quellen",
-
   "sources_title": "QUELLEN",
   "sources_noSourcesConfigured": "Keine Quellen konfiguriert",
   "sources_noSourcesYet": "Noch keine Quellen",
@@ -252,7 +236,6 @@
   "sources_editMappings": "Zuordnungen",
   "sources_disable": "Deaktivieren",
   "sources_enable": "Aktivieren",
-
   "manualSource_defaultNameSmb": "Mein NAS",
   "manualSource_defaultNameFtp": "Mein FTP",
   "manualSource_defaultNameWeb": "Web-Mirror",
@@ -276,13 +259,11 @@
   "manualSource_smb": "SMB",
   "manualSource_ftp": "FTP",
   "manualSource_web": "Web",
-  "manualSource_searchingNetwork": "Netzwerk wird durchsucht\u2026",
+  "manualSource_searchingNetwork": "Netzwerk wird durchsucht…",
   "manualSource_foundOnNetwork": "In deinem Netzwerk gefunden",
-
   "sourceMappings_title": "Systemzuordnungen",
   "sourceMappings_instruction": "Gib den Remote-Ordner für jedes System ein, das diese Quelle bedienen soll. Leer lassen zum Überspringen.",
   "sourceMappings_save": "Zuordnungen speichern",
-
   "library_title": "BIBLIOTHEK",
   "library_tabAll": "Alle",
   "library_tabInstalled": "Installiert",
@@ -311,7 +292,6 @@
   "library_addGamesViaEditor": "Füge Spiele über den Regal-Editor hinzu",
   "library_noGamesInLibrary": "Keine Spiele in der Bibliothek",
   "library_gamesAfterSync": "Spiele erscheinen nach dem Sync",
-
   "shelfEdit_title": "REGAL BEARBEITEN",
   "shelfEdit_titleNew": "NEUES REGAL",
   "shelfEdit_nameSection": "NAME",
@@ -324,18 +304,15 @@
   "shelfEdit_deleteShelf": "REGAL LÖSCHEN",
   "shelfEdit_anyText": "Beliebiger Text",
   "shelfEdit_allSystems": "Alle Systeme",
-
   "shelfPicker_title": "ZUM REGAL HINZUFÜGEN",
   "systemSelector_title": "SYSTEME WÄHLEN",
   "textInput_hint": "Text eingeben...",
   "textInput_ok": "OK",
-
   "gameListOverlay_hiddenGames": "VERSTECKTE SPIELE",
   "gameListOverlay_addedGames": "HINZUGEFÜGTE SPIELE",
   "gameListOverlay_restore": "Wiederherstellen",
   "gameListOverlay_noGames": "Keine Spiele",
   "gameListOverlay_clearAll": "Alle löschen",
-
   "home_allGames": "ALLE SPIELE",
   "home_library": "Bibliothek",
   "home_noConsoles": "Keine Konsolen konfiguriert",
@@ -348,9 +325,7 @@
   "home_lastSyncMinutes": "Vor {minutes} Min. synchronisiert",
   "home_lastSyncHours": "Vor {hours} Std. synchronisiert",
   "home_lastSyncDays": "Vor {days} Tagen synchronisiert",
-
   "common_exit": "Beenden",
-
   "gameList_gamesCount": "{count} Spiele",
   "gameList_offline": "Offline",
   "gameList_zoomIn": "Vergrößern",
@@ -367,28 +342,22 @@
   "gameList_checkConnection": "Prüfe deine Verbindung und versuche es erneut",
   "gameList_errorLoadingGames": "Fehler beim Laden",
   "gameList_gamesAppearShortly": "Spiele erscheinen in Kürze",
-  "gameList_syncingLibrary": "Bibliothek wird synchronisiert\u2026",
+  "gameList_syncingLibrary": "Bibliothek wird synchronisiert…",
   "gameList_localFilesOnly": "Lokal",
   "gameList_pressMenuHint": "Drücke  +  für Menü",
-
   "filter_activeCount": "{count} aktiv",
-
   "shelfEdit_addFilter": "+ FILTER HINZUFÜGEN",
   "shelfEdit_hiddenGamesCount": "Versteckte Spiele ({count})",
   "shelfEdit_addedGamesCount": "Hinzugefügte Spiele ({count})",
-  "shelfEdit_textHint": "\u2190 Text  Sys \u2192",
-
+  "shelfEdit_textHint": "← Text  Sys →",
   "gameListOverlay_gameCount": "{count, plural, =1{1 Spiel} other{{count} Spiele}}",
   "gameListOverlay_actionHint": "A: {action}",
-
   "systemSelector_selectedCount": "{count} ausgewählt",
-
   "filter_favoritesOnly": "Nur Favoriten",
   "filter_installedOnly": "Nur Installierte",
   "filter_regions": "REGIONEN",
   "filter_languages": "SPRACHEN",
   "filter_title": "FILTER",
-
   "onboarding_welcomeTitle": "Willkommen bei R-Shop",
   "onboarding_welcomeSubtitle": "Woher kommen deine Spiele?",
   "onboarding_pairQrTitle": "RomM per QR koppeln",
@@ -396,15 +365,15 @@
   "onboarding_legacyLoginTitle": "RomM-Login (ältere Server)",
   "onboarding_legacyLoginSubtitle": "Benutzername + Passwort für RomM < 4.8",
   "onboarding_addServerTitle": "Eigenen Server hinzufügen",
-  "onboarding_addServerSubtitle": "SMB, FTP oder Web-Mirror \u2014 Systeme manuell zuordnen",
+  "onboarding_addServerSubtitle": "SMB, FTP oder Web-Mirror — Systeme manuell zuordnen",
   "onboarding_localOnlyTitle": "Nur lokale Spiele",
   "onboarding_localOnlySubtitle": "ROMs bereits auf diesem Gerät",
-  "onboarding_working": "Arbeite\u2026",
-  "onboarding_scanningFolders": "Scanne lokale ROM-Ordner\u2026",
-  "onboarding_discoveringPlatforms": "Entdecke Plattformen\u2026",
-  "onboarding_savingSource": "Speichere Quelle\u2026",
+  "onboarding_working": "Arbeite…",
+  "onboarding_scanningFolders": "Scanne lokale ROM-Ordner…",
+  "onboarding_discoveringPlatforms": "Entdecke Plattformen…",
+  "onboarding_savingSource": "Speichere Quelle…",
   "onboarding_allSet": "Alles bereit",
-  "onboarding_noSystems": "Noch keine Systeme konfiguriert \u2014 du kannst später in den Einstellungen Quellen hinzufügen.",
+  "onboarding_noSystems": "Noch keine Systeme konfiguriert — du kannst später in den Einstellungen Quellen hinzufügen.",
   "onboarding_systemsReady": "{count, plural, =1{1 System bereit} other{{count} Systeme bereit}}",
   "onboarding_jumpIn": "Los geht's",
   "onboarding_jumpInSubtitle": "Startseite öffnen und Sync starten",
@@ -419,7 +388,6 @@
   "onboarding_failedToSave": "Speichern fehlgeschlagen: {error}",
   "onboarding_selectFolderPrompt": "Wähle den Ordner, in dem ROMs gespeichert werden sollen",
   "onboarding_serverType": "Servertyp",
-
   "onboarding_hangOn": "Moment, teste die Verbindung...",
   "onboarding_foundConsole": "Diese Konsole habe ich auf deinem RomM-Server gefunden! Bestätige oder wähle eine andere.",
   "onboarding_pickPlatform": "Wähle die passende Plattform von deinem RomM-Server.",
@@ -431,7 +399,6 @@
   "onboarding_localCollection": "Das ist eine lokale Sammlung. Füge eine Quelle hinzu oder drücke einfach Fertig!",
   "onboarding_addMoreSources": "Jetzt mindestens eine Quelle hinzufügen, damit ich weiß, wo die ROMs sind.",
   "onboarding_letsSetUp": "Lass uns deine Konsolen einrichten! Wähle ein System zum Starten.",
-
   "onboarding_romFolder": "ROM-ORDNER",
   "onboarding_options": "OPTIONEN",
   "onboarding_autoExtractZips": "Gezippte ROMs automatisch entpacken",
@@ -439,7 +406,6 @@
   "onboarding_autoSyncEnabled": "Synchronisiert automatisch (mit Cooldown)",
   "onboarding_autoSyncDisabled": "Nur manuell über Startmenü",
   "onboarding_selectFolder": "Ordner wählen...",
-
   "providerForm_addSource": "Quelle hinzufügen",
   "providerForm_editSource": "Quelle bearbeiten",
   "providerForm_url": "URL",
@@ -475,7 +441,6 @@
   "providerForm_pathMissing": "Pfad",
   "providerForm_shareMissing": "Freigabe",
   "providerForm_urlMissing": "URL",
-
   "rommLogin_title": "Bei RomM anmelden",
   "rommLogin_name": "Name",
   "rommLogin_nameDefault": "Mein RomM",
@@ -483,11 +448,10 @@
   "rommLogin_username": "Benutzername",
   "rommLogin_usernameHint": "admin",
   "rommLogin_password": "Passwort",
-  "rommLogin_passwordHint": "\u2022\u2022\u2022\u2022\u2022\u2022\u2022\u2022",
+  "rommLogin_passwordHint": "••••••••",
   "rommLogin_nameRequired": "Name ist erforderlich",
   "rommLogin_serverUrlRequired": "Server-URL ist erforderlich",
   "rommLogin_credentialsRequired": "Benutzername oder Passwort erforderlich",
-
   "ra_title": "RetroAchievements",
   "ra_subtitle": "Verfolge deine Retro-Achievements. ",
   "ra_usernameLabel": "Benutzername",
@@ -500,7 +464,6 @@
   "ra_disconnect": "Trennen",
   "ra_syncNow": "Achievements jetzt synchronisieren",
   "ra_skipForNow": "Jetzt überspringen",
-
   "pairing_scanQrTitle": "QR-Code scannen",
   "pairing_scanQrHint": "Halte den QR-Code in den Rahmen",
   "pairing_enterManually": "Code manuell eingeben",
@@ -510,7 +473,7 @@
   "pairing_serverUrl": "Server-URL",
   "pairing_pairingCode": "Kopplungscode",
   "pairing_pairingCodeHint": "ABCD-1234",
-  "pairing_probingServer": "Server wird geprüft\u2026",
+  "pairing_probingServer": "Server wird geprüft…",
   "pairing_serverNotReachable": "Server nicht erreichbar oder keine RomM-Instanz",
   "pairing_serverUrlRequired": "Server-URL und Code sind erforderlich",
   "pairing_successTitle": "Kopplung erfolgreich",
@@ -522,7 +485,6 @@
   "pairing_alreadyExpired": "Bereits abgelaufen",
   "pairing_permissions": "BERECHTIGUNGEN",
   "pairing_addServer": "Server hinzufügen",
-
   "service_notificationTitle": "R-Shop",
   "service_channelName": "Downloads",
   "service_channelDescription": "Zeigt Fortschritt beim Herunterladen von Spielen",
@@ -535,5 +497,33 @@
   "sources_alternativeAddresses": "Alternative Adressen",
   "sources_endpointHint": "Eine alternative Basis-URL pro Zeile, nach Priorität. Verwende Adressen desselben Servers und derselben Bibliothek; die Anmeldung bleibt gleich. Bei jedem Sync wird zuerst die primäre Adresse versucht. Leer lassen, um Failover auszuschalten.",
   "sources_endpointInvalid": "Gültige HTTP(S)-Basis-URLs ohne eingebettete Zugangsdaten, Abfrageparameter oder Fragmente eingeben.",
-  "sources_endpointSaveFailed": "Verbindungsadressen konnten nicht gespeichert werden. Bitte erneut versuchen."
+  "sources_endpointSaveFailed": "Verbindungsadressen konnten nicht gespeichert werden. Bitte erneut versuchen.",
+  "settings_titleLangPriority": "Titelsprachen-Priorität",
+  "settings_regionPriority": "Spielregion-Priorität",
+  "settings_priorityReorderHint": "Linken Griff ziehen oder ▲▼ antippen",
+  "settings_priorityApply": "Übernehmen",
+  "settings_langZh": "Traditionelles Chinesisch",
+  "settings_langZhShort": "ZH",
+  "settings_langJa": "Japanisch",
+  "settings_langJaShort": "JA",
+  "settings_langEn": "Englisch",
+  "settings_langEnShort": "EN",
+  "settings_regionTw": "Taiwan (TW)",
+  "settings_regionTwShort": "TW",
+  "settings_regionHk": "Hongkong (HK)",
+  "settings_regionHkShort": "HK",
+  "settings_regionAs": "Asien",
+  "settings_regionAsShort": "AS",
+  "settings_regionJp": "Japan",
+  "settings_regionJpShort": "JP",
+  "settings_regionUs": "USA",
+  "settings_regionUsShort": "US",
+  "settings_regionEu": "Europa",
+  "settings_regionEuShort": "EU",
+  "settings_regionW": "Welt",
+  "settings_regionWShort": "Welt",
+  "gameDetail_cloudBtHint": "[A] drücken für NAS-BT-Download & Sync",
+  "gameDetail_cloudBtDownload": "Cloud-BT-Download",
+  "gameDetail_cloudBtSelectVersion": "Cloud-BT (Version wählen)",
+  "gameDetail_cloudBtTag": "Cloud BT"
 }

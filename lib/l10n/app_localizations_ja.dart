@@ -1604,4 +1604,88 @@ class LJa extends L {
 
   @override
   String get sources_endpointSaveFailed => '接続先を保存できませんでした。もう一度お試しください。';
+
+  @override
+  String get settings_titleLangPriority => 'タイトル言語の優先順位';
+
+  @override
+  String get settings_regionPriority => 'ゲーム地域の優先順位';
+
+  @override
+  String get settings_priorityReorderHint => '左のハンドルをドラッグ、または ▲▼ で並べ替え';
+
+  @override
+  String get settings_priorityApply => '適用';
+
+  @override
+  String get settings_langZh => '繁体字中国語';
+
+  @override
+  String get settings_langZhShort => '繁中';
+
+  @override
+  String get settings_langJa => '日本語';
+
+  @override
+  String get settings_langJaShort => '日本語';
+
+  @override
+  String get settings_langEn => 'English';
+
+  @override
+  String get settings_langEnShort => '英語';
+
+  @override
+  String get settings_regionTw => '台湾 (TW)';
+
+  @override
+  String get settings_regionTwShort => '台';
+
+  @override
+  String get settings_regionHk => '香港 (HK)';
+
+  @override
+  String get settings_regionHkShort => '港';
+
+  @override
+  String get settings_regionAs => 'アジア (Asia)';
+
+  @override
+  String get settings_regionAsShort => '亜';
+
+  @override
+  String get settings_regionJp => '日本 (Japan)';
+
+  @override
+  String get settings_regionJpShort => '日';
+
+  @override
+  String get settings_regionUs => '米国 (USA)';
+
+  @override
+  String get settings_regionUsShort => '米';
+
+  @override
+  String get settings_regionEu => '欧州 (Europe)';
+
+  @override
+  String get settings_regionEuShort => '欧';
+
+  @override
+  String get settings_regionW => 'ワールド (World)';
+
+  @override
+  String get settings_regionWShort => '世界';
+
+  @override
+  String get gameDetail_cloudBtHint => '[A] で NAS BT ダウンロードして同期';
+
+  @override
+  String get gameDetail_cloudBtDownload => 'クラウド BT ダウンロード';
+
+  @override
+  String get gameDetail_cloudBtSelectVersion => 'クラウド BT（バージョン選択）';
+
+  @override
+  String get gameDetail_cloudBtTag => 'クラウド BT';
 }

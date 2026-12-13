@@ -1391,7 +1391,7 @@ class _GameDetailScreenState extends ConsumerState<GameDetailScreen>
     if (state.isAddingToQueue) return '';
     if (isMultiRom) return l.gameDetail_pressAPickVersion;
     if (state.isVariantInstalled) return l.gameDetail_pressAManage;
-    if (isCloudBt) return '按 [A] 透過 NAS BT 下載並同步至本機';
+    if (isCloudBt) return l.gameDetail_cloudBtHint;
     return l.gameDetail_pressADownload;
   }
 }

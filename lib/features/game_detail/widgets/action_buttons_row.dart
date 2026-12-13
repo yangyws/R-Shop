@@ -214,7 +214,9 @@ class _PrimaryActionButton extends StatelessWidget {
           borderColor = btColor.withValues(alpha: isFocused ? 0.8 : 0.45);
           textColor = btColor;
           icon = Icons.cloud_download_rounded;
-          label = isMulti ? '雲端 BT（選擇版本）' : '雲端 BT 下載';
+          label = isMulti
+              ? l.gameDetail_cloudBtSelectVersion
+              : l.gameDetail_cloudBtDownload;
         } else {
           bgColor = accentColor.withValues(alpha: isFocused ? 0.25 : 0.15);
           borderColor = accentColor.withValues(alpha: isFocused ? 0.7 : 0.4);

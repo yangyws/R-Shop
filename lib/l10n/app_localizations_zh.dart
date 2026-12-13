@@ -1597,4 +1597,88 @@ class LZh extends L {
 
   @override
   String get sources_endpointSaveFailed => '無法儲存連線位址，請再試一次。';
+
+  @override
+  String get settings_titleLangPriority => '遊戲名稱語言優先順序';
+
+  @override
+  String get settings_regionPriority => '遊戲地區優先順序';
+
+  @override
+  String get settings_priorityReorderHint => '拖曳左側把手或點 ▲▼ 調整順位';
+
+  @override
+  String get settings_priorityApply => '套用';
+
+  @override
+  String get settings_langZh => '繁體中文';
+
+  @override
+  String get settings_langZhShort => '繁中';
+
+  @override
+  String get settings_langJa => '日本語';
+
+  @override
+  String get settings_langJaShort => '日文';
+
+  @override
+  String get settings_langEn => 'English';
+
+  @override
+  String get settings_langEnShort => '英文';
+
+  @override
+  String get settings_regionTw => '台灣 (TW)';
+
+  @override
+  String get settings_regionTwShort => '台';
+
+  @override
+  String get settings_regionHk => '香港 (HK)';
+
+  @override
+  String get settings_regionHkShort => '港';
+
+  @override
+  String get settings_regionAs => '亞洲 (Asia)';
+
+  @override
+  String get settings_regionAsShort => '亞';
+
+  @override
+  String get settings_regionJp => '日本 (Japan)';
+
+  @override
+  String get settings_regionJpShort => '日';
+
+  @override
+  String get settings_regionUs => '美國 (USA)';
+
+  @override
+  String get settings_regionUsShort => '美';
+
+  @override
+  String get settings_regionEu => '歐洲 (Europe)';
+
+  @override
+  String get settings_regionEuShort => '歐';
+
+  @override
+  String get settings_regionW => '世界版 (World)';
+
+  @override
+  String get settings_regionWShort => '世界';
+
+  @override
+  String get gameDetail_cloudBtHint => '按 [A] 透過 NAS BT 下載並同步至本機';
+
+  @override
+  String get gameDetail_cloudBtDownload => '雲端 BT 下載';
+
+  @override
+  String get gameDetail_cloudBtSelectVersion => '雲端 BT（選擇版本）';
+
+  @override
+  String get gameDetail_cloudBtTag => '雲端 BT';
 }

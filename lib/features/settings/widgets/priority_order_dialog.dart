@@ -1,39 +1,44 @@
 import 'package:flutter/material.dart';
+import '../../../l10n/app_localizations.dart';
 
-String formatTitleLangOrder(List<String> order) {
-  const labels = {'zh': '繁中', 'ja': '日文', 'en': '英文'};
+String formatTitleLangOrder(L l, List<String> order) {
+  final labels = {
+    'zh': l.settings_langZhShort,
+    'ja': l.settings_langJaShort,
+    'en': l.settings_langEnShort,
+  };
   return order.map((c) => labels[c] ?? c.toUpperCase()).join(' > ');
 }
 
-String formatRegionOrder(List<String> order) {
-  if (order.isEmpty) return '台 > 港 > 亞 > 日 > 美';
-  const labels = {
-    'TW': '台',
-    'HK': '港',
-    'AS': '亞',
-    'JP': '日',
-    'US': '美',
-    'EU': '歐',
-    'W': '世界',
+String formatRegionOrder(L l, List<String> order) {
+  final labels = {
+    'TW': l.settings_regionTwShort,
+    'HK': l.settings_regionHkShort,
+    'AS': l.settings_regionAsShort,
+    'JP': l.settings_regionJpShort,
+    'US': l.settings_regionUsShort,
+    'EU': l.settings_regionEuShort,
+    'W': l.settings_regionWShort,
   };
-  return order.take(5).map((c) => labels[c] ?? c).join(' > ');
+  final target = order.isEmpty ? ['TW', 'HK', 'AS', 'JP', 'US'] : order.take(5);
+  return target.map((c) => labels[c] ?? c).join(' > ');
 }
 
-const titleLangLabels = <String, String>{
-  'zh': '繁體中文',
-  'ja': '日本語',
-  'en': 'English',
-};
+Map<String, String> buildTitleLangLabels(L l) => {
+      'zh': l.settings_langZh,
+      'ja': l.settings_langJa,
+      'en': l.settings_langEn,
+    };
 
-const regionLabels = <String, String>{
-  'TW': '台灣 (TW)',
-  'HK': '香港 (HK)',
-  'AS': '亞洲 (Asia)',
-  'JP': '日本 (Japan)',
-  'US': '美國 (USA)',
-  'EU': '歐洲 (Europe)',
-  'W': '世界版 (World)',
-};
+Map<String, String> buildRegionLabels(L l) => {
+      'TW': l.settings_regionTw,
+      'HK': l.settings_regionHk,
+      'AS': l.settings_regionAs,
+      'JP': l.settings_regionJp,
+      'US': l.settings_regionUs,
+      'EU': l.settings_regionEu,
+      'W': l.settings_regionW,
+    };
 
 Future<void> showPriorityOrderDialog({
   required BuildContext context,
@@ -88,7 +93,7 @@ Future<void> showPriorityOrderDialog({
                           ),
                           const SizedBox(height: 2),
                           Text(
-                            '拖曳左側把手或點 ▲▼ 調整順位',
+                            L.of(ctx).settings_priorityReorderHint,
                             style: TextStyle(
                               color: Colors.white.withValues(alpha: 0.55),
                               fontSize: 11,
@@ -229,7 +234,7 @@ Future<void> showPriorityOrderDialog({
                       style: TextButton.styleFrom(
                         foregroundColor: Colors.white70,
                       ),
-                      child: const Text('取消'),
+                      child: Text(L.of(ctx).common_cancel),
                     ),
                     const SizedBox(width: 8),
                     FilledButton(
@@ -245,7 +250,7 @@ Future<void> showPriorityOrderDialog({
                           borderRadius: BorderRadius.circular(10),
                         ),
                       ),
-                      child: const Text('套用'),
+                      child: Text(L.of(ctx).settings_priorityApply),
                     ),
                   ],
                 ),
