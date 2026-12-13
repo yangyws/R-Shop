@@ -238,13 +238,7 @@ class GameListController extends ChangeNotifier {
   }
 
   void _groupGames() {
-    final groupedGames = <String, List<GameItem>>{};
-    for (final game in _state.allGames) {
-      groupedGames.putIfAbsent(game.displayName, () => []).add(game);
-    }
-    final allGroups = groupedGames.keys.toList()..sort();
-
-    // Build region/language caches
+    // Build region/language caches first so groups can be sorted by region priority
     final regionCache = <String, RegionInfo>{};
     final languageCache = <String, List<LanguageInfo>>{};
     for (final game in _state.allGames) {
@@ -261,7 +255,15 @@ class GameListController extends ChangeNotifier {
     } catch (_) {
       // MockStorageService in unit tests may not stub getRegionPriority
     }
-    for (final list in groupedGames.values) {
+
+    final rawBuckets = <String, List<GameItem>>{};
+    for (final game in _state.allGames) {
+      final key = game.groupKey ?? game.displayName;
+      rawBuckets.putIfAbsent(key, () => []).add(game);
+    }
+
+    final groupedGames = <String, List<GameItem>>{};
+    for (final list in rawBuckets.values) {
       if (list.length > 1) {
         list.sort((a, b) {
           final ra = GameMetadata.regionPriorityRank(
@@ -272,7 +274,10 @@ class GameListController extends ChangeNotifier {
           return a.filename.compareTo(b.filename);
         });
       }
+      final title = list.first.displayName;
+      groupedGames.putIfAbsent(title, () => []).addAll(list);
     }
+    final allGroups = groupedGames.keys.toList()..sort();
 
     final options = buildFilterOptions(
       groupedGames: groupedGames,

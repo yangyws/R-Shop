@@ -32,6 +32,7 @@ class GameItem {
   final bool hasThumbnail;
   final bool isFolder;
   final List<AlternativeSource> alternativeSources;
+  final String? groupKey;
 
   const GameItem({
     required this.filename,
@@ -42,6 +43,7 @@ class GameItem {
     this.hasThumbnail = false,
     this.isFolder = false,
     this.alternativeSources = const [],
+    this.groupKey,
   });
 
   /// True when this RomM item is a cloud-only Minerva BT entry (`missing_from_fs`).

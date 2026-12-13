@@ -78,21 +78,89 @@ class RommProvider implements SourceProvider {
     final metadata = <GameMetadataInfo>[];
     final now = DateTime.now().millisecondsSinceEpoch;
 
-    for (final rom in roms) {
-      final downloadUrl = _api.buildRomDownloadUrl(_baseUrl, rom);
-      final coverUrl = _api.buildCoverUrl(_baseUrl, rom);
+    // Language-independent grouping:
+    // 1. Authoritative RomM metadata IDs (igdb / ss / moby / ra / siblings)
+    // 2. Union-Find over normalized baseName + alternativeNames so cross-region
+    //    titles (e.g. Rockman <-> Mega Man) merge regardless of display language.
+    final baseNames = List<String>.filled(roms.length, '');
+    final parent = List<int>.generate(roms.length, (i) => i);
+    int find(int x) {
+      while (parent[x] != x) {
+        parent[x] = parent[parent[x]];
+        x = parent[x];
+      }
+      return x;
+    }
 
+    void union(int a, int b) {
+      final ra = find(a);
+      final rb = find(b);
+      if (ra != rb) parent[rb] = ra;
+    }
+
+    String normKey(String s) =>
+        s.toLowerCase().replaceAll(RegExp(r'[^a-z0-9\u4e00-\u9fff\u3040-\u30ff]+'), '');
+
+    final seenTokenOwner = <String, int>{};
+    for (var i = 0; i < roms.length; i++) {
+      final rom = roms[i];
       final rawName = rom.name.trim();
       final baseName =
           (rawName.isEmpty || rom.missingFromFs || rawName == rom.fileName)
               ? GameItem.cleanDisplayName(
                   rawName.isNotEmpty ? rawName : rom.fileName)
               : rawName;
+      baseNames[i] = baseName;
+      if (rom.igdbId != null ||
+          rom.ssId != null ||
+          rom.mobyId != null ||
+          rom.raId != null ||
+          rom.siblings.isNotEmpty) {
+        continue;
+      }
+      for (final candidate in [baseName, ...rom.alternativeNames]) {
+        final k = normKey(candidate);
+        if (k.length < 2) continue;
+        final owner = seenTokenOwner[k];
+        if (owner == null) {
+          seenTokenOwner[k] = i;
+        } else {
+          union(owner, i);
+        }
+      }
+    }
+
+    for (var i = 0; i < roms.length; i++) {
+      final rom = roms[i];
+      final downloadUrl = _api.buildRomDownloadUrl(_baseUrl, rom);
+      final coverUrl = _api.buildCoverUrl(_baseUrl, rom);
+
+      final baseName = baseNames[i];
       final displayName = GameMetadata.resolvePreferredTitle(
         originalTitle: baseName,
         alternativeNames: rom.alternativeNames,
         priorityOrder: titleLangOrder,
       );
+
+      final String groupKey;
+      if (rom.igdbId != null) {
+        groupKey = 'igdb:${rom.igdbId}';
+      } else if (rom.ssId != null) {
+        groupKey = 'ss:${rom.ssId}';
+      } else if (rom.mobyId != null) {
+        groupKey = 'moby:${rom.mobyId}';
+      } else if (rom.raId != null) {
+        groupKey = 'ra:${rom.raId}';
+      } else if (rom.siblings.isNotEmpty) {
+        var minId = rom.id;
+        for (final s in rom.siblings) {
+          if (s.id < minId) minId = s.id;
+        }
+        groupKey = 'sib:$minId';
+      } else {
+        final rootIdx = find(i);
+        groupKey = 'alias:${normKey(baseNames[rootIdx])}';
+      }
 
       games.add(GameItem(
         filename: rom.fileName,
@@ -100,6 +168,7 @@ class RommProvider implements SourceProvider {
         url: downloadUrl,
         cachedCoverUrl: coverUrl,
         providerConfig: config,
+        groupKey: groupKey,
       ));
 
       int? releaseYear;

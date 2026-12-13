@@ -87,6 +87,10 @@ class RommRom {
   final int? fileSizeBytes;
   final List<RommSibling> siblings;
   final List<String> alternativeNames;
+  final int? igdbId;
+  final int? ssId;
+  final int? mobyId;
+  final int? raId;
   final bool missingFromFs;
 
   const RommRom({
@@ -112,6 +116,10 @@ class RommRom {
     this.fileSizeBytes,
     this.siblings = const [],
     this.alternativeNames = const [],
+    this.igdbId,
+    this.ssId,
+    this.mobyId,
+    this.raId,
     this.missingFromFs = false,
   });
 
@@ -217,6 +225,10 @@ class RommRom {
               .where((s) => s.isNotEmpty)
               .toList()
           : const [],
+      igdbId: json['igdb_id'] as int?,
+      ssId: json['ss_id'] as int?,
+      mobyId: json['moby_id'] as int?,
+      raId: json['ra_id'] as int?,
       missingFromFs: json['missing_from_fs'] as bool? ?? false,
     );
   }
