@@ -38,6 +38,113 @@ String _formatRegionOrder(List<String> order) {
   return order.take(5).map((c) => labels[c] ?? c).join(' > ');
 }
 
+const _titleLangLabels = <String, String>{
+  'zh': '繁體中文',
+  'ja': '日本語',
+  'en': 'English',
+};
+
+const _regionLabels = <String, String>{
+  'TW': '台灣 (TW)',
+  'HK': '香港 (HK)',
+  'AS': '亞洲 (Asia)',
+  'JP': '日本 (Japan)',
+  'US': '美國 (USA)',
+  'EU': '歐洲 (Europe)',
+  'W': '世界版 (World)',
+};
+
+Future<void> _showPriorityOrderDialog({
+  required BuildContext context,
+  required String title,
+  required List<String> initialOrder,
+  required Map<String, String> labels,
+  required Future<void> Function(List<String>) onSave,
+}) async {
+  final items = List<String>.from(initialOrder);
+  await showDialog<void>(
+    context: context,
+    builder: (ctx) => StatefulBuilder(
+      builder: (ctx, setState) => AlertDialog(
+        backgroundColor: const Color(0xFF1E1E1E),
+        title: Text(title, style: const TextStyle(color: Colors.white, fontSize: 16)),
+        content: SizedBox(
+          width: 340,
+          height: (items.length * 52.0).clamp(156.0, 360.0),
+          child: ReorderableListView.builder(
+            buildDefaultDragHandles: false,
+            itemCount: items.length,
+            onReorder: (oldIndex, newIndex) {
+              setState(() {
+                if (newIndex > oldIndex) newIndex -= 1;
+                final moved = items.removeAt(oldIndex);
+                items.insert(newIndex, moved);
+              });
+            },
+            itemBuilder: (context, index) {
+              final code = items[index];
+              return ListTile(
+                key: ValueKey(code),
+                dense: true,
+                contentPadding: const EdgeInsets.symmetric(horizontal: 4),
+                leading: ReorderableDragStartListener(
+                  index: index,
+                  child: const Padding(
+                    padding: EdgeInsets.all(6),
+                    child: Icon(Icons.drag_handle, color: Colors.white54, size: 20),
+                  ),
+                ),
+                title: Text(
+                  '${index + 1}. ${labels[code] ?? code}',
+                  style: const TextStyle(color: Colors.white, fontSize: 14),
+                ),
+                trailing: Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    IconButton(
+                      icon: const Icon(Icons.arrow_upward, size: 18),
+                      color: index > 0 ? Colors.white70 : Colors.white24,
+                      onPressed: index > 0
+                          ? () => setState(() {
+                                final m = items.removeAt(index);
+                                items.insert(index - 1, m);
+                              })
+                          : null,
+                    ),
+                    IconButton(
+                      icon: const Icon(Icons.arrow_downward, size: 18),
+                      color: index < items.length - 1 ? Colors.white70 : Colors.white24,
+                      onPressed: index < items.length - 1
+                          ? () => setState(() {
+                                final m = items.removeAt(index);
+                                items.insert(index + 1, m);
+                              })
+                          : null,
+                    ),
+                  ],
+                ),
+              );
+            },
+          ),
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.of(ctx).pop(),
+            child: const Text('取消'),
+          ),
+          FilledButton(
+            onPressed: () async {
+              await onSave(items);
+              if (ctx.mounted) Navigator.of(ctx).pop();
+            },
+            child: const Text('套用'),
+          ),
+        ],
+      ),
+    ),
+  );
+}
+
 class SettingsGeneralTab extends ConsumerWidget {
   final FocusNode firstFocusNode;
 
@@ -134,22 +241,36 @@ class SettingsGeneralTab extends ConsumerWidget {
               ref.read(localeProvider.notifier).cycle(L.supportedLocales);
             },
           ),
-          SettingsEntry.cycle(
+          SettingsEntry.nav(
+            icon: Icons.translate_outlined,
             title: '遊戲名稱語言優先順序',
             subtitle: _formatTitleLangOrder(titleLangOrder),
-            displayValue: titleLangOrder.map((c) => c.toUpperCase()).join('>'),
-            onCycle: () {
+            onSelect: () {
               ref.read(feedbackServiceProvider).tick();
-              ref.read(titleLanguagePriorityProvider.notifier).cycle();
+              _showPriorityOrderDialog(
+                context: context,
+                title: '拖曳排序：遊戲名稱語言',
+                initialOrder: titleLangOrder,
+                labels: _titleLangLabels,
+                onSave: (order) =>
+                    ref.read(titleLanguagePriorityProvider.notifier).setOrder(order),
+              );
             },
           ),
-          SettingsEntry.cycle(
+          SettingsEntry.nav(
+            icon: Icons.public_outlined,
             title: '遊戲地區優先順序',
             subtitle: _formatRegionOrder(regionOrder),
-            displayValue: regionOrder.take(4).join('>'),
-            onCycle: () {
+            onSelect: () {
               ref.read(feedbackServiceProvider).tick();
-              ref.read(regionPriorityProvider.notifier).cycle();
+              _showPriorityOrderDialog(
+                context: context,
+                title: '拖曳排序：遊戲地區版本',
+                initialOrder: regionOrder,
+                labels: _regionLabels,
+                onSave: (order) =>
+                    ref.read(regionPriorityProvider.notifier).setOrder(order),
+              );
             },
           ),
         ]),

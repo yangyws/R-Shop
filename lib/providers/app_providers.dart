@@ -343,6 +343,11 @@ class TitleLanguagePriorityNotifier extends StateNotifier<List<String>> {
     state = next;
     await _storage.setTitleLanguagePriority(next);
   }
+
+  Future<void> setOrder(List<String> order) async {
+    state = List<String>.from(order);
+    await _storage.setTitleLanguagePriority(state);
+  }
 }
 
 final titleLanguagePriorityProvider =
@@ -369,6 +374,11 @@ class RegionPriorityNotifier extends StateNotifier<List<String>> {
     final next = regionPriorityPresets[(idx + 1) % regionPriorityPresets.length];
     state = next;
     await _storage.setRegionPriority(next);
+  }
+
+  Future<void> setOrder(List<String> order) async {
+    state = List<String>.from(order);
+    await _storage.setRegionPriority(state);
   }
 }
 
