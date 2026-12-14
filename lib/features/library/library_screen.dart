@@ -59,8 +59,8 @@ class LibraryScreen extends ConsumerStatefulWidget {
 
 class _LibraryScreenState extends ConsumerState<LibraryScreen>
     with ConsoleScreenMixin, SearchableScreenMixin {
-  static const _fixedTabCount = 3;
-  int _selectedTab = 0; // 0=All, 1=Installed, 2=Favorites, 3+=Shelves
+  static const _fixedTabCount = 5;
+  int _selectedTab = 0; // 0=All, 1=Installed, 2=Remote, 3=Cloud, 4=Favorites, 5+=Shelves
   LibrarySortMode _sortMode = LibrarySortMode.alphabetical;
   List<CustomShelf> _shelves = [];
 
@@ -356,7 +356,11 @@ class _LibraryScreenState extends ConsumerState<LibraryScreen>
           games = _deduplicateInstalled(
             games.where(_isGameInstalled).toList(),
           );
-        case 2: // Favorites
+        case 2: // Remote (RomM / SMB / FTP / Web)
+          games = games.where((g) => g.isDirectRemote).toList();
+        case 3: // Cloud (BT)
+          games = games.where((g) => g.isMinervaCloud).toList();
+        case 4: // Favorites
           games =
               games.where((g) => _favoriteIds.contains(g.filename)).toList();
       }
@@ -1049,6 +1053,12 @@ class _LibraryScreenState extends ConsumerState<LibraryScreen>
         _allGames.where(_isGameInstalled).toList(),
       ).length;
 
+  int get _remoteCount =>
+      _allGames.where((g) => g.isDirectRemote).length;
+
+  int get _cloudCount =>
+      _allGames.where((g) => g.isMinervaCloud).length;
+
   int get _favoritesCount =>
       _allGames.where((g) => _favoriteIds.contains(g.filename)).length;
 
@@ -1101,8 +1111,20 @@ class _LibraryScreenState extends ConsumerState<LibraryScreen>
 
   Widget _buildHeader(Responsive rs) {
     final l = L.of(context);
-    final fixedLabels = [l.library_tabAll, l.library_tabInstalled, l.library_tabFavorites];
-    final fixedCounts = [_allCount, _installedCount, _favoritesCount];
+    final fixedLabels = [
+      l.library_tabAll,
+      l.library_tabInstalled,
+      l.library_tabRemote,
+      l.library_tabCloud,
+      l.library_tabFavorites,
+    ];
+    final fixedCounts = [
+      _allCount,
+      _installedCount,
+      _remoteCount,
+      _cloudCount,
+      _favoritesCount,
+    ];
 
     final tabs = <LibraryTab>[
       for (int i = 0; i < _fixedTabCount; i++)
@@ -1241,6 +1263,12 @@ class _LibraryScreenState extends ConsumerState<LibraryScreen>
         title = l.library_noInstalledGames;
         subtitle = l.library_downloadGamesToSee;
       } else if (_selectedTab == 2) {
+        title = l.library_noRemoteGames;
+        subtitle = null;
+      } else if (_selectedTab == 3) {
+        title = l.library_noCloudGames;
+        subtitle = null;
+      } else if (_selectedTab == 4) {
         title = l.library_noFavoritesYet;
         subtitle = l.library_pressFavoriteHint;
       } else if (_isShelfTab) {

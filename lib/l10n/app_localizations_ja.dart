@@ -853,6 +853,12 @@ class LJa extends L {
   String get library_tabInstalled => 'インストール済み';
 
   @override
+  String get library_tabRemote => 'Remote';
+
+  @override
+  String get library_tabCloud => 'Cloud';
+
+  @override
   String get library_tabFavorites => 'お気に入り';
 
   @override
@@ -907,6 +913,12 @@ class LJa extends L {
 
   @override
   String get library_noInstalledGames => 'インストール済みゲームなし';
+
+  @override
+  String get library_noRemoteGames => 'No remote games';
+
+  @override
+  String get library_noCloudGames => 'No cloud games';
 
   @override
   String get library_downloadGamesToSee => 'ゲームをダウンロードするとここに表示されます';
@@ -1149,6 +1161,12 @@ class LJa extends L {
 
   @override
   String get filter_installedOnly => 'インストール済みのみ';
+
+  @override
+  String get filter_remoteOnly => 'Remote (RomM / SMB…)';
+
+  @override
+  String get filter_cloudOnly => 'Cloud (BT)';
 
   @override
   String get filter_regions => 'リージョン';

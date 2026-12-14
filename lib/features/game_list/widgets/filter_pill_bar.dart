@@ -50,6 +50,22 @@ class FilterPillBar extends StatelessWidget {
         label: l.filter_installedOnly,
       ));
     }
+    if (filters.remoteOnly) {
+      pills.add(_FilterPill(
+        accent: accentColor,
+        rs: rs,
+        icon: Icons.dns_outlined,
+        label: l.filter_remoteOnly,
+      ));
+    }
+    if (filters.cloudOnly) {
+      pills.add(_FilterPill(
+        accent: accentColor,
+        rs: rs,
+        icon: Icons.cloud_download_outlined,
+        label: l.filter_cloudOnly,
+      ));
+    }
     for (final region in filters.selectedRegions) {
       final opt = _findOption(availableRegions, region);
       pills.add(_FilterPill(

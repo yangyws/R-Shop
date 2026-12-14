@@ -770,6 +770,8 @@ class _GameListScreenState extends ConsumerState<GameListScreen>
         selectedLanguages: state.activeFilters.selectedLanguages,
         favoritesOnly: state.activeFilters.favoritesOnly,
         localOnly: state.activeFilters.localOnly,
+        remoteOnly: state.activeFilters.remoteOnly,
+        cloudOnly: state.activeFilters.cloudOnly,
         isLocalSystem: state.isLocalOnly,
         onToggleRegion: (r) {
           _controller.toggleRegionFilter(r);
@@ -788,6 +790,16 @@ class _GameListScreenState extends ConsumerState<GameListScreen>
         },
         onToggleLocal: () {
           _controller.toggleLocalFilter();
+          _resetFocusAfterFilterChange();
+          setState(() {});
+        },
+        onToggleRemote: () {
+          _controller.toggleRemoteFilter();
+          _resetFocusAfterFilterChange();
+          setState(() {});
+        },
+        onToggleCloud: () {
+          _controller.toggleCloudFilter();
           _resetFocusAfterFilterChange();
           setState(() {});
         },

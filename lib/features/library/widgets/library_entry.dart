@@ -1,4 +1,5 @@
 import '../../../models/config/provider_config.dart';
+import '../../../models/game_item.dart';
 
 class LibraryEntry {
   final String filename;
@@ -20,4 +21,10 @@ class LibraryEntry {
     this.providerConfig,
     this.hasThumbnail = false,
   });
+
+  /// True when this RomM item is a cloud-only Minerva BT entry (`missing_from_fs`).
+  bool get isMinervaCloud => url.endsWith(GameItem.minervaBtFragment);
+
+  /// True when this entry is directly downloadable from RomM/SMB/FTP/Web.
+  bool get isDirectRemote => !isMinervaCloud && providerConfig != null;
 }

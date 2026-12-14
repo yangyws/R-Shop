@@ -850,6 +850,12 @@ class LZh extends L {
   String get library_tabInstalled => '已安裝';
 
   @override
+  String get library_tabRemote => '遠端 (RomM)';
+
+  @override
+  String get library_tabCloud => '雲端 (BT)';
+
+  @override
   String get library_tabFavorites => '我的收藏';
 
   @override
@@ -904,6 +910,12 @@ class LZh extends L {
 
   @override
   String get library_noInstalledGames => '目前無已安裝的遊戲';
+
+  @override
+  String get library_noRemoteGames => '目前無遠端遊戲';
+
+  @override
+  String get library_noCloudGames => '目前無雲端遊戲';
 
   @override
   String get library_downloadGamesToSee => '下載遊戲後會顯示在這裡';
@@ -1146,6 +1158,12 @@ class LZh extends L {
 
   @override
   String get filter_installedOnly => '僅已安裝項目';
+
+  @override
+  String get filter_remoteOnly => '僅遠端 (RomM / SMB 等)';
+
+  @override
+  String get filter_cloudOnly => '僅雲端 (BT)';
 
   @override
   String get filter_regions => '地區';

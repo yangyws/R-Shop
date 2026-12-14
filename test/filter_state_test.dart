@@ -167,6 +167,20 @@ void main() {
       });
     });
 
+    group('toggleRemoteOnly & toggleCloudOnly', () {
+      test('toggles remoteOnly', () {
+        const filters = ActiveFilters();
+        expect(filters.toggleRemoteOnly().remoteOnly, isTrue);
+        expect(filters.toggleRemoteOnly().toggleRemoteOnly().remoteOnly, isFalse);
+      });
+
+      test('toggles cloudOnly', () {
+        const filters = ActiveFilters();
+        expect(filters.toggleCloudOnly().cloudOnly, isTrue);
+        expect(filters.toggleCloudOnly().toggleCloudOnly().cloudOnly, isFalse);
+      });
+    });
+
     group('clearAll', () {
       test('resets everything', () {
         const filters = ActiveFilters(
@@ -174,6 +188,8 @@ void main() {
           selectedLanguages: {'En'},
           favoritesOnly: true,
           localOnly: true,
+          remoteOnly: true,
+          cloudOnly: true,
         );
         final cleared = filters.clearAll();
         expect(cleared.isEmpty, isTrue);
@@ -181,6 +197,8 @@ void main() {
         expect(cleared.selectedLanguages, isEmpty);
         expect(cleared.favoritesOnly, isFalse);
         expect(cleared.localOnly, isFalse);
+        expect(cleared.remoteOnly, isFalse);
+        expect(cleared.cloudOnly, isFalse);
       });
     });
   });

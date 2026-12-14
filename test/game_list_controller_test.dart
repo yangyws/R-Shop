@@ -415,6 +415,50 @@ void main() {
       r.controller.dispose();
     });
 
+    test('toggleRemoteFilter and toggleCloudFilter distinguish remote vs cloud BT and OR with local', () async {
+      const romm = ProviderConfig(
+        type: ProviderType.romm,
+        url: 'http://r',
+        priority: 0,
+      );
+      final r = await createController(
+        games: [
+          const GameItem(
+            filename: 'Mario (USA).zip',
+            displayName: 'Mario (USA).zip',
+            url: 'http://r/m.zip',
+            providerConfig: romm,
+          ),
+          const GameItem(
+            filename: 'Zelda (USA).zip',
+            displayName: 'Zelda (USA).zip',
+            url: 'http://r/z.zip#minerva_bt',
+            providerConfig: romm,
+          ),
+          const GameItem(
+            filename: 'Contra (USA).zip',
+            displayName: 'Contra (USA).zip',
+            url: '/roms/Contra (USA).zip',
+          ),
+        ],
+        installedFilenames: {'Contra (USA).zip'},
+      );
+      r.controller.toggleRemoteFilter();
+      expect(r.controller.state.filteredGroups, ['Mario (USA).zip']);
+
+      r.controller.toggleRemoteFilter();
+      r.controller.toggleCloudFilter();
+      expect(r.controller.state.filteredGroups, ['Zelda (USA).zip']);
+
+      r.controller.toggleLocalFilter();
+      expect(r.controller.state.filteredGroups.length, 2);
+      expect(
+        r.controller.state.filteredGroups,
+        containsAll(['Zelda (USA).zip', 'Contra (USA).zip']),
+      );
+      r.controller.dispose();
+    });
+
     test('combined favorites + region filter', () async {
       final r = await createController(games: [
         _game('Mario (USA).zip', url: 'http://r/m.zip'),

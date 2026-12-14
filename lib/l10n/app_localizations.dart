@@ -1709,6 +1709,18 @@ abstract class L {
   /// **'Installed'**
   String get library_tabInstalled;
 
+  /// No description provided for @library_tabRemote.
+  ///
+  /// In en, this message translates to:
+  /// **'Remote'**
+  String get library_tabRemote;
+
+  /// No description provided for @library_tabCloud.
+  ///
+  /// In en, this message translates to:
+  /// **'Cloud'**
+  String get library_tabCloud;
+
   /// No description provided for @library_tabFavorites.
   ///
   /// In en, this message translates to:
@@ -1816,6 +1828,18 @@ abstract class L {
   /// In en, this message translates to:
   /// **'No installed games'**
   String get library_noInstalledGames;
+
+  /// No description provided for @library_noRemoteGames.
+  ///
+  /// In en, this message translates to:
+  /// **'No remote games'**
+  String get library_noRemoteGames;
+
+  /// No description provided for @library_noCloudGames.
+  ///
+  /// In en, this message translates to:
+  /// **'No cloud games'**
+  String get library_noCloudGames;
 
   /// No description provided for @library_downloadGamesToSee.
   ///
@@ -2236,6 +2260,18 @@ abstract class L {
   /// In en, this message translates to:
   /// **'Installed Only'**
   String get filter_installedOnly;
+
+  /// No description provided for @filter_remoteOnly.
+  ///
+  /// In en, this message translates to:
+  /// **'Remote (RomM / SMB…)'**
+  String get filter_remoteOnly;
+
+  /// No description provided for @filter_cloudOnly.
+  ///
+  /// In en, this message translates to:
+  /// **'Cloud (BT)'**
+  String get filter_cloudOnly;
 
   /// No description provided for @filter_regions.
   ///

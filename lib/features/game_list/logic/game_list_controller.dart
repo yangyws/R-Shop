@@ -310,6 +310,8 @@ class GameListController extends ChangeNotifier {
         selectedLanguages: Set<String>.from(map['languages'] as List),
         favoritesOnly: map['favoritesOnly'] as bool? ?? false,
         localOnly: map['localOnly'] as bool? ?? false,
+        remoteOnly: map['remoteOnly'] as bool? ?? false,
+        cloudOnly: map['cloudOnly'] as bool? ?? false,
       );
       if (restored.isNotEmpty) {
         _state = _state.copyWith(activeFilters: restored);
@@ -332,6 +334,8 @@ class GameListController extends ChangeNotifier {
         'languages': filters.selectedLanguages.toList(),
         'favoritesOnly': filters.favoritesOnly,
         'localOnly': filters.localOnly,
+        'remoteOnly': filters.remoteOnly,
+        'cloudOnly': filters.cloudOnly,
       }));
     }
   }
@@ -385,6 +389,22 @@ class GameListController extends ChangeNotifier {
   void toggleLocalFilter() {
     _state = _state.copyWith(
       activeFilters: _state.activeFilters.toggleLocalOnly(),
+    );
+    _applyFilters();
+    _saveFilters();
+  }
+
+  void toggleRemoteFilter() {
+    _state = _state.copyWith(
+      activeFilters: _state.activeFilters.toggleRemoteOnly(),
+    );
+    _applyFilters();
+    _saveFilters();
+  }
+
+  void toggleCloudFilter() {
+    _state = _state.copyWith(
+      activeFilters: _state.activeFilters.toggleCloudOnly(),
     );
     _applyFilters();
     _saveFilters();
@@ -449,8 +469,14 @@ class GameListController extends ChangeNotifier {
       if (!isFavorite) return false;
     }
 
-    if (filters.localOnly) {
-      if (_state.installedCache[game.displayName] != true) {
+    if (filters.localOnly || filters.remoteOnly || filters.cloudOnly) {
+      final matchesLocal =
+          filters.localOnly && _state.installedCache[game.displayName] == true;
+      final matchesRemote = filters.remoteOnly &&
+          !game.isMinervaCloud &&
+          game.providerConfig != null;
+      final matchesCloud = filters.cloudOnly && game.isMinervaCloud;
+      if (!matchesLocal && !matchesRemote && !matchesCloud) {
         return false;
       }
     }

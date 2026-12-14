@@ -20,18 +20,34 @@ class ActiveFilters {
   final Set<String> selectedLanguages;
   final bool favoritesOnly;
   final bool localOnly;
+  final bool remoteOnly;
+  final bool cloudOnly;
 
   const ActiveFilters({
     this.selectedRegions = const {},
     this.selectedLanguages = const {},
     this.favoritesOnly = false,
     this.localOnly = false,
+    this.remoteOnly = false,
+    this.cloudOnly = false,
   });
 
-  bool get isEmpty => selectedRegions.isEmpty && selectedLanguages.isEmpty && !favoritesOnly && !localOnly;
+  bool get isEmpty =>
+      selectedRegions.isEmpty &&
+      selectedLanguages.isEmpty &&
+      !favoritesOnly &&
+      !localOnly &&
+      !remoteOnly &&
+      !cloudOnly;
   bool get isNotEmpty => !isEmpty;
 
-  int get activeCount => selectedRegions.length + selectedLanguages.length + (favoritesOnly ? 1 : 0) + (localOnly ? 1 : 0);
+  int get activeCount =>
+      selectedRegions.length +
+      selectedLanguages.length +
+      (favoritesOnly ? 1 : 0) +
+      (localOnly ? 1 : 0) +
+      (remoteOnly ? 1 : 0) +
+      (cloudOnly ? 1 : 0);
 
   ActiveFilters toggleRegion(String region) {
     final newRegions = Set<String>.from(selectedRegions);
@@ -45,6 +61,8 @@ class ActiveFilters {
       selectedLanguages: selectedLanguages,
       favoritesOnly: favoritesOnly,
       localOnly: localOnly,
+      remoteOnly: remoteOnly,
+      cloudOnly: cloudOnly,
     );
   }
 
@@ -60,6 +78,8 @@ class ActiveFilters {
       selectedLanguages: newLanguages,
       favoritesOnly: favoritesOnly,
       localOnly: localOnly,
+      remoteOnly: remoteOnly,
+      cloudOnly: cloudOnly,
     );
   }
 
@@ -69,6 +89,8 @@ class ActiveFilters {
       selectedLanguages: selectedLanguages,
       favoritesOnly: !favoritesOnly,
       localOnly: localOnly,
+      remoteOnly: remoteOnly,
+      cloudOnly: cloudOnly,
     );
   }
 
@@ -78,6 +100,30 @@ class ActiveFilters {
       selectedLanguages: selectedLanguages,
       favoritesOnly: favoritesOnly,
       localOnly: !localOnly,
+      remoteOnly: remoteOnly,
+      cloudOnly: cloudOnly,
+    );
+  }
+
+  ActiveFilters toggleRemoteOnly() {
+    return ActiveFilters(
+      selectedRegions: selectedRegions,
+      selectedLanguages: selectedLanguages,
+      favoritesOnly: favoritesOnly,
+      localOnly: localOnly,
+      remoteOnly: !remoteOnly,
+      cloudOnly: cloudOnly,
+    );
+  }
+
+  ActiveFilters toggleCloudOnly() {
+    return ActiveFilters(
+      selectedRegions: selectedRegions,
+      selectedLanguages: selectedLanguages,
+      favoritesOnly: favoritesOnly,
+      localOnly: localOnly,
+      remoteOnly: remoteOnly,
+      cloudOnly: !cloudOnly,
     );
   }
 

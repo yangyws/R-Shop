@@ -31,11 +31,15 @@ class FilterOverlay extends StatefulWidget {
   final Set<String> selectedLanguages;
   final bool favoritesOnly;
   final bool localOnly;
+  final bool remoteOnly;
+  final bool cloudOnly;
   final bool isLocalSystem;
   final void Function(String region) onToggleRegion;
   final void Function(String language) onToggleLanguage;
   final VoidCallback onToggleFavorites;
   final VoidCallback onToggleLocal;
+  final VoidCallback? onToggleRemote;
+  final VoidCallback? onToggleCloud;
   final VoidCallback onClearAll;
   final VoidCallback onClose;
 
@@ -48,11 +52,15 @@ class FilterOverlay extends StatefulWidget {
     required this.selectedLanguages,
     required this.favoritesOnly,
     required this.localOnly,
+    this.remoteOnly = false,
+    this.cloudOnly = false,
     required this.isLocalSystem,
     required this.onToggleRegion,
     required this.onToggleLanguage,
     required this.onToggleFavorites,
     required this.onToggleLocal,
+    this.onToggleRemote,
+    this.onToggleCloud,
     required this.onClearAll,
     required this.onClose,
   });
@@ -132,6 +140,22 @@ class _FilterOverlayState extends State<FilterOverlay>
         category: _FilterCategory.language,
         label: 'Installed Only',
       ));
+      if (widget.onToggleRemote != null) {
+        _selectableIndices.add(_items.length);
+        _items.add(const _FilterItem(
+          type: _FilterItemType.option,
+          category: _FilterCategory.language,
+          label: 'Remote Only',
+        ));
+      }
+      if (widget.onToggleCloud != null) {
+        _selectableIndices.add(_items.length);
+        _items.add(const _FilterItem(
+          type: _FilterItemType.option,
+          category: _FilterCategory.language,
+          label: 'Cloud Only',
+        ));
+      }
     }
 
     if (widget.availableRegions.isNotEmpty) {
@@ -203,6 +227,14 @@ class _FilterOverlayState extends State<FilterOverlay>
       widget.onToggleLocal();
       return;
     }
+    if (item.label == 'Remote Only') {
+      widget.onToggleRemote?.call();
+      return;
+    }
+    if (item.label == 'Cloud Only') {
+      widget.onToggleCloud?.call();
+      return;
+    }
     
     if (item.option == null) return;
 
@@ -238,6 +270,8 @@ class _FilterOverlayState extends State<FilterOverlay>
   bool _isSelected(_FilterItem item) {
     if (item.label == 'Favorites Only') return widget.favoritesOnly;
     if (item.label == 'Installed Only') return widget.localOnly;
+    if (item.label == 'Remote Only') return widget.remoteOnly;
+    if (item.label == 'Cloud Only') return widget.cloudOnly;
     if (item.option == null) return false;
     if (item.category == _FilterCategory.region) {
       return widget.selectedRegions.contains(item.option!.id);
@@ -249,6 +283,8 @@ class _FilterOverlayState extends State<FilterOverlay>
     switch (item.label) {
       case 'Favorites Only': return l.filter_favoritesOnly;
       case 'Installed Only': return l.filter_installedOnly;
+      case 'Remote Only': return l.filter_remoteOnly;
+      case 'Cloud Only': return l.filter_cloudOnly;
       case 'REGIONS': return l.filter_regions;
       case 'LANGUAGES': return l.filter_languages;
       default: return item.label;
@@ -259,7 +295,12 @@ class _FilterOverlayState extends State<FilterOverlay>
   Widget build(BuildContext context) {
     final rs = context.rs;
     final l = L.of(context);
-    final totalActive = widget.selectedRegions.length + widget.selectedLanguages.length + (widget.favoritesOnly ? 1 : 0) + (widget.localOnly ? 1 : 0);
+    final totalActive = widget.selectedRegions.length +
+        widget.selectedLanguages.length +
+        (widget.favoritesOnly ? 1 : 0) +
+        (widget.localOnly ? 1 : 0) +
+        (widget.remoteOnly ? 1 : 0) +
+        (widget.cloudOnly ? 1 : 0);
 
     return FadeTransition(
       opacity: _fadeAnimation,
@@ -514,7 +555,12 @@ class _FilterOverlayState extends State<FilterOverlay>
               const SizedBox(width: 8),
             ] else ...[
               Icon(
-                item.label == 'Favorites Only' ? Icons.star : Icons.save_alt,
+                switch (item.label) {
+                  'Favorites Only' => Icons.star,
+                  'Remote Only' => Icons.dns_outlined,
+                  'Cloud Only' => Icons.cloud_download_outlined,
+                  _ => Icons.folder_outlined,
+                },
                 size: 16,
                 color: isSelected ? Colors.white : Colors.grey[400],
               ),
