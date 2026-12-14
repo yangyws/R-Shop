@@ -73,6 +73,12 @@ class _SourcesScreenState extends ConsumerState<SourcesScreen>
   Map<Type, Action<Intent>> get screenActions => {
         BackIntent: BackAction(context, ref),
         SearchIntent: SearchAction(ref, onSearch: _addSource),
+        FavoriteIntent: CallbackAction<FavoriteIntent>(
+          onInvoke: (_) {
+            _testFocusedSource();
+            return null;
+          },
+        ),
         // Custom navigation: only step between source cards on up/down,
         // swallow everything else so the global focus traversal can't
         // leak focus into the screen-level Focus stub or the HUD when
@@ -84,6 +90,8 @@ class _SourcesScreenState extends ConsumerState<SourcesScreen>
   Map<ShortcutActivator, Intent>? get additionalShortcuts => {
         const SingleActivator(LogicalKeyboardKey.gameButtonY,
             includeRepeats: false): const SearchIntent(),
+        const SingleActivator(LogicalKeyboardKey.gameButtonX,
+            includeRepeats: false): const FavoriteIntent(),
       };
 
   @override
@@ -368,6 +376,75 @@ class _SourcesScreenState extends ConsumerState<SourcesScreen>
     });
   }
 
+  void _testFocusedSource() {
+    ref.read(feedbackServiceProvider).tick();
+    final sources = ref.read(sourcesProvider).sources;
+    if (sources.isEmpty) return;
+    Source? target;
+    for (final entry in _cardFocusNodes.entries) {
+      if (entry.value.hasFocus) {
+        target = sources.cast<Source?>().firstWhere(
+              (s) => s?.id == entry.key,
+              orElse: () => null,
+            );
+        break;
+      }
+    }
+    target ??= sources.cast<Source?>().firstWhere(
+          (s) => s?.type == SourceType.romm,
+          orElse: () => null,
+        );
+    if (target == null || target.type != SourceType.romm) {
+      if (mounted) {
+        showErrorNotification(context, ref, message: '請先選擇一個 RomM 來源');
+      }
+      return;
+    }
+    _testConnection(target);
+  }
+
+  Future<void> _testConnection(Source source) async {
+    _closeSourceActions();
+    final url = source.url;
+    if (url == null || url.isEmpty) {
+      if (mounted) {
+        showErrorNotification(context, ref, message: '未設定伺服器網址');
+      }
+      return;
+    }
+    try {
+      final api = RommApiService();
+      final fetched = await api.fetchPlatforms(url, auth: source.auth);
+      final allSystemIds = SystemModel.supportedSystems.map((s) => s.id);
+      final platforms =
+          RommPlatformMatcher.buildKnownPlatforms(allSystemIds, fetched);
+      final notifier = ref.read(sourcesProvider.notifier);
+      await notifier.updateKnownPlatforms(source.id, platforms);
+      final basePath = ref.read(storageServiceProvider).getRomPath();
+      if (basePath != null && basePath.isNotEmpty) {
+        await notifier.ensureSystemsForSource(
+          source.copyWith(knownPlatforms: platforms),
+          basePath: basePath,
+        );
+      }
+      ref.invalidate(sourceHealthProvider);
+      ref.invalidate(bootstrappedConfigProvider);
+      ref.invalidate(gamesProvider);
+      ref.read(gameDbChangedProvider.notifier).state++;
+      if (mounted) {
+        showSuccessNotification(
+          context,
+          ref,
+          message: '連線成功：已取得 ${platforms.length} 個平台',
+        );
+      }
+    } catch (e) {
+      if (mounted) {
+        showErrorNotification(context, ref, message: '連線失敗：$e');
+      }
+    }
+  }
+
   Future<void> _toggleSourceEnabled(Source source) async {
     final notifier = ref.read(sourcesProvider.notifier);
     await notifier.setEnabled(source.id, !source.enabled);
@@ -542,6 +619,7 @@ class _SourcesScreenState extends ConsumerState<SourcesScreen>
             ),
             ConsoleHud(
               b: HudAction(L.of(context).common_back, onTap: _goBack),
+              x: HudAction('測試連線', onTap: _testFocusedSource),
               y: HudAction(L.of(context).sources_addSource, onTap: _addSource),
             ),
             if (_activeActionsSource != null)
@@ -552,6 +630,8 @@ class _SourcesScreenState extends ConsumerState<SourcesScreen>
                     _toggleSourceEnabled(_activeActionsSource!),
                 onRemove: () => _removeSource(_activeActionsSource!),
                 onRepair: () => _repairSource(_activeActionsSource!),
+                onTestConnection: () =>
+                    _testConnection(_activeActionsSource!),
                 onEditMappings: () =>
                     _editMappings(_activeActionsSource!),
                 onEditEndpoints: () => _editEndpoints(_activeActionsSource!),
@@ -598,7 +678,7 @@ class _Header extends StatelessWidget {
           Text(
             count == 0
                 ? L.of(context).sources_noSourcesConfigured
-                : '$count source${count == 1 ? "" : "s"} · [Y] add new',
+                : '目前共 $count 個來源',
             style: TextStyle(
               fontSize: rs.isSmall ? 10 : 12,
               color: Colors.grey.shade500,
@@ -948,6 +1028,7 @@ class _SourceActionsOverlay extends ConsumerStatefulWidget {
     required this.onToggleEnabled,
     required this.onRemove,
     required this.onRepair,
+    required this.onTestConnection,
     required this.onEditMappings,
     required this.onEditEndpoints,
   });
@@ -957,6 +1038,7 @@ class _SourceActionsOverlay extends ConsumerStatefulWidget {
   final VoidCallback onToggleEnabled;
   final VoidCallback onRemove;
   final VoidCallback onRepair;
+  final VoidCallback onTestConnection;
   final VoidCallback onEditMappings;
   final VoidCallback onEditEndpoints;
 
@@ -990,6 +1072,12 @@ class _SourceActionsOverlayState extends ConsumerState<_SourceActionsOverlay> {
     final src = widget.source;
     final l = L.of(context);
     return [
+      if (src.type == SourceType.romm)
+        _OverlayAction(
+          icon: Icons.wifi_tethering,
+          label: '測試連線並重新整理平台',
+          onActivate: widget.onTestConnection,
+        ),
       if (src.type == SourceType.romm || src.type == SourceType.web)
         _OverlayAction(
           icon: Icons.alt_route,

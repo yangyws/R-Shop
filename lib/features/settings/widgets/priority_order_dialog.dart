@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../../core/theme/app_theme.dart';
 import '../../../l10n/app_localizations.dart';
 
 String formatTitleLangOrder(L l, List<String> order) {
@@ -43,7 +44,7 @@ Map<String, String> buildRegionLabels(L l) => {
 Future<void> showPriorityOrderDialog({
   required BuildContext context,
   required String title,
-  required IconData icon,
+  IconData? icon,
   required List<String> initialOrder,
   required Map<String, String> labels,
   required VoidCallback onTick,
@@ -55,7 +56,7 @@ Future<void> showPriorityOrderDialog({
     barrierColor: Colors.black.withValues(alpha: 0.72),
     builder: (ctx) => StatefulBuilder(
       builder: (ctx, setState) => Dialog(
-        backgroundColor: const Color(0xFF141414),
+        backgroundColor: AppTheme.surfaceColor,
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(16),
           side: BorderSide(color: Colors.white.withValues(alpha: 0.14)),
@@ -68,41 +69,21 @@ Future<void> showPriorityOrderDialog({
               mainAxisSize: MainAxisSize.min,
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Row(
-                  children: [
-                    Container(
-                      padding: const EdgeInsets.all(7),
-                      decoration: BoxDecoration(
-                        color: Colors.redAccent.withValues(alpha: 0.16),
-                        borderRadius: BorderRadius.circular(10),
-                      ),
-                      child: Icon(icon, color: Colors.redAccent, size: 18),
-                    ),
-                    const SizedBox(width: 10),
-                    Expanded(
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Text(
-                            title,
-                            style: const TextStyle(
-                              color: Colors.white,
-                              fontSize: 15,
-                              fontWeight: FontWeight.w700,
-                            ),
-                          ),
-                          const SizedBox(height: 2),
-                          Text(
-                            L.of(ctx).settings_priorityReorderHint,
-                            style: TextStyle(
-                              color: Colors.white.withValues(alpha: 0.55),
-                              fontSize: 11,
-                            ),
-                          ),
-                        ],
-                      ),
-                    ),
-                  ],
+                Text(
+                  title,
+                  style: const TextStyle(
+                    color: Colors.white,
+                    fontSize: 15,
+                    fontWeight: FontWeight.w700,
+                  ),
+                ),
+                const SizedBox(height: 2),
+                Text(
+                  L.of(ctx).settings_priorityReorderHint,
+                  style: TextStyle(
+                    color: Colors.white.withValues(alpha: 0.55),
+                    fontSize: 11,
+                  ),
                 ),
                 const SizedBox(height: 12),
                 SizedBox(
@@ -129,11 +110,11 @@ Future<void> showPriorityOrderDialog({
                         key: ValueKey(code),
                         margin: const EdgeInsets.only(bottom: 6),
                         decoration: BoxDecoration(
-                          color: const Color(0xFF1D1D1D),
+                          color: AppTheme.cardColor,
                           borderRadius: BorderRadius.circular(10),
                           border: Border.all(
                             color: index == 0
-                                ? Colors.redAccent.withValues(alpha: 0.55)
+                                ? AppTheme.primaryColor.withValues(alpha: 0.55)
                                 : Colors.white.withValues(alpha: 0.08),
                           ),
                         ),
@@ -157,7 +138,7 @@ Future<void> showPriorityOrderDialog({
                               alignment: Alignment.center,
                               decoration: BoxDecoration(
                                 color: index == 0
-                                    ? Colors.redAccent
+                                    ? AppTheme.primaryColor
                                     : Colors.white.withValues(alpha: 0.12),
                                 borderRadius: BorderRadius.circular(6),
                               ),
@@ -244,7 +225,7 @@ Future<void> showPriorityOrderDialog({
                         if (ctx.mounted) Navigator.of(ctx).pop();
                       },
                       style: FilledButton.styleFrom(
-                        backgroundColor: Colors.redAccent,
+                        backgroundColor: AppTheme.primaryColor,
                         foregroundColor: Colors.white,
                         shape: RoundedRectangleBorder(
                           borderRadius: BorderRadius.circular(10),
