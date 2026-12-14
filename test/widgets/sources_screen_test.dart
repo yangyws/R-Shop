@@ -79,7 +79,7 @@ void main() {
       expect(find.text('Mein RomM'), findsOneWidget);
       expect(find.textContaining('192.168.1.50'), findsOneWidget);
       expect(find.text('3 platforms'), findsOneWidget);
-      expect(find.text('1 source · [Y] add new'), findsOneWidget);
+      expect(find.text('目前共 1 個來源'), findsOneWidget);
     });
 
     testWidgets('shows BORROWED badge for borrowed sources', (tester) async {
@@ -180,7 +180,7 @@ void main() {
 
       expect(find.text('A'), findsOneWidget);
       expect(find.text('B'), findsOneWidget);
-      expect(find.text('2 sources · [Y] add new'), findsOneWidget);
+      expect(find.text('目前共 2 個來源'), findsOneWidget);
     });
   });
 }

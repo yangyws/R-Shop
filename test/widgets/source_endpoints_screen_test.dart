@@ -74,7 +74,7 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('Connection addresses'), findsOneWidget);
     expect(tester.takeException(), isNull);
-    for (var i = 0; i < 4; i++) {
+    for (var i = 0; i < 5; i++) {
       await tester.sendKeyEvent(LogicalKeyboardKey.arrowDown);
       await tester.pumpAndSettle();
     }
