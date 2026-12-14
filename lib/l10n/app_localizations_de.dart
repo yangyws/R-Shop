@@ -931,10 +931,10 @@ class LDe extends L {
   String get library_noInstalledGames => 'Keine installierten Spiele';
 
   @override
-  String get library_noRemoteGames => 'No remote games';
+  String get library_noRemoteGames => 'Keine Remote-Spiele';
 
   @override
-  String get library_noCloudGames => 'No cloud games';
+  String get library_noCloudGames => 'Keine Cloud-Spiele';
 
   @override
   String get library_downloadGamesToSee =>
@@ -1189,7 +1189,7 @@ class LDe extends L {
   String get filter_remoteOnly => 'Remote (RomM / SMB…)';
 
   @override
-  String get filter_cloudOnly => 'Cloud Only';
+  String get filter_cloudOnly => 'Nur Cloud';
 
   @override
   String get filter_regions => 'REGIONEN';

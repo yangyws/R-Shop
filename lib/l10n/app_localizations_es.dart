@@ -869,7 +869,7 @@ class LEs extends L {
   String get library_tabInstalled => 'Instalados';
 
   @override
-  String get library_tabRemote => 'Remote';
+  String get library_tabRemote => 'Remoto';
 
   @override
   String get library_tabCloud => 'Cloud';
@@ -931,10 +931,10 @@ class LEs extends L {
   String get library_noInstalledGames => 'No hay juegos instalados';
 
   @override
-  String get library_noRemoteGames => 'No remote games';
+  String get library_noRemoteGames => 'No hay juegos remotos';
 
   @override
-  String get library_noCloudGames => 'No cloud games';
+  String get library_noCloudGames => 'No hay juegos en la nube';
 
   @override
   String get library_downloadGamesToSee => 'Descarga juegos para verlos aquí';
@@ -1185,10 +1185,10 @@ class LEs extends L {
   String get filter_installedOnly => 'Solo instalados';
 
   @override
-  String get filter_remoteOnly => 'Remote (RomM / SMB…)';
+  String get filter_remoteOnly => 'Remoto (RomM / SMB…)';
 
   @override
-  String get filter_cloudOnly => 'Cloud Only';
+  String get filter_cloudOnly => 'Solo Cloud';
 
   @override
   String get filter_regions => 'REGIONES';

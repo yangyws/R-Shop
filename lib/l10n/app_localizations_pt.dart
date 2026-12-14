@@ -871,7 +871,7 @@ class LPt extends L {
   String get library_tabInstalled => 'Instalados';
 
   @override
-  String get library_tabRemote => 'Remote';
+  String get library_tabRemote => 'Remoto';
 
   @override
   String get library_tabCloud => 'Cloud';
@@ -933,10 +933,10 @@ class LPt extends L {
   String get library_noInstalledGames => 'Nenhum jogo instalado';
 
   @override
-  String get library_noRemoteGames => 'No remote games';
+  String get library_noRemoteGames => 'Nenhum jogo remoto';
 
   @override
-  String get library_noCloudGames => 'No cloud games';
+  String get library_noCloudGames => 'Nenhum jogo na nuvem';
 
   @override
   String get library_downloadGamesToSee => 'Baixe jogos pra ver aqui';
@@ -1187,10 +1187,10 @@ class LPt extends L {
   String get filter_installedOnly => 'Só Instalados';
 
   @override
-  String get filter_remoteOnly => 'Remote (RomM / SMB…)';
+  String get filter_remoteOnly => 'Remoto (RomM / SMB…)';
 
   @override
-  String get filter_cloudOnly => 'Cloud Only';
+  String get filter_cloudOnly => 'Só Cloud';
 
   @override
   String get filter_regions => 'REGIÕES';

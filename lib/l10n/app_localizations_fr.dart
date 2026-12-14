@@ -871,7 +871,7 @@ class LFr extends L {
   String get library_tabInstalled => 'Installés';
 
   @override
-  String get library_tabRemote => 'Remote';
+  String get library_tabRemote => 'Distant';
 
   @override
   String get library_tabCloud => 'Cloud';
@@ -933,10 +933,10 @@ class LFr extends L {
   String get library_noInstalledGames => 'Aucun jeu installé';
 
   @override
-  String get library_noRemoteGames => 'No remote games';
+  String get library_noRemoteGames => 'Aucun jeu distant';
 
   @override
-  String get library_noCloudGames => 'No cloud games';
+  String get library_noCloudGames => 'Aucun jeu dans le cloud';
 
   @override
   String get library_downloadGamesToSee =>
@@ -1186,10 +1186,10 @@ class LFr extends L {
   String get filter_installedOnly => 'Installés uniquement';
 
   @override
-  String get filter_remoteOnly => 'Remote (RomM / SMB…)';
+  String get filter_remoteOnly => 'Distant (RomM / SMB…)';
 
   @override
-  String get filter_cloudOnly => 'Cloud Only';
+  String get filter_cloudOnly => 'Cloud uniquement';
 
   @override
   String get filter_regions => 'RÉGIONS';
