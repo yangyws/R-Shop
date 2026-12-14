@@ -630,8 +630,6 @@ class _SourcesScreenState extends ConsumerState<SourcesScreen>
                     _toggleSourceEnabled(_activeActionsSource!),
                 onRemove: () => _removeSource(_activeActionsSource!),
                 onRepair: () => _repairSource(_activeActionsSource!),
-                onTestConnection: () =>
-                    _testConnection(_activeActionsSource!),
                 onEditMappings: () =>
                     _editMappings(_activeActionsSource!),
                 onEditEndpoints: () => _editEndpoints(_activeActionsSource!),
@@ -1028,7 +1026,6 @@ class _SourceActionsOverlay extends ConsumerStatefulWidget {
     required this.onToggleEnabled,
     required this.onRemove,
     required this.onRepair,
-    required this.onTestConnection,
     required this.onEditMappings,
     required this.onEditEndpoints,
   });
@@ -1038,7 +1035,6 @@ class _SourceActionsOverlay extends ConsumerStatefulWidget {
   final VoidCallback onToggleEnabled;
   final VoidCallback onRemove;
   final VoidCallback onRepair;
-  final VoidCallback onTestConnection;
   final VoidCallback onEditMappings;
   final VoidCallback onEditEndpoints;
 
@@ -1072,12 +1068,6 @@ class _SourceActionsOverlayState extends ConsumerState<_SourceActionsOverlay> {
     final src = widget.source;
     final l = L.of(context);
     return [
-      if (src.type == SourceType.romm)
-        _OverlayAction(
-          icon: Icons.wifi_tethering,
-          label: '測試連線並重新整理平台',
-          onActivate: widget.onTestConnection,
-        ),
       if (src.type == SourceType.romm || src.type == SourceType.web)
         _OverlayAction(
           icon: Icons.alt_route,
