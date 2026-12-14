@@ -2270,7 +2270,7 @@ abstract class L {
   /// No description provided for @filter_cloudOnly.
   ///
   /// In en, this message translates to:
-  /// **'Cloud (BT)'**
+  /// **'Cloud Only'**
   String get filter_cloudOnly;
 
   /// No description provided for @filter_regions.

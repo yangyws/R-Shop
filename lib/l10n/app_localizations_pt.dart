@@ -1190,7 +1190,7 @@ class LPt extends L {
   String get filter_remoteOnly => 'Remote (RomM / SMB…)';
 
   @override
-  String get filter_cloudOnly => 'Cloud (BT)';
+  String get filter_cloudOnly => 'Cloud Only';
 
   @override
   String get filter_regions => 'REGIÕES';
