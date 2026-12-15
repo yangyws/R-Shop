@@ -515,6 +515,7 @@
   "gameList_zoomOut": "Zoom Out",
   "gameList_filterActive": "Filter (active)",
   "gameList_filter": "Filter",
+  "gameList_downloadBios": "Download BIOS",
   "gameList_noGamesMatchSearch": "No games match '{query}'",
   "@gameList_noGamesMatchSearch": {
     "placeholders": {

@@ -336,6 +336,7 @@
   "gameList_zoomOut": "Alejar",
   "gameList_filterActive": "Filtro (activo)",
   "gameList_filter": "Filtro",
+  "gameList_downloadBios": "Descargar BIOS",
   "gameList_noGamesMatchSearch": "Ningún juego coincide con '{query}'",
   "gameList_tryShorterSearch": "Prueba un término más corto",
   "gameList_noGamesMatchFilters": "Ningún juego coincide con los filtros",

@@ -9,6 +9,32 @@ import '../utils/network_constants.dart';
 import 'source_provider.dart';
 import 'http_endpoint_failover.dart';
 
+class RommFirmware {
+  final int id;
+  final String fileName;
+  final int fileSizeBytes;
+  final bool isVerified;
+  final bool missingFromFs;
+
+  const RommFirmware({
+    required this.id,
+    required this.fileName,
+    required this.fileSizeBytes,
+    this.isVerified = false,
+    this.missingFromFs = false,
+  });
+
+  factory RommFirmware.fromJson(Map<String, dynamic> json) {
+    return RommFirmware(
+      id: json['id'] as int,
+      fileName: json['file_name'] as String? ?? '',
+      fileSizeBytes: (json['file_size_bytes'] as num?)?.toInt() ?? 0,
+      isVerified: json['is_verified'] as bool? ?? false,
+      missingFromFs: json['missing_from_fs'] as bool? ?? false,
+    );
+  }
+}
+
 class RommPlatform {
   final int id;
   final String slug;
@@ -475,5 +501,56 @@ class RommApiService {
     }
 
     return null;
+  }
+
+  Future<List<RommFirmware>> fetchFirmware(
+    String baseUrl,
+    int platformId, {
+    AuthConfig? auth,
+  }) async {
+    final url = '${_normalizeBaseUrl(baseUrl)}/api/firmware';
+    final response = await _dio.get<dynamic>(
+      url,
+      queryParameters: {'platform_id': platformId},
+      options: _buildAuthOptions(auth),
+    );
+    final data = response.data;
+    final list = data is List ? data : <dynamic>[];
+    return list
+        .whereType<Map<String, dynamic>>()
+        .map(RommFirmware.fromJson)
+        .where((f) => f.fileName.isNotEmpty)
+        .toList();
+  }
+
+  Future<void> downloadFirmware(
+    String baseUrl,
+    RommFirmware firmware,
+    String savePath, {
+    AuthConfig? auth,
+    void Function(int received, int total)? onProgress,
+  }) async {
+    final base = effectiveUrl(_normalizeBaseUrl(baseUrl));
+    final encoded = Uri.encodeComponent(firmware.fileName);
+    final url = '$base/api/firmware/${firmware.id}/content/$encoded';
+    await _dio.download(
+      url,
+      savePath,
+      options: _buildAuthOptions(auth),
+      onReceiveProgress: onProgress,
+    );
+  }
+
+  Future<void> requestCloudFirmwareDownload(
+    String baseUrl,
+    int firmwareId, {
+    AuthConfig? auth,
+  }) async {
+    final base = effectiveUrl(_normalizeBaseUrl(baseUrl));
+    final url = '$base/api/minerva/download-firmware/$firmwareId';
+    await _dio.post<dynamic>(
+      url,
+      options: _buildAuthOptions(auth),
+    );
   }
 }

@@ -1093,6 +1093,9 @@ class LPt extends L {
   String get gameList_filter => 'Filtro';
 
   @override
+  String get gameList_downloadBios => 'Baixar BIOS';
+
+  @override
   String gameList_noGamesMatchSearch(String query) {
     return 'Nenhum jogo encontrado pra \'$query\'';
   }

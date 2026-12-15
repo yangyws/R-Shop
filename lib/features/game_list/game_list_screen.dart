@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../models/config/app_config.dart';
+import '../../models/config/provider_config.dart';
 import '../../models/config/system_config.dart';
 
 import '../../core/input/input.dart';
@@ -22,6 +23,7 @@ import '../../services/input_debouncer.dart';
 import '../../services/thumbnail_service.dart';
 import '../game_detail/game_detail_screen.dart';
 import 'logic/game_list_controller.dart';
+import 'widgets/bios_download_overlay.dart';
 import '../../widgets/console_hud.dart';
 import '../../widgets/download_overlay.dart';
 import '../../widgets/quick_menu.dart';
@@ -58,6 +60,7 @@ class _GameListScreenState extends ConsumerState<GameListScreen>
   final Map<int, GlobalKey> _itemKeys = {};
 
   bool _isFiltering = false;
+  bool _showBiosOverlay = false;
   bool _showStartHint = false;
   ProviderSubscription? _installedFilesSubscription;
   ProviderSubscription? _syncSub;
@@ -304,6 +307,22 @@ class _GameListScreenState extends ConsumerState<GameListScreen>
     });
   }
 
+  List<ProviderConfig> get _rommProvidersForSystem => (_systemConfig?.providers ?? const [])
+      .where((p) => p.type == ProviderType.romm && p.platformId != null)
+      .toList();
+
+  void _openBiosOverlay() {
+    if (_rommProvidersForSystem.isEmpty || widget.targetFolder.isEmpty) return;
+    setState(() => _showBiosOverlay = true);
+  }
+
+  void _closeBiosOverlay() {
+    setState(() => _showBiosOverlay = false);
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted) requestScreenFocus();
+    });
+  }
+
   void _resetFocusAfterFilterChange() {
     final count = _controller.state.filteredGroups.length;
     if (count == 0) {
@@ -481,6 +500,12 @@ class _GameListScreenState extends ConsumerState<GameListScreen>
         icon: Icons.filter_list_rounded,
         onSelect: _toggleFilter,
       ),
+      if (_rommProvidersForSystem.isNotEmpty && widget.targetFolder.isNotEmpty)
+        QuickMenuItem(
+          label: l.gameList_downloadBios,
+          icon: Icons.memory_rounded,
+          onSelect: _openBiosOverlay,
+        ),
       if (hasDownloads) ...[
         null,
         QuickMenuItem(
@@ -623,6 +648,14 @@ class _GameListScreenState extends ConsumerState<GameListScreen>
                 QuickMenuOverlay(
                   items: _buildQuickMenuItems(),
                   onClose: closeQuickMenu,
+                ),
+              if (_showBiosOverlay)
+                BiosDownloadOverlay(
+                  systemName: widget.system.name,
+                  targetFolder: widget.targetFolder,
+                  rommProviders: _rommProvidersForSystem,
+                  accentColor: widget.system.accentColor,
+                  onClose: _closeBiosOverlay,
                 ),
               if (_showStartHint) _buildStartHint(context),
             ],

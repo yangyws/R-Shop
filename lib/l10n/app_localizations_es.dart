@@ -1090,6 +1090,9 @@ class LEs extends L {
   String get gameList_filter => 'Filtro';
 
   @override
+  String get gameList_downloadBios => 'Descargar BIOS';
+
+  @override
   String gameList_noGamesMatchSearch(String query) {
     return 'Ningún juego coincide con \'$query\'';
   }

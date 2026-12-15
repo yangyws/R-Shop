@@ -1091,6 +1091,9 @@ class LDe extends L {
   String get gameList_filter => 'Filter';
 
   @override
+  String get gameList_downloadBios => 'BIOS herunterladen';
+
+  @override
   String gameList_noGamesMatchSearch(String query) {
     return 'Keine Spiele für \'$query\'';
   }

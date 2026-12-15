@@ -1087,6 +1087,9 @@ class LEn extends L {
   String get gameList_filter => 'Filter';
 
   @override
+  String get gameList_downloadBios => 'Download BIOS';
+
+  @override
   String gameList_noGamesMatchSearch(String query) {
     return 'No games match \'$query\'';
   }

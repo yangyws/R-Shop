@@ -2123,6 +2123,12 @@ abstract class L {
   /// **'Filter'**
   String get gameList_filter;
 
+  /// No description provided for @gameList_downloadBios.
+  ///
+  /// In en, this message translates to:
+  /// **'Download BIOS'**
+  String get gameList_downloadBios;
+
   /// No description provided for @gameList_noGamesMatchSearch.
   ///
   /// In en, this message translates to:

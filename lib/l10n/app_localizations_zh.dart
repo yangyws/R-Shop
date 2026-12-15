@@ -1069,6 +1069,9 @@ class LZh extends L {
   String get gameList_filter => '過濾器';
 
   @override
+  String get gameList_downloadBios => '下載 BIOS / 韌體';
+
+  @override
   String gameList_noGamesMatchSearch(String query) {
     return '找不到符合「$query」的遊戲';
   }

@@ -1072,6 +1072,9 @@ class LJa extends L {
   String get gameList_filter => 'フィルター';
 
   @override
+  String get gameList_downloadBios => 'BIOS をダウンロード';
+
+  @override
   String gameList_noGamesMatchSearch(String query) {
     return '\'$query\'に一致するゲームなし';
   }

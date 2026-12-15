@@ -336,6 +336,7 @@
   "gameList_zoomOut": "ズームアウト",
   "gameList_filterActive": "フィルター（適用中）",
   "gameList_filter": "フィルター",
+  "gameList_downloadBios": "BIOS をダウンロード",
   "gameList_noGamesMatchSearch": "'{query}'に一致するゲームなし",
   "gameList_tryShorterSearch": "短いキーワードで試してください",
   "gameList_noGamesMatchFilters": "現在のフィルターに一致するゲームなし",

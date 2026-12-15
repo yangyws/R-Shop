@@ -1092,6 +1092,9 @@ class LFr extends L {
   String get gameList_filter => 'Filtre';
 
   @override
+  String get gameList_downloadBios => 'Télécharger le BIOS';
+
+  @override
   String gameList_noGamesMatchSearch(String query) {
     return 'Aucun jeu pour \'$query\'';
   }

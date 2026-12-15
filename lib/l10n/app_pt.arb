@@ -336,6 +336,7 @@
   "gameList_zoomOut": "Menos Zoom",
   "gameList_filterActive": "Filtro (ativo)",
   "gameList_filter": "Filtro",
+  "gameList_downloadBios": "Baixar BIOS",
   "gameList_noGamesMatchSearch": "Nenhum jogo encontrado pra '{query}'",
   "gameList_tryShorterSearch": "Tente um termo mais curto",
   "gameList_noGamesMatchFilters": "Nenhum jogo com os filtros atuais",

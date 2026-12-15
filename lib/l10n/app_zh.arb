@@ -515,6 +515,7 @@
   "gameList_zoomOut": "縮小",
   "gameList_filterActive": "過濾器 (啟用中)",
   "gameList_filter": "過濾器",
+  "gameList_downloadBios": "下載 BIOS / 韌體",
   "gameList_noGamesMatchSearch": "找不到符合「{query}」的遊戲",
   "@gameList_noGamesMatchSearch": {
     "placeholders": {
