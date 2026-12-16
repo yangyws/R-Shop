@@ -72,6 +72,13 @@ class RommPlatformMatcher {
     'dos': 13,
   };
 
+  static const Map<String, List<String>> _slugAliases = {
+    'megadrive': ['genesis', 'md', 'segagenesis', 'segamegadrive'],
+    'tg16': ['pcengine', 'turbografx16', 'turbografx'],
+    'tgcd': ['pcenginecd', 'turbografxcd'],
+    'psx': ['ps1', 'playstation'],
+  };
+
   static String _normalize(String value) {
     return value.toLowerCase().replaceAll(RegExp(r'[-_]'), '');
   }
@@ -99,7 +106,18 @@ class RommPlatformMatcher {
       }
     }
 
-    // 4. IGDB ID fallback
+    // 4. Known slug aliases (e.g. R-Shop 'megadrive' <-> RomM 'genesis')
+    final aliases = _slugAliases[systemId];
+    if (aliases != null) {
+      for (final p in platforms) {
+        if (aliases.contains(_normalize(p.slug)) ||
+            aliases.contains(_normalize(p.fsSlug))) {
+          return p;
+        }
+      }
+    }
+
+    // 5. IGDB ID fallback
     final igdbId = _igdbIdMap[systemId];
     if (igdbId != null) {
       for (final p in platforms) {

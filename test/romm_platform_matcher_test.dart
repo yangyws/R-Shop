@@ -161,5 +161,12 @@ void main() {
           RommPlatformMatcher.buildKnownPlatforms(['snes'], platforms);
       expect(result, {'snes': 99});
     });
+
+    test('matches megadrive to RomM genesis slug alias without igdbId', () {
+      final platforms = [p(id: 12, slug: 'genesis')];
+      final result =
+          RommPlatformMatcher.buildKnownPlatforms(['megadrive'], platforms);
+      expect(result, {'megadrive': 12});
+    });
   });
 }
