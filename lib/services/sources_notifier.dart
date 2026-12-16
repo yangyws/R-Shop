@@ -11,6 +11,7 @@ import '../models/config/provider_config.dart';
 import '../models/system_model.dart';
 import 'config_storage_service.dart';
 import 'database_service.dart';
+import 'image_cache_service.dart';
 import 'romm_pairing_service.dart';
 import 'source_resolver.dart';
 import 'http_endpoint_failover.dart';
@@ -109,6 +110,8 @@ class SourcesNotifier extends StateNotifier<SourcesState> {
         }).toList(growable: false);
         _cachedConfig = _cachedConfig.copyWith(systems: rebuilt);
       }
+
+      RateLimitedFileService.configureAuthFromConfig(_cachedConfig);
 
       state = SourcesState(
         sources: List<Source>.unmodifiable(_cachedConfig.sources),
@@ -442,6 +445,7 @@ class SourcesNotifier extends StateNotifier<SourcesState> {
     try {
       await _storage.saveConfig(jsonEncode(updated.toJson()));
       _cachedConfig = updated;
+      RateLimitedFileService.configureAuthFromConfig(_cachedConfig);
       state = SourcesState(
         sources: List<Source>.unmodifiable(next),
       );

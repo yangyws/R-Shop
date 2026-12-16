@@ -12,6 +12,7 @@ import '../models/game_metadata_info.dart';
 import '../models/system_model.dart';
 import '../services/config_parser.dart';
 import '../services/database_service.dart';
+import '../services/image_cache_service.dart';
 import '../services/unified_game_service.dart';
 import 'app_providers.dart';
 import 'installed_files_provider.dart';
@@ -27,7 +28,10 @@ final bootstrappedConfigProvider = FutureProvider<AppConfig>((ref) async {
   if (result.wasRecovered) {
     ref.read(configRecoveredProvider.notifier).state = true;
   }
-  if (result.config != null) return result.config!;
+  if (result.config != null) {
+    RateLimitedFileService.configureAuthFromConfig(result.config!);
+    return result.config!;
+  }
   return AppConfig.empty;
 });
 

@@ -1,8 +1,13 @@
 import 'dart:async';
+import 'dart:convert';
 import 'dart:io';
 
 import 'package:flutter/foundation.dart';
 import 'package:flutter_cache_manager/flutter_cache_manager.dart';
+
+import '../models/config/app_config.dart';
+import '../models/config/provider_config.dart';
+import '../models/config/source.dart';
 
 /// Checks file magic bytes for PNG/JPEG/GIF/WebP headers.
 /// Returns false for HTML error pages, truncated downloads, or unknown formats.
@@ -151,8 +156,75 @@ class RateLimitedFileService extends FileService {
   }
   static const Duration _rateLimitTtl = Duration(minutes: 10);
   static final Map<String, DateTime> _rateLimitedHosts = {};
+  static final Map<String, Map<String, String>> _originAuthHeaders = {};
   static int _activeRequests = 0;
   static final List<_QueueEntry> _queue = [];
+
+  static String? _originKey(Uri uri) {
+    if (!['http', 'https'].contains(uri.scheme.toLowerCase()) ||
+        uri.host.isEmpty) {
+      return null;
+    }
+    return '${uri.scheme.toLowerCase()}://${uri.host.toLowerCase()}:${uri.port}';
+  }
+
+  static Map<String, String>? _buildAuthHeaders(AuthConfig? auth) {
+    if (auth == null) return null;
+    if (auth.clientToken != null && auth.clientToken!.isNotEmpty) {
+      return {'Authorization': 'Bearer ${auth.clientToken}'};
+    }
+    if (auth.apiKey != null && auth.apiKey!.isNotEmpty) {
+      return {'Authorization': 'Bearer ${auth.apiKey}'};
+    }
+    if (auth.user != null && auth.user!.isNotEmpty) {
+      final credentials =
+          base64Encode(utf8.encode('${auth.user}:${auth.pass ?? ''}'));
+      return {'Authorization': 'Basic $credentials'};
+    }
+    return null;
+  }
+
+  /// Registers auth headers per configured HTTP origin (primary + fallback URLs)
+  /// so cover preloading and [CachedNetworkImage] can authenticate against
+  /// protected RomM / Web sources without leaking credentials to third-party CDNs.
+  static void configureAuthFromConfig(AppConfig config) {
+    _originAuthHeaders.clear();
+
+    void registerUrls(
+      String? primaryUrl,
+      List<String> fallbackUrls,
+      AuthConfig? auth,
+    ) {
+      final headers = _buildAuthHeaders(auth);
+      if (headers == null) return;
+      for (final raw in [if (primaryUrl != null) primaryUrl, ...fallbackUrls]) {
+        final trimmed = raw.trim();
+        if (trimmed.isEmpty) continue;
+        final uri = Uri.tryParse(trimmed);
+        if (uri == null) continue;
+        final key = _originKey(uri);
+        if (key != null) {
+          _originAuthHeaders[key] = headers;
+        }
+      }
+    }
+
+    for (final system in config.systems) {
+      for (final provider in system.providers) {
+        if (provider.type == ProviderType.romm ||
+            provider.type == ProviderType.web) {
+          registerUrls(provider.url, provider.fallbackUrls, provider.auth);
+        }
+      }
+    }
+
+    for (final source in config.sources) {
+      if (!source.enabled) continue;
+      if (source.type == SourceType.romm || source.type == SourceType.web) {
+        registerUrls(source.url, source.fallbackUrls, source.auth);
+      }
+    }
+  }
 
   static bool _isHostRateLimited(String host) {
     final limitedAt = _rateLimitedHosts[host];
@@ -216,7 +288,20 @@ class RateLimitedFileService extends FileService {
         await Future.delayed(_requestDelay);
       }
 
-      final response = await _httpFileService.get(url, headers: headers);
+      Map<String, String>? mergedHeaders = headers;
+      if (headers == null || !headers.containsKey('Authorization')) {
+        final originKey = _originKey(uri);
+        final authHeaders =
+            originKey != null ? _originAuthHeaders[originKey] : null;
+        if (authHeaders != null) {
+          mergedHeaders = {
+            if (headers != null) ...headers,
+            ...authHeaders,
+          };
+        }
+      }
+
+      final response = await _httpFileService.get(url, headers: mergedHeaders);
 
       if (response.statusCode == 429) {
         _rateLimitedHosts[uri.host] = DateTime.now();

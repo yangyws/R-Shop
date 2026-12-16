@@ -37,6 +37,20 @@ class _SourceEndpointsScreenState extends ConsumerState<SourceEndpointsScreen> {
     super.dispose();
   }
 
+  void _insertNewline() {
+    final value = _urls.value;
+    final text = value.text;
+    final sel = value.selection;
+    final start = sel.isValid ? sel.start : text.length;
+    final end = sel.isValid ? sel.end : text.length;
+    final updated = text.replaceRange(start, end, '\n');
+    _urls.value = TextEditingValue(
+      text: updated,
+      selection: TextSelection.collapsed(offset: start + 1),
+    );
+    _text.requestFocus();
+  }
+
   Future<void> _persist() async {
     if (_busy) return;
     final l = L.of(context);
@@ -45,7 +59,7 @@ class _SourceEndpointsScreenState extends ConsumerState<SourceEndpointsScreen> {
       urls = HttpEndpointRoutes(
               widget.source.url ?? '',
               _urls.text
-                  .split('\n')
+                  .split(RegExp(r'[\r\n,\s]+'))
                   .map((s) => s.trim())
                   .where((s) => s.isNotEmpty)
                   .toList())
@@ -136,18 +150,29 @@ class _SourceEndpointsScreenState extends ConsumerState<SourceEndpointsScreen> {
               autofocus: true,
               focusNode: _field,
               onSelect: _text.requestFocus,
-              child: TextField(
-                controller: _urls,
-                focusNode: _text,
-                enabled: !_busy,
-                minLines: 3,
-                maxLines: 6,
-                keyboardType: TextInputType.multiline,
-                autocorrect: false,
-                enableSuggestions: false,
-                decoration: InputDecoration(
-                    labelText: l.sources_alternativeAddresses,
-                    border: const OutlineInputBorder()),
+              child: CallbackShortcuts(
+                bindings: <ShortcutActivator, VoidCallback>{
+                  const SingleActivator(LogicalKeyboardKey.enter): () {
+                    if (_text.hasFocus) _insertNewline();
+                  },
+                  const SingleActivator(LogicalKeyboardKey.numpadEnter): () {
+                    if (_text.hasFocus) _insertNewline();
+                  },
+                },
+                child: TextField(
+                  controller: _urls,
+                  focusNode: _text,
+                  enabled: !_busy,
+                  minLines: 3,
+                  maxLines: 6,
+                  keyboardType: TextInputType.multiline,
+                  textInputAction: TextInputAction.newline,
+                  autocorrect: false,
+                  enableSuggestions: false,
+                  decoration: InputDecoration(
+                      labelText: l.sources_alternativeAddresses,
+                      border: const OutlineInputBorder()),
+                ),
               ),
             ),
             const SizedBox(height: 16),
