@@ -49,6 +49,7 @@ class ThumbnailMigrationService {
             }
           }),
         );
+        await Future<void>.delayed(const Duration(milliseconds: 30));
       }
 
       debugPrint('Thumbnail migration complete');
