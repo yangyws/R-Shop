@@ -1151,8 +1151,10 @@ class _SourceActionsOverlayState extends ConsumerState<_SourceActionsOverlay> {
     return KeyEventResult.ignored;
   }
 
-  void _activate() {
-    final action = _actions(context)[_selectedIndex];
+  void _activate() => _activateIndex(_selectedIndex);
+
+  void _activateIndex(int index) {
+    final action = _actions(context)[index];
     if (action.cancelStyle) {
       ref.read(feedbackServiceProvider).cancel();
     } else {
@@ -1213,12 +1215,16 @@ class _SourceActionsOverlayState extends ConsumerState<_SourceActionsOverlay> {
                         for (int i = 0; i < actions.length; i++) ...[
                           if (i > 0) const SizedBox(height: 8),
                           _OverlayButton(
-                          key: _actionKeys.putIfAbsent(i, GlobalKey.new),
+                            key: _actionKeys.putIfAbsent(i, GlobalKey.new),
                             icon: actions[i].icon,
                             label: actions[i].label,
                             selected: _selectedIndex == i,
                             destructive: actions[i].destructive,
                             subdued: actions[i].cancelStyle,
+                            onTap: () {
+                              setState(() => _selectedIndex = i);
+                              _activateIndex(i);
+                            },
                           ),
                         ],
                         const SizedBox(height: 12),
@@ -1267,6 +1273,7 @@ class _OverlayButton extends StatelessWidget {
     required this.icon,
     required this.label,
     required this.selected,
+    required this.onTap,
     this.destructive = false,
     this.subdued = false,
   });
@@ -1274,6 +1281,7 @@ class _OverlayButton extends StatelessWidget {
   final IconData icon;
   final String label;
   final bool selected;
+  final VoidCallback onTap;
   final bool destructive;
   final bool subdued;
 
@@ -1284,39 +1292,43 @@ class _OverlayButton extends StatelessWidget {
         : subdued
             ? Colors.white70
             : AppTheme.primaryColor;
-    return AnimatedContainer(
-      duration: const Duration(milliseconds: 120),
-      width: double.infinity,
-      padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
-      decoration: BoxDecoration(
-        color: color.withValues(alpha: selected ? 0.25 : 0.10),
-        borderRadius: BorderRadius.circular(8),
-        border: Border.all(
-          color: selected ? color : color.withValues(alpha: 0.3),
-          width: selected ? 2 : 1,
-        ),
-        boxShadow: selected
-            ? [
-                BoxShadow(
-                  color: color.withValues(alpha: 0.35),
-                  blurRadius: 12,
-                ),
-              ]
-            : null,
-      ),
-      child: Row(
-        children: [
-          Icon(icon, color: color, size: 18),
-          const SizedBox(width: 10),
-          Text(
-            label,
-            style: TextStyle(
-              color: color,
-              fontWeight: FontWeight.w600,
-              fontSize: 14,
-            ),
+    return InkWell(
+      borderRadius: BorderRadius.circular(8),
+      onTap: onTap,
+      child: AnimatedContainer(
+        duration: const Duration(milliseconds: 120),
+        width: double.infinity,
+        padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
+        decoration: BoxDecoration(
+          color: color.withValues(alpha: selected ? 0.25 : 0.10),
+          borderRadius: BorderRadius.circular(8),
+          border: Border.all(
+            color: selected ? color : color.withValues(alpha: 0.3),
+            width: selected ? 2 : 1,
           ),
-        ],
+          boxShadow: selected
+              ? [
+                  BoxShadow(
+                    color: color.withValues(alpha: 0.35),
+                    blurRadius: 12,
+                  ),
+                ]
+              : null,
+        ),
+        child: Row(
+          children: [
+            Icon(icon, color: color, size: 18),
+            const SizedBox(width: 10),
+            Text(
+              label,
+              style: TextStyle(
+                color: color,
+                fontWeight: FontWeight.w600,
+                fontSize: 14,
+              ),
+            ),
+          ],
+        ),
       ),
     );
   }
