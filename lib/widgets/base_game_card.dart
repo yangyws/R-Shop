@@ -809,7 +809,7 @@ class _CloudBtBadge extends StatelessWidget {
           ),
           SizedBox(width: isSmall ? 2.0 : 3.0),
           Text(
-            'BT',
+            L.of(context).gameDetail_cloudBtTag,
             style: TextStyle(
               fontSize: isSmall ? 6.0 : 7.5,
               fontWeight: FontWeight.w800,

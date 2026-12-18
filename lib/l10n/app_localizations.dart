@@ -3302,7 +3302,7 @@ abstract class L {
   /// No description provided for @gameDetail_cloudBtTag.
   ///
   /// In en, this message translates to:
-  /// **'Cloud BT'**
+  /// **'Cloud'**
   String get gameDetail_cloudBtTag;
 }
 

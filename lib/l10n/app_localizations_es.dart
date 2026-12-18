@@ -1756,5 +1756,5 @@ class LEs extends L {
   String get gameDetail_cloudBtSelectVersion => 'Cloud BT (Elegir versión)';
 
   @override
-  String get gameDetail_cloudBtTag => 'Cloud BT';
+  String get gameDetail_cloudBtTag => 'Cloud';
 }

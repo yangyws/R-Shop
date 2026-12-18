@@ -532,5 +532,5 @@
   "gameDetail_cloudBtHint": "Pulsa [A] para descargar vía NAS BT",
   "gameDetail_cloudBtDownload": "Descarga Cloud BT",
   "gameDetail_cloudBtSelectVersion": "Cloud BT (Elegir versión)",
-  "gameDetail_cloudBtTag": "Cloud BT"
+  "gameDetail_cloudBtTag": "Cloud"
 }

@@ -532,5 +532,5 @@
   "gameDetail_cloudBtHint": "[A] drücken für NAS-BT-Download & Sync",
   "gameDetail_cloudBtDownload": "Cloud-BT-Download",
   "gameDetail_cloudBtSelectVersion": "Cloud-BT (Version wählen)",
-  "gameDetail_cloudBtTag": "Cloud BT"
+  "gameDetail_cloudBtTag": "Cloud"
 }

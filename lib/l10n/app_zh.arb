@@ -816,5 +816,5 @@
   "gameDetail_cloudBtHint": "按 [A] 透過 NAS BT 下載並同步至本機",
   "gameDetail_cloudBtDownload": "雲端 BT 下載",
   "gameDetail_cloudBtSelectVersion": "雲端 BT（選擇版本）",
-  "gameDetail_cloudBtTag": "雲端 BT"
+  "gameDetail_cloudBtTag": "雲端"
 }

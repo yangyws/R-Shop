@@ -1708,5 +1708,5 @@ class LJa extends L {
   String get gameDetail_cloudBtSelectVersion => 'クラウド BT（バージョン選択）';
 
   @override
-  String get gameDetail_cloudBtTag => 'クラウド BT';
+  String get gameDetail_cloudBtTag => 'クラウド';
 }

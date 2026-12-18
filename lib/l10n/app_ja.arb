@@ -532,5 +532,5 @@
   "gameDetail_cloudBtHint": "[A] で NAS BT ダウンロードして同期",
   "gameDetail_cloudBtDownload": "クラウド BT ダウンロード",
   "gameDetail_cloudBtSelectVersion": "クラウド BT（バージョン選択）",
-  "gameDetail_cloudBtTag": "クラウド BT"
+  "gameDetail_cloudBtTag": "クラウド"
 }

@@ -1701,5 +1701,5 @@ class LZh extends L {
   String get gameDetail_cloudBtSelectVersion => '雲端 BT（選擇版本）';
 
   @override
-  String get gameDetail_cloudBtTag => '雲端 BT';
+  String get gameDetail_cloudBtTag => '雲端';
 }

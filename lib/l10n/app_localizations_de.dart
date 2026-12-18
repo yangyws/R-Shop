@@ -1757,5 +1757,5 @@ class LDe extends L {
   String get gameDetail_cloudBtSelectVersion => 'Cloud-BT (Version wählen)';
 
   @override
-  String get gameDetail_cloudBtTag => 'Cloud BT';
+  String get gameDetail_cloudBtTag => 'Cloud';
 }

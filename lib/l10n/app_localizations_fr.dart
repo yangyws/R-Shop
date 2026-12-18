@@ -1758,5 +1758,5 @@ class LFr extends L {
   String get gameDetail_cloudBtSelectVersion => 'Cloud BT (Choisir version)';
 
   @override
-  String get gameDetail_cloudBtTag => 'Cloud BT';
+  String get gameDetail_cloudBtTag => 'Cloud';
 }

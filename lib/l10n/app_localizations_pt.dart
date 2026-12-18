@@ -1756,5 +1756,5 @@ class LPt extends L {
   String get gameDetail_cloudBtSelectVersion => 'Cloud BT (Escolher versão)';
 
   @override
-  String get gameDetail_cloudBtTag => 'Cloud BT';
+  String get gameDetail_cloudBtTag => 'Cloud';
 }
