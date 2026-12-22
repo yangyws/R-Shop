@@ -58,7 +58,7 @@ class FailedUrlsCache {
   static FailedUrlsCache get instance => _instance;
   FailedUrlsCache._internal();
 
-  static const Duration _ttl = Duration(minutes: 5);
+  static const Duration _ttl = Duration(hours: 24);
   final Map<String, DateTime> _failedUrls = {};
 
   bool hasFailed(String url) {
@@ -78,12 +78,12 @@ class FailedUrlsCache {
       _pruneExpired();
     }
     // Hard cap to prevent unbounded growth with 80k+ ROMs
-    if (_failedUrls.length > 1000) {
+    if (_failedUrls.length > 10000) {
       final sorted = _failedUrls.entries.toList()
         ..sort((a, b) => a.value.compareTo(b.value));
       _failedUrls
         ..clear()
-        ..addEntries(sorted.skip(sorted.length - 500));
+        ..addEntries(sorted.skip(sorted.length - 5000));
     }
   }
 
@@ -284,7 +284,7 @@ class RateLimitedFileService extends FileService {
 
       if (isRateLimited) {
         await Future.delayed(const Duration(seconds: 2));
-      } else {
+      } else if (_requestDelay > Duration.zero) {
         await Future.delayed(_requestDelay);
       }
 

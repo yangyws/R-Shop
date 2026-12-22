@@ -229,6 +229,14 @@ class CoverPreloadService extends StateNotifier<CoverPreloadState> {
       );
     } catch (e) {
       debugPrint('Cover preload failed for $filename: $e');
+      FailedUrlsCache.instance.markFailed(coverUrl);
+      if (e.toString().contains('404')) {
+        // Clear dead 404 cover_url so it stops hammering the server and can
+        // fall back to Libretro/RA on the next pass.
+        try {
+          await db.updateGameCover(filename, '');
+        } catch (_) {}
+      }
       return false;
     }
   }
