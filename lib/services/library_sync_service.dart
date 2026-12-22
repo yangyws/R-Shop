@@ -10,6 +10,7 @@ import '../models/system_model.dart';
 import '../utils/friendly_error.dart';
 import '../utils/game_merge_helper.dart';
 import 'database_service.dart';
+import 'keep_screen_on_service.dart';
 import 'rom_manager.dart';
 import 'storage_service.dart';
 import 'thumbnail_service.dart';
@@ -126,74 +127,79 @@ class LibrarySyncService extends StateNotifier<LibrarySyncState> {
     final perSystem = <String, int>{};
     var totalGames = 0;
 
-    for (final systemConfig in config.systems) {
-      if (_isCancelled) break;
+    await KeepScreenOnService.acquire();
+    try {
+      for (final systemConfig in config.systems) {
+        if (_isCancelled) break;
 
-      final systemModel = SystemModel.supportedSystems
-          .where((s) => s.id == systemConfig.id)
-          .firstOrNull;
-      final displayName = systemModel?.name ?? systemConfig.name;
+        final systemModel = SystemModel.supportedSystems
+            .where((s) => s.id == systemConfig.id)
+            .firstOrNull;
+        final displayName = systemModel?.name ?? systemConfig.name;
 
-      state = state.copyWith(currentSystem: displayName);
-      _currentlySyncingSystemId = systemConfig.id;
+        state = state.copyWith(currentSystem: displayName);
+        _currentlySyncingSystemId = systemConfig.id;
 
-      try {
-        if (systemConfig.providers.isEmpty) {
-          // Local-only: scan filesystem
-          if (systemModel != null) {
-            final games = await RomManager.scanLocalGamesIsolate(
-              systemModel, systemConfig.targetFolder);
-            await db.saveGames(systemConfig.id, games, forceDeleteOrphans: true);
+        try {
+          if (systemConfig.providers.isEmpty) {
+            // Local-only: scan filesystem
+            if (systemModel != null) {
+              final games = await RomManager.scanLocalGamesIsolate(
+                systemModel, systemConfig.targetFolder);
+              await db.saveGames(systemConfig.id, games, forceDeleteOrphans: true);
+              perSystem[systemConfig.id] = games.length;
+              totalGames += games.length;
+            }
+          } else {
+            // Remote + local merge (same quality as discoverAll)
+            final remoteGames = await gameService.fetchGamesForSystem(
+              systemConfig);
+            final List<GameItem> games;
+            if (systemModel != null) {
+              final localGames = await RomManager.scanLocalGamesIsolate(
+                systemModel, systemConfig.targetFolder);
+              games = GameMergeHelper.merge(remoteGames, localGames, systemModel);
+            } else {
+              games = remoteGames;
+            }
+            await db.saveGames(systemConfig.id, games,
+                deleteOrphans: true, forceDeleteOrphans: true);
             perSystem[systemConfig.id] = games.length;
             totalGames += games.length;
           }
-        } else {
-          // Remote + local merge (same quality as discoverAll)
-          final remoteGames = await gameService.fetchGamesForSystem(
-            systemConfig);
-          final List<GameItem> games;
-          if (systemModel != null) {
-            final localGames = await RomManager.scanLocalGamesIsolate(
-              systemModel, systemConfig.targetFolder);
-            games = GameMergeHelper.merge(remoteGames, localGames, systemModel);
-          } else {
-            games = remoteGames;
-          }
-          await db.saveGames(systemConfig.id, games,
-              deleteOrphans: true, forceDeleteOrphans: true);
-          perSystem[systemConfig.id] = games.length;
-          totalGames += games.length;
-        }
-        _lastSyncTimes[systemConfig.id] = DateTime.now();
-        storageService?.setLastSyncTime(systemConfig.id, DateTime.now());
-      } catch (e) {
-        debugPrint('Library sync failed for ${systemConfig.id}: $e');
-        failures[displayName] = _userFriendlyError(e);
-        // Remote failed — try to at least save local games so the system isn't empty
-        if (systemModel != null && systemConfig.providers.isNotEmpty) {
-          try {
-            final localGames = await RomManager.scanLocalGamesIsolate(
-              systemModel, systemConfig.targetFolder);
-            if (localGames.isNotEmpty) {
-              await db.saveGames(systemConfig.id, localGames);
-              perSystem[systemConfig.id] = localGames.length;
-              totalGames += localGames.length;
-              debugPrint('LibrarySync: saved ${localGames.length} local fallback games for ${systemConfig.id}');
+          _lastSyncTimes[systemConfig.id] = DateTime.now();
+          storageService?.setLastSyncTime(systemConfig.id, DateTime.now());
+        } catch (e) {
+          debugPrint('Library sync failed for ${systemConfig.id}: $e');
+          failures[displayName] = _userFriendlyError(e);
+          // Remote failed — try to at least save local games so the system isn't empty
+          if (systemModel != null && systemConfig.providers.isNotEmpty) {
+            try {
+              final localGames = await RomManager.scanLocalGamesIsolate(
+                systemModel, systemConfig.targetFolder);
+              if (localGames.isNotEmpty) {
+                await db.saveGames(systemConfig.id, localGames);
+                perSystem[systemConfig.id] = localGames.length;
+                totalGames += localGames.length;
+                debugPrint('LibrarySync: saved ${localGames.length} local fallback games for ${systemConfig.id}');
+              }
+            } catch (localErr) {
+              debugPrint('LibrarySync: local fallback failed for ${systemConfig.id}: $localErr');
             }
-          } catch (localErr) {
-            debugPrint('LibrarySync: local fallback failed for ${systemConfig.id}: $localErr');
           }
+        } finally {
+          _currentlySyncingSystemId = null;
         }
-      } finally {
-        _currentlySyncingSystemId = null;
-      }
 
-      completed++;
-      state = state.copyWith(
-        completedSystems: completed,
-        gamesPerSystem: Map.of(perSystem),
-        totalGamesFound: totalGames,
-      );
+        completed++;
+        state = state.copyWith(
+          completedSystems: completed,
+          gamesPerSystem: Map.of(perSystem),
+          totalGamesFound: totalGames,
+        );
+      }
+    } finally {
+      await KeepScreenOnService.release();
     }
 
     state = state.copyWith(
@@ -537,6 +543,7 @@ class LibrarySyncService extends StateNotifier<LibrarySyncState> {
     final displayName = _displayName(systemId, systemConfig);
 
     _currentlySyncingSystemId = systemConfig.id;
+    debugPrint('SyncOneSystem[$systemId]: providers=${systemConfig.providers.length} enabledSourceIds=${systemConfig.enabledSourceIds}');
     try {
       final List<GameItem> games;
       if (systemConfig.providers.isEmpty) {
@@ -550,6 +557,7 @@ class LibrarySyncService extends StateNotifier<LibrarySyncState> {
       } else {
         final remoteGames = await gameService.fetchGamesForSystem(
           systemConfig);
+        debugPrint('SyncOneSystem[$systemId]: remoteGames=${remoteGames.length}');
         if (systemModel != null) {
           final localGames = await RomManager.scanLocalGamesIsolate(
             systemModel, systemConfig.targetFolder);
@@ -611,6 +619,9 @@ class LibrarySyncService extends StateNotifier<LibrarySyncState> {
   void cancel() {
     _pendingQueue.clear();
     _isCancelled = true;
+    if (state.isSyncing) {
+      state = state.copyWith(isSyncing: false);
+    }
   }
 
   @override

@@ -5,6 +5,7 @@ import '../models/system_model.dart';
 import '../utils/image_helper.dart';
 import 'database_service.dart';
 import 'image_cache_service.dart';
+import 'keep_screen_on_service.dart';
 import 'ra_api_service.dart';
 import 'thumbnail_index_service.dart';
 import 'thumbnail_service.dart';
@@ -61,82 +62,89 @@ class CoverPreloadService extends StateNotifier<CoverPreloadState> {
     state = state.copyWith(isRunning: true, total: 0, completed: 0, succeeded: 0, failed: 0);
     _cancelled = false;
 
-    final rows = await db.getGamesNeedingCovers();
-    if (rows.isEmpty) {
-      state = const CoverPreloadState();
-      return;
-    }
-
-    // Split into Phase 1 (has cover_url) and Phase 2 (needs URL resolution)
-    final phase1 = <Map<String, dynamic>>[];
-    final phase2 = <Map<String, dynamic>>[];
-    for (final row in rows) {
-      if (row['cover_url'] != null &&
-          (row['cover_url'] as String).isNotEmpty) {
-        phase1.add(row);
-      } else {
-        phase2.add(row);
+    await KeepScreenOnService.acquire();
+    try {
+      final rows = await db.getGamesNeedingCovers();
+      if (rows.isEmpty) {
+        state = const CoverPreloadState();
+        return;
       }
-    }
 
-    state = state.copyWith(
-      total: rows.length,
-      completed: 0,
-      succeeded: 0,
-      failed: 0,
-    );
-
-    // Build system lookup map for Phase 2
-    final systemMap = <String, SystemModel>{};
-    for (final s in SystemModel.supportedSystems) {
-      systemMap[s.id] = s;
-    }
-
-    // Phase 1 — Games with cover_url
-    await _processPool(
-      items: phase1,
-      poolSize: phase1Pool,
-      generation: gen,
-      processItem: (row) => processWithCoverUrl(
-        db: db,
-        filename: row['filename'] as String,
-        coverUrl: row['cover_url'] as String,
-      ),
-    );
-
-    // Index preload — download system indexes for Phase 2 fuzzy fallback
-    if (!_cancelled && gen == _generation && phase2.isNotEmpty) {
-      _indexService ??= ThumbnailIndexService();
-      final systemIds = <String>{};
-      for (final row in phase2) {
-        final slug = row['systemSlug'] as String;
-        final system = systemMap[slug];
-        if (system != null && system.libretroId.isNotEmpty) {
-          systemIds.add(system.libretroId);
+      // Split into Phase 1 (has cover_url) and Phase 2 (needs URL resolution)
+      final phase1 = <Map<String, dynamic>>[];
+      final phase2 = <Map<String, dynamic>>[];
+      for (final row in rows) {
+        if (row['cover_url'] != null &&
+            (row['cover_url'] as String).isNotEmpty) {
+          phase1.add(row);
+        } else {
+          phase2.add(row);
         }
       }
-      // Download indexes in parallel
-      await Future.wait(
-        systemIds.map((id) => _indexService!.loadIndex(id)),
-      );
-    }
 
-    // Phase 2 — Games without cover_url (URL resolution + fuzzy fallback)
-    if (!_cancelled && gen == _generation) {
+      state = state.copyWith(
+        total: rows.length,
+        completed: 0,
+        succeeded: 0,
+        failed: 0,
+      );
+
+      // Build system lookup map for Phase 2
+      final systemMap = <String, SystemModel>{};
+      for (final s in SystemModel.supportedSystems) {
+        systemMap[s.id] = s;
+      }
+
+      // Phase 1 — Games with cover_url
       await _processPool(
-        items: phase2,
-        poolSize: phase2Pool,
+        items: phase1,
+        poolSize: phase1Pool,
         generation: gen,
-        processItem: (row) => processWithoutCoverUrl(
+        processItem: (row) => processWithCoverUrl(
           db: db,
           filename: row['filename'] as String,
-          systemSlug: row['systemSlug'] as String,
-          systemMap: systemMap,
+          coverUrl: row['cover_url'] as String,
         ),
       );
-    }
 
-    state = state.copyWith(isRunning: false);
+      // Index preload — download system indexes for Phase 2 fuzzy fallback
+      if (!_cancelled && gen == _generation && phase2.isNotEmpty) {
+        _indexService ??= ThumbnailIndexService();
+        final systemIds = <String>{};
+        for (final row in phase2) {
+          final slug = row['systemSlug'] as String;
+          final system = systemMap[slug];
+          if (system != null && system.libretroId.isNotEmpty) {
+            systemIds.add(system.libretroId);
+          }
+        }
+        // Download indexes in parallel
+        await Future.wait(
+          systemIds.map((id) => _indexService!.loadIndex(id)),
+        );
+      }
+
+      // Phase 2 — Games without cover_url (URL resolution + fuzzy fallback)
+      if (!_cancelled && gen == _generation) {
+        await _processPool(
+          items: phase2,
+          poolSize: phase2Pool,
+          generation: gen,
+          processItem: (row) => processWithoutCoverUrl(
+            db: db,
+            filename: row['filename'] as String,
+            systemSlug: row['systemSlug'] as String,
+            systemMap: systemMap,
+          ),
+        );
+      }
+
+      if (gen == _generation) {
+        state = state.copyWith(isRunning: false);
+      }
+    } finally {
+      await KeepScreenOnService.release();
+    }
   }
 
   Future<void> _processPool({
@@ -170,6 +178,27 @@ class CoverPreloadService extends StateNotifier<CoverPreloadState> {
     await Future.wait(List.generate(workerCount, (_) => worker()));
   }
 
+  /// Generates a thumbnail for [url] and persists `has_thumbnail = true` before
+  /// reporting completion so pause/resume counts stay accurate.
+  Future<bool> _generateAndSaveThumbnail(
+    DatabaseService db,
+    String filename,
+    String url,
+  ) async {
+    if (_cancelled) return false;
+    try {
+      final result = await ThumbnailService.generateThumbnail(url);
+      if (result.success) {
+        await db.updateGameThumbnailData(filename, hasThumbnail: true);
+        return true;
+      }
+      return false;
+    } catch (e) {
+      debugPrint('Thumbnail generation failed for $filename: $e');
+      return false;
+    }
+  }
+
   @protected
   @visibleForTesting
   Future<bool> processWithCoverUrl({
@@ -188,19 +217,7 @@ class CoverPreloadService extends StateNotifier<CoverPreloadState> {
         return false;
       }
 
-      // Fire-and-forget: thumbnail generation runs async in worker isolate
-      ThumbnailService.generateThumbnail(coverUrl).then((result) async {
-        if (result.success) {
-          try {
-            await db.updateGameThumbnailData(filename, hasThumbnail: true);
-          } catch (e) {
-            debugPrint('DB thumbnail update failed for $filename: $e');
-          }
-        }
-      }).catchError((e) {
-        debugPrint('Thumbnail generation failed for $filename: $e');
-      });
-      return true;
+      return await _generateAndSaveThumbnail(db, filename, coverUrl);
     } catch (e) {
       debugPrint('Cover preload failed for $filename: $e');
       return false;
@@ -238,15 +255,7 @@ class CoverPreloadService extends StateNotifier<CoverPreloadState> {
           // Found a valid cover — persist URL
           await db.updateGameCover(filename, url);
 
-          // Fire-and-forget: thumbnail generation runs async in worker isolate
-          ThumbnailService.generateThumbnail(url).then((result) {
-            if (result.success) {
-              db.updateGameThumbnailData(filename, hasThumbnail: true);
-            }
-          }).catchError((e) {
-            debugPrint('Thumbnail generation failed for $filename: $e');
-          });
-          return true;
+          return await _generateAndSaveThumbnail(db, filename, url);
         } catch (e) {
           debugPrint('CoverPreload: URL fetch failed for $url: $e');
           FailedUrlsCache.instance.markFailed(url);
@@ -298,14 +307,7 @@ class CoverPreloadService extends StateNotifier<CoverPreloadState> {
 
       await db.updateGameCover(filename, url);
 
-      ThumbnailService.generateThumbnail(url).then((result) {
-        if (result.success) {
-          db.updateGameThumbnailData(filename, hasThumbnail: true);
-        }
-      }).catchError((e) {
-        debugPrint('Thumbnail generation failed for $filename: $e');
-      });
-      return true;
+      return await _generateAndSaveThumbnail(db, filename, url);
     } catch (e) {
       debugPrint('CoverPreload: fuzzy match fetch failed for $url: $e');
       FailedUrlsCache.instance.markFailed(url);
@@ -335,14 +337,7 @@ class CoverPreloadService extends StateNotifier<CoverPreloadState> {
 
       await db.updateGameCover(filename, url);
 
-      ThumbnailService.generateThumbnail(url).then((result) {
-        if (result.success) {
-          db.updateGameThumbnailData(filename, hasThumbnail: true);
-        }
-      }).catchError((e) {
-        debugPrint('Thumbnail generation failed for $filename: $e');
-      });
-      return true;
+      return await _generateAndSaveThumbnail(db, filename, url);
     } catch (e) {
       debugPrint('CoverPreload: RA icon fetch failed for $url: $e');
       FailedUrlsCache.instance.markFailed(url);
@@ -353,6 +348,9 @@ class CoverPreloadService extends StateNotifier<CoverPreloadState> {
   void cancel() {
     _cancelled = true;
     _generation++;
+    if (state.isRunning) {
+      state = state.copyWith(isRunning: false);
+    }
   }
 
   @override

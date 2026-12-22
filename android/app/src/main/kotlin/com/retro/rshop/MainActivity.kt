@@ -8,6 +8,7 @@ import android.os.Looper
 import android.os.StatFs
 import android.util.Log
 import android.view.KeyEvent
+import android.view.WindowManager
 import io.flutter.embedding.android.FlutterActivity
 import io.flutter.plugin.common.EventChannel
 import io.flutter.plugin.common.MethodChannel
@@ -203,6 +204,17 @@ class MainActivity : FlutterActivity() {
                     } catch (e: Exception) {
                         result.error("MEMORY_ERROR", e.message, null)
                     }
+                }
+                "setKeepScreenOn" -> {
+                    val enabled = call.argument<Boolean>("enabled") ?: false
+                    mainHandler.post {
+                        if (enabled) {
+                            window.addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
+                        } else {
+                            window.clearFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
+                        }
+                    }
+                    result.success(null)
                 }
                 else -> result.notImplemented()
             }
