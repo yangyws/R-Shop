@@ -104,7 +104,7 @@ _WorkerResponse _processImage(_WorkerRequest request) {
 
 class ThumbnailService {
   static Directory? _thumbDir;
-  static final Set<String> _inProgress = {};
+  static final Map<String, Future<ThumbnailResult>> _inProgress = {};
 
   // Persistent worker isolate state
   static Isolate? _workerIsolate;
@@ -259,16 +259,42 @@ class ThumbnailService {
     return file.existsSync() ? file : null;
   }
 
-  static Future<ThumbnailResult> generateThumbnail(String coverUrl) async {
-    if (_inProgress.contains(coverUrl)) return ThumbnailResult.failed;
-    _inProgress.add(coverUrl);
-    try {
-      final cacheFile =
-          await GameCoverCacheManager.instance.getFileFromCache(coverUrl);
-      if (cacheFile == null) return ThumbnailResult.failed;
+  static Future<ThumbnailResult> generateThumbnail(
+    String coverUrl, {
+    String? sourcePath,
+  }) async {
+    final existing = _inProgress[coverUrl];
+    if (existing != null) return await existing;
 
+    final future = _generateThumbnailInternal(coverUrl, sourcePath: sourcePath);
+    _inProgress[coverUrl] = future;
+    try {
+      return await future;
+    } finally {
+      _inProgress.remove(coverUrl);
+    }
+  }
+
+  static Future<ThumbnailResult> _generateThumbnailInternal(
+    String coverUrl, {
+    String? sourcePath,
+  }) async {
+    try {
       final outputPath = thumbnailPath(coverUrl);
       if (outputPath == null) return ThumbnailResult.failed;
+
+      final existingThumb = File(outputPath);
+      if (existingThumb.existsSync() && existingThumb.lengthSync() > 0) {
+        return const ThumbnailResult(success: true);
+      }
+
+      String? resolvedSourcePath = sourcePath;
+      if (resolvedSourcePath == null) {
+        final cacheFile =
+            await GameCoverCacheManager.instance.getFileFromCache(coverUrl);
+        resolvedSourcePath = cacheFile?.file.path;
+      }
+      if (resolvedSourcePath == null) return ThumbnailResult.failed;
 
       // Wait for worker to be ready (handles respawn case)
       if (_workerSendPort == null) {
@@ -280,7 +306,6 @@ class ThumbnailService {
 
       // Hard-cap to prevent unbounded growth if worker is slow/stuck
       if (_pending.length >= 500) {
-        _inProgress.remove(coverUrl);
         return ThumbnailResult.failed;
       }
 
@@ -290,12 +315,12 @@ class ThumbnailService {
 
       _workerSendPort!.send(_WorkerRequest(
         id: id,
-        sourcePath: cacheFile.file.path,
+        sourcePath: resolvedSourcePath,
         outputPath: outputPath,
       ));
 
       return await completer.future.timeout(
-        const Duration(seconds: 15),
+        const Duration(seconds: 45),
         onTimeout: () {
           _pending.remove(id);
           debugPrint('Thumbnail generation timed out for $coverUrl');
@@ -305,8 +330,6 @@ class ThumbnailService {
     } catch (e) {
       debugPrint('Thumbnail generation failed for $coverUrl: $e');
       return ThumbnailResult.failed;
-    } finally {
-      _inProgress.remove(coverUrl);
     }
   }
 

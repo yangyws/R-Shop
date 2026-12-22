@@ -183,11 +183,15 @@ class CoverPreloadService extends StateNotifier<CoverPreloadState> {
   Future<bool> _generateAndSaveThumbnail(
     DatabaseService db,
     String filename,
-    String url,
-  ) async {
+    String url, {
+    String? sourcePath,
+  }) async {
     if (_cancelled) return false;
     try {
-      final result = await ThumbnailService.generateThumbnail(url);
+      final result = await ThumbnailService.generateThumbnail(
+        url,
+        sourcePath: sourcePath,
+      );
       if (result.success) {
         await db.updateGameThumbnailData(filename, hasThumbnail: true);
         return true;
@@ -217,7 +221,12 @@ class CoverPreloadService extends StateNotifier<CoverPreloadState> {
         return false;
       }
 
-      return await _generateAndSaveThumbnail(db, filename, coverUrl);
+      return await _generateAndSaveThumbnail(
+        db,
+        filename,
+        coverUrl,
+        sourcePath: file.path,
+      );
     } catch (e) {
       debugPrint('Cover preload failed for $filename: $e');
       return false;
@@ -255,7 +264,12 @@ class CoverPreloadService extends StateNotifier<CoverPreloadState> {
           // Found a valid cover — persist URL
           await db.updateGameCover(filename, url);
 
-          return await _generateAndSaveThumbnail(db, filename, url);
+          return await _generateAndSaveThumbnail(
+            db,
+            filename,
+            url,
+            sourcePath: file.path,
+          );
         } catch (e) {
           debugPrint('CoverPreload: URL fetch failed for $url: $e');
           FailedUrlsCache.instance.markFailed(url);
@@ -307,7 +321,12 @@ class CoverPreloadService extends StateNotifier<CoverPreloadState> {
 
       await db.updateGameCover(filename, url);
 
-      return await _generateAndSaveThumbnail(db, filename, url);
+      return await _generateAndSaveThumbnail(
+        db,
+        filename,
+        url,
+        sourcePath: file.path,
+      );
     } catch (e) {
       debugPrint('CoverPreload: fuzzy match fetch failed for $url: $e');
       FailedUrlsCache.instance.markFailed(url);
@@ -337,7 +356,12 @@ class CoverPreloadService extends StateNotifier<CoverPreloadState> {
 
       await db.updateGameCover(filename, url);
 
-      return await _generateAndSaveThumbnail(db, filename, url);
+      return await _generateAndSaveThumbnail(
+        db,
+        filename,
+        url,
+        sourcePath: file.path,
+      );
     } catch (e) {
       debugPrint('CoverPreload: RA icon fetch failed for $url: $e');
       FailedUrlsCache.instance.markFailed(url);
