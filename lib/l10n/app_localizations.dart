@@ -1103,6 +1103,60 @@ abstract class L {
   /// **'DOWNLOADING COVERS...'**
   String get settings_downloadingCovers;
 
+  /// No description provided for @settings_exportCovers.
+  ///
+  /// In en, this message translates to:
+  /// **'Export Covers'**
+  String get settings_exportCovers;
+
+  /// No description provided for @settings_exportCoversSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Back up cached cover thumbnails to a ZIP file'**
+  String get settings_exportCoversSubtitle;
+
+  /// No description provided for @settings_exportingCovers.
+  ///
+  /// In en, this message translates to:
+  /// **'Exporting covers...'**
+  String get settings_exportingCovers;
+
+  /// No description provided for @settings_exportCoversSuccess.
+  ///
+  /// In en, this message translates to:
+  /// **'Exported {count} covers to {path}'**
+  String settings_exportCoversSuccess(int count, String path);
+
+  /// No description provided for @settings_importCovers.
+  ///
+  /// In en, this message translates to:
+  /// **'Import Covers'**
+  String get settings_importCovers;
+
+  /// No description provided for @settings_importCoversSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Restore cover thumbnails from a backup ZIP'**
+  String get settings_importCoversSubtitle;
+
+  /// No description provided for @settings_importingCovers.
+  ///
+  /// In en, this message translates to:
+  /// **'Importing covers...'**
+  String get settings_importingCovers;
+
+  /// No description provided for @settings_importCoversSuccess.
+  ///
+  /// In en, this message translates to:
+  /// **'Imported {count} covers ({matched} matched)'**
+  String settings_importCoversSuccess(int count, int matched);
+
+  /// No description provided for @settings_coverTransferProgress.
+  ///
+  /// In en, this message translates to:
+  /// **'{processed} / {total} covers'**
+  String settings_coverTransferProgress(int processed, int total);
+
   /// No description provided for @settings_sectionSync.
   ///
   /// In en, this message translates to:

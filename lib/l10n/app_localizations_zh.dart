@@ -537,6 +537,39 @@ class LZh extends L {
   String get settings_downloadingCovers => '正在下載封面...';
 
   @override
+  String get settings_exportCovers => '匯出封面';
+
+  @override
+  String get settings_exportCoversSubtitle => '將已快取的封面縮圖備份為 ZIP 檔案';
+
+  @override
+  String get settings_exportingCovers => '正在匯出封面...';
+
+  @override
+  String settings_exportCoversSuccess(int count, String path) {
+    return '已匯出 $count 張封面至 $path';
+  }
+
+  @override
+  String get settings_importCovers => '匯入封面';
+
+  @override
+  String get settings_importCoversSubtitle => '從備份 ZIP 檔案還原封面縮圖';
+
+  @override
+  String get settings_importingCovers => '正在匯入封面...';
+
+  @override
+  String settings_importCoversSuccess(int count, int matched) {
+    return '已匯入 $count 張封面（配對 $matched 筆遊戲）';
+  }
+
+  @override
+  String settings_coverTransferProgress(int processed, int total) {
+    return '$processed / $total 張';
+  }
+
+  @override
   String get settings_sectionSync => '同步';
 
   @override

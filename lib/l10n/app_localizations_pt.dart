@@ -546,6 +546,41 @@ class LPt extends L {
   String get settings_downloadingCovers => 'BAIXANDO CAPAS...';
 
   @override
+  String get settings_exportCovers => 'Export Covers';
+
+  @override
+  String get settings_exportCoversSubtitle =>
+      'Back up cached cover thumbnails to a ZIP file';
+
+  @override
+  String get settings_exportingCovers => 'Exporting covers...';
+
+  @override
+  String settings_exportCoversSuccess(int count, String path) {
+    return 'Exported $count covers to $path';
+  }
+
+  @override
+  String get settings_importCovers => 'Import Covers';
+
+  @override
+  String get settings_importCoversSubtitle =>
+      'Restore cover thumbnails from a backup ZIP';
+
+  @override
+  String get settings_importingCovers => 'Importing covers...';
+
+  @override
+  String settings_importCoversSuccess(int count, int matched) {
+    return 'Imported $count covers ($matched matched)';
+  }
+
+  @override
+  String settings_coverTransferProgress(int processed, int total) {
+    return '$processed / $total covers';
+  }
+
+  @override
   String get settings_sectionSync => 'Sincronização';
 
   @override

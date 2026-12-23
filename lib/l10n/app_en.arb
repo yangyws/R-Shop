@@ -256,6 +256,33 @@
   "settings_simultaneousDownloadsSubtitle": "How many files download at once",
   "settings_downloadAllCovers": "DOWNLOAD ALL COVERS",
   "settings_downloadingCovers": "DOWNLOADING COVERS...",
+  "settings_exportCovers": "Export Covers",
+  "settings_exportCoversSubtitle": "Back up cached cover thumbnails to a ZIP file",
+  "settings_exportingCovers": "Exporting covers...",
+  "settings_exportCoversSuccess": "Exported {count} covers to {path}",
+  "@settings_exportCoversSuccess": {
+    "placeholders": {
+      "count": { "type": "int" },
+      "path": { "type": "String" }
+    }
+  },
+  "settings_importCovers": "Import Covers",
+  "settings_importCoversSubtitle": "Restore cover thumbnails from a backup ZIP",
+  "settings_importingCovers": "Importing covers...",
+  "settings_importCoversSuccess": "Imported {count} covers ({matched} matched)",
+  "@settings_importCoversSuccess": {
+    "placeholders": {
+      "count": { "type": "int" },
+      "matched": { "type": "int" }
+    }
+  },
+  "settings_coverTransferProgress": "{processed} / {total} covers",
+  "@settings_coverTransferProgress": {
+    "placeholders": {
+      "processed": { "type": "int" },
+      "total": { "type": "int" }
+    }
+  },
   "settings_sectionSync": "Sync",
   "settings_syncTimeout": "Sync Timeout",
   "settings_syncTimeoutSubtitle": "How long to wait for each server",

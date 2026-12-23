@@ -528,6 +528,30 @@ class DatabaseService {
     );
   }
 
+  Future<List<Map<String, dynamic>>> getGamesWithThumbnails() async {
+    final db = await database;
+    return db.query(
+      _tableName,
+      columns: ['filename', 'systemSlug', 'cover_url'],
+      where: 'has_thumbnail = 1 AND cover_url IS NOT NULL AND cover_url != \'\'',
+    );
+  }
+
+  Future<void> batchUpdateGamesCoverAndThumbnail(
+    List<({String filename, String coverUrl})> items,
+  ) async {
+    if (items.isEmpty) return;
+    final db = await database;
+    await db.transaction((txn) async {
+      for (final item in items) {
+        await txn.rawUpdate(
+          'UPDATE $_tableName SET cover_url = ?, has_thumbnail = 1 WHERE filename = ?',
+          [item.coverUrl, item.filename],
+        );
+      }
+    });
+  }
+
   Future<List<GameItem>> getGames(String systemSlug) async {
     final db = await database;
     final maps = await db.query(

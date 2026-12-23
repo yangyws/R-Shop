@@ -246,6 +246,8 @@ class ThumbnailService {
     });
   }
 
+  static String? get thumbnailDirPath => _thumbDir?.path;
+
   static String? thumbnailPath(String url) {
     if (_thumbDir == null) return null;
     final hash = sha1.convert(utf8.encode(url)).toString();

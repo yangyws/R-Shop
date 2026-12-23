@@ -1,5 +1,10 @@
+import 'dart:io';
+
+import 'package:file_picker/file_picker.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:path/path.dart' as p;
+import 'package:permission_handler/permission_handler.dart';
 import 'package:share_plus/share_plus.dart';
 import '../../../core/theme/app_theme.dart';
 import '../../../l10n/app_localizations.dart';
@@ -7,6 +12,7 @@ import '../../../core/widgets/console_focusable.dart';
 import '../../../providers/app_providers.dart';
 import '../../../providers/download_providers.dart';
 import '../../../services/cover_preload_service.dart';
+import '../../../services/cover_transfer_service.dart';
 import '../../../services/database_service.dart';
 import '../../../services/thumbnail_service.dart';
 import '../../../utils/friendly_error.dart';
@@ -106,6 +112,82 @@ class _SettingsAdvancedTabState extends ConsumerState<SettingsAdvancedTab> {
         );
   }
 
+  Future<void> _exportCovers() async {
+    if (ref.read(coverPreloadServiceProvider).isRunning ||
+        ref.read(coverTransferServiceProvider).isRunning) {
+      return;
+    }
+    if (Platform.isAndroid) {
+      final status = await Permission.manageExternalStorage.request();
+      if (!status.isGranted) return;
+    }
+    final dirPath = await FilePicker.platform.getDirectoryPath();
+    if (dirPath == null || !mounted) return;
+
+    final now = DateTime.now();
+    String two(int n) => n.toString().padLeft(2, '0');
+    final stamp =
+        '${now.year}${two(now.month)}${two(now.day)}_${two(now.hour)}${two(now.minute)}${two(now.second)}';
+    final outPath = p.join(dirPath, 'r_shop_covers_$stamp.zip');
+
+    final ok = await ref.read(coverTransferServiceProvider.notifier).exportCovers(
+          DatabaseService(),
+          outputZipPath: outPath,
+        );
+    if (!mounted) return;
+    final state = ref.read(coverTransferServiceProvider);
+    final l = L.of(context);
+    if (ok) {
+      showSuccessNotification(
+        context,
+        ref,
+        message: l.settings_exportCoversSuccess(state.total, outPath),
+      );
+    } else {
+      showErrorNotification(
+        context,
+        ref,
+        message: state.errorMessage ?? 'Export failed',
+      );
+    }
+  }
+
+  Future<void> _importCovers() async {
+    if (ref.read(coverPreloadServiceProvider).isRunning ||
+        ref.read(coverTransferServiceProvider).isRunning) {
+      return;
+    }
+    final result = await FilePicker.platform.pickFiles(
+      type: FileType.custom,
+      allowedExtensions: ['zip'],
+    );
+    final zipPath = result?.files.single.path;
+    if (zipPath == null || !mounted) return;
+
+    final ok = await ref.read(coverTransferServiceProvider.notifier).importCovers(
+          DatabaseService(),
+          zipPath: zipPath,
+        );
+    if (!mounted) return;
+    await _loadCoverStats();
+    if (!mounted) return;
+    final state = ref.read(coverTransferServiceProvider);
+    final l = L.of(context);
+    if (ok) {
+      showSuccessNotification(
+        context,
+        ref,
+        message: l.settings_importCoversSuccess(state.total, state.matchedCount),
+      );
+    } else {
+      showErrorNotification(
+        context,
+        ref,
+        message: state.errorMessage ?? 'Import failed',
+      );
+    }
+  }
+
   Future<void> _exportErrorLog() async {
     final logFile = ref.read(crashLogServiceProvider).getLogFile();
     if (logFile == null) {
@@ -135,6 +217,7 @@ class _SettingsAdvancedTabState extends ConsumerState<SettingsAdvancedTab> {
     final maxDownloads =
         ref.watch(downloadQueueManagerProvider).state.maxConcurrent;
     final preload = ref.watch(coverPreloadServiceProvider);
+    final transfer = ref.watch(coverTransferServiceProvider);
     final hasLogFile = ref.read(crashLogServiceProvider).getLogFile() != null;
 
     return SettingsListView(
@@ -164,6 +247,28 @@ class _SettingsAdvancedTabState extends ConsumerState<SettingsAdvancedTab> {
               onTap: _startCoverPreload,
             ),
           ),
+          SettingsEntry.nav(
+            icon: Icons.upload_rounded,
+            title: transfer.mode == CoverTransferMode.exporting
+                ? l.settings_exportingCovers
+                : l.settings_exportCovers,
+            subtitle: transfer.mode == CoverTransferMode.exporting
+                ? l.settings_coverTransferProgress(
+                    transfer.processed, transfer.total)
+                : l.settings_exportCoversSubtitle,
+            onSelect: _exportCovers,
+          ),
+          SettingsEntry.nav(
+            icon: Icons.download_rounded,
+            title: transfer.mode == CoverTransferMode.importing
+                ? l.settings_importingCovers
+                : l.settings_importCovers,
+            subtitle: transfer.mode == CoverTransferMode.importing
+                ? l.settings_coverTransferProgress(
+                    transfer.processed, transfer.total)
+                : l.settings_importCoversSubtitle,
+            onSelect: _importCovers,
+          ),
         ]),
         SettingsSection(l.settings_sectionSync, [
           SettingsEntry.cycle(
@@ -185,7 +290,6 @@ class _SettingsAdvancedTabState extends ConsumerState<SettingsAdvancedTab> {
             },
           ),
           SettingsEntry.nav(
-            icon: Icons.translate_outlined,
             title: l.settings_titleLangPriority,
             subtitle: formatTitleLangOrder(l, titleLangOrder),
             onSelect: () {
@@ -204,7 +308,6 @@ class _SettingsAdvancedTabState extends ConsumerState<SettingsAdvancedTab> {
             },
           ),
           SettingsEntry.nav(
-            icon: Icons.public_outlined,
             title: l.settings_regionPriority,
             subtitle: formatRegionOrder(l, regionOrder),
             onSelect: () {
