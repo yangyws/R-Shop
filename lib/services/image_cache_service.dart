@@ -304,6 +304,7 @@ class RateLimitedFileService extends FileService {
       final response = await _httpFileService.get(url, headers: mergedHeaders);
 
       if (response.statusCode == 429) {
+        await response.content.drain<void>().catchError((_) {});
         _rateLimitedHosts[uri.host] = DateTime.now();
         throw HttpExceptionWithStatus(
           429,

@@ -143,6 +143,8 @@ class CoverPreloadService extends StateNotifier<CoverPreloadState> {
         state = state.copyWith(isRunning: false);
       }
     } finally {
+      _indexService?.dispose();
+      _indexService = null;
       await KeepScreenOnService.release();
     }
   }
@@ -154,6 +156,10 @@ class CoverPreloadService extends StateNotifier<CoverPreloadState> {
     required Future<bool> Function(Map<String, dynamic>) processItem,
   }) async {
     int nextIndex = 0;
+    int completed = state.completed;
+    int succeeded = state.succeeded;
+    int failed = state.failed;
+    var lastEmit = DateTime.now();
 
     Future<void> worker() async {
       while (!_cancelled && _generation == generation) {
@@ -165,17 +171,36 @@ class CoverPreloadService extends StateNotifier<CoverPreloadState> {
         // Only update state if this is still the active run
         if (_generation != generation) return;
 
-        state = state.copyWith(
-          completed: state.completed + 1,
-          succeeded: state.succeeded + (ok ? 1 : 0),
-          failed: state.failed + (ok ? 0 : 1),
-        );
+        completed++;
+        if (ok) {
+          succeeded++;
+        } else {
+          failed++;
+        }
+
+        final now = DateTime.now();
+        if (now.difference(lastEmit) >= const Duration(milliseconds: 250)) {
+          lastEmit = now;
+          state = state.copyWith(
+            completed: completed,
+            succeeded: succeeded,
+            failed: failed,
+          );
+        }
       }
     }
 
     if (items.isEmpty) return;
     final workerCount = poolSize.clamp(1, items.length);
     await Future.wait(List.generate(workerCount, (_) => worker()));
+
+    if (_generation == generation) {
+      state = state.copyWith(
+        completed: completed,
+        succeeded: succeeded,
+        failed: failed,
+      );
+    }
   }
 
   /// Generates a thumbnail for [url] and persists `has_thumbnail = true` before
@@ -274,6 +299,9 @@ class CoverPreloadService extends StateNotifier<CoverPreloadState> {
         urls = urls
             .where((u) => indexService.containsUrl(system.libretroId, u))
             .toList();
+      } else if (indexService != null && urls.length > 3) {
+        // Index unavailable (e.g. MAME 404); cap external attempts per game
+        urls = urls.take(3).toList();
       }
 
       for (final url in urls) {
