@@ -236,13 +236,17 @@ class CoverPreloadService extends StateNotifier<CoverPreloadState> {
     required String coverUrl,
   }) async {
     try {
-      if (FailedUrlsCache.instance.hasFailed(coverUrl)) return false;
+      if (FailedUrlsCache.instance.hasFailed(coverUrl)) {
+        await db.markCoverNotFound(filename);
+        return false;
+      }
 
       final file =
           await GameCoverCacheManager.instance.getSingleFile(coverUrl);
       if (!isValidImageFile(file)) {
         await GameCoverCacheManager.instance.removeFile(coverUrl);
         FailedUrlsCache.instance.markFailed(coverUrl);
+        await db.markCoverNotFound(filename);
         return false;
       }
 
@@ -260,6 +264,10 @@ class CoverPreloadService extends StateNotifier<CoverPreloadState> {
         // fall back to Libretro/RA on the next pass.
         try {
           await db.updateGameCover(filename, '');
+        } catch (_) {}
+      } else {
+        try {
+          await db.markCoverNotFound(filename);
         } catch (_) {}
       }
       return false;
