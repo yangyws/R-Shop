@@ -21,9 +21,31 @@ class ThumbnailIndexService {
 
   /// In-memory cache: libretroId → list of thumbnail names (without .png).
   final Map<String, List<String>> _memoryCache = {};
+  final Map<String, Set<String>> _indexSets = {};
 
   /// Returns the cached index for a system, or null if not loaded.
   List<String>? getIndex(String libretroId) => _memoryCache[libretroId];
+
+  /// Returns true if the index for [libretroId] is loaded in memory.
+  bool hasIndex(String libretroId) => _indexSets.containsKey(libretroId);
+
+  /// Returns true if [url]'s Named_Boxarts filename exists in the loaded index.
+  bool containsUrl(String libretroId, String url) {
+    final set = _indexSets[libretroId];
+    if (set == null) return false;
+    const marker = '/Named_Boxarts/';
+    final idx = url.indexOf(marker);
+    if (idx == -1) return false;
+    var encodedName = url.substring(idx + marker.length);
+    if (encodedName.endsWith('.png')) {
+      encodedName = encodedName.substring(0, encodedName.length - 4);
+    }
+    try {
+      return set.contains(Uri.decodeComponent(encodedName));
+    } catch (_) {
+      return false;
+    }
+  }
 
   /// Loads the thumbnail index for a system. Uses disk cache if fresh,
   /// otherwise downloads from thumbnails.libretro.com.
@@ -40,6 +62,7 @@ class ThumbnailIndexService {
         final cached = await _readDiskCache(cacheFile);
         if (cached != null) {
           _memoryCache[libretroId] = cached;
+          _indexSets[libretroId] = cached.toSet();
           return cached;
         }
       }
@@ -48,6 +71,7 @@ class ThumbnailIndexService {
       final names = await _downloadIndex(libretroId);
       if (names != null && names.isNotEmpty) {
         _memoryCache[libretroId] = names;
+        _indexSets[libretroId] = names.toSet();
         await _writeDiskCache(cacheFile, names);
         return names;
       }
@@ -312,5 +336,6 @@ class ThumbnailIndexService {
   void dispose() {
     _httpClient.close(force: true);
     _memoryCache.clear();
+    _indexSets.clear();
   }
 }

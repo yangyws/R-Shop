@@ -241,6 +241,8 @@ class CoverPreloadService extends StateNotifier<CoverPreloadState> {
     }
   }
 
+  static final _dlcPattern = RegExp(r'\(DLC\)', caseSensitive: false);
+
   @protected
   @visibleForTesting
   Future<bool> processWithoutCoverUrl({
@@ -250,11 +252,20 @@ class CoverPreloadService extends StateNotifier<CoverPreloadState> {
     required Map<String, SystemModel> systemMap,
   }) async {
     try {
+      if (_dlcPattern.hasMatch(filename)) return false;
+
       final system = systemMap[systemSlug];
       if (system == null || system.libretroId.isEmpty) return false;
 
-      final urls = ImageHelper.getCoverUrlsForSingle(system, filename);
+      var urls = ImageHelper.getCoverUrlsForSingle(system, filename);
       if (urls.isEmpty) return false;
+
+      final indexService = _indexService;
+      if (indexService != null && indexService.hasIndex(system.libretroId)) {
+        urls = urls
+            .where((u) => indexService.containsUrl(system.libretroId, u))
+            .toList();
+      }
 
       for (final url in urls) {
         if (_cancelled) return false;
@@ -294,7 +305,7 @@ class CoverPreloadService extends StateNotifier<CoverPreloadState> {
       if (fuzzyResult) return true;
 
       // Last resort: use RA game icon as cover art
-      return _tryRaCover(
+      return await _tryRaCover(
         db: db,
         filename: filename,
         systemSlug: systemSlug,
