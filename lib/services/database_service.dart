@@ -14,7 +14,7 @@ import '../utils/ra_name_matcher.dart';
 class DatabaseService {
   static Future<Database>? _initFuture;
   static const String _tableName = 'games';
-  static const int _dbVersion = 13;
+  static const int _dbVersion = 14;
 
   @visibleForTesting
   static Database? testDatabase;
@@ -55,6 +55,7 @@ class DatabaseService {
         provider_config TEXT,
         thumb_hash TEXT,
         has_thumbnail INTEGER NOT NULL DEFAULT 0,
+        cover_not_found_at INTEGER NOT NULL DEFAULT 0,
         is_folder INTEGER NOT NULL DEFAULT 0,
         alternative_sources TEXT
       )
@@ -291,6 +292,12 @@ class DatabaseService {
             'ALTER TABLE $_tableName ADD COLUMN alternative_sources TEXT');
       });
     }
+    if (oldVersion < 14) {
+      await db.transaction((txn) async {
+        await txn.execute(
+            'ALTER TABLE $_tableName ADD COLUMN cover_not_found_at INTEGER NOT NULL DEFAULT 0');
+      });
+    }
   }
 
   Future<void> saveGames(
@@ -362,6 +369,10 @@ class DatabaseService {
             url = excluded.url,
             region = excluded.region,
             cover_url = COALESCE(excluded.cover_url, cover_url),
+            cover_not_found_at = CASE
+              WHEN excluded.cover_url IS NOT NULL AND excluded.cover_url != '' AND excluded.cover_url != COALESCE(cover_url, '') THEN 0
+              ELSE cover_not_found_at
+            END,
             provider_config = excluded.provider_config,
             has_thumbnail = MAX(has_thumbnail, excluded.has_thumbnail),
             is_folder = excluded.is_folder,
@@ -497,7 +508,21 @@ class DatabaseService {
 
   Future<void> clearThumbnailData() async {
     final db = await database;
-    await db.update(_tableName, {'thumb_hash': null, 'has_thumbnail': 0});
+    await db.update(_tableName, {
+      'thumb_hash': null,
+      'has_thumbnail': 0,
+      'cover_not_found_at': 0,
+    });
+  }
+
+  Future<void> markCoverNotFound(String filename) async {
+    final db = await database;
+    await db.update(
+      _tableName,
+      {'cover_not_found_at': DateTime.now().millisecondsSinceEpoch},
+      where: 'filename = ?',
+      whereArgs: [filename],
+    );
   }
 
   Future<List<Map<String, dynamic>>> getGamesNeedingThumbnails() async {
@@ -521,10 +546,14 @@ class DatabaseService {
 
   Future<List<Map<String, dynamic>>> getGamesNeedingCovers() async {
     final db = await database;
+    final cutoff = DateTime.now()
+        .subtract(const Duration(hours: 24))
+        .millisecondsSinceEpoch;
     return db.query(
       _tableName,
       columns: ['filename', 'systemSlug', 'cover_url'],
-      where: 'has_thumbnail = 0',
+      where: 'has_thumbnail = 0 AND cover_not_found_at < ?',
+      whereArgs: [cutoff],
     );
   }
 
@@ -545,7 +574,7 @@ class DatabaseService {
     await db.transaction((txn) async {
       for (final item in items) {
         await txn.rawUpdate(
-          'UPDATE $_tableName SET cover_url = ?, has_thumbnail = 1 WHERE filename = ?',
+          'UPDATE $_tableName SET cover_url = ?, has_thumbnail = 1, cover_not_found_at = 0 WHERE filename = ?',
           [item.coverUrl, item.filename],
         );
       }

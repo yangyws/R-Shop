@@ -252,13 +252,22 @@ class CoverPreloadService extends StateNotifier<CoverPreloadState> {
     required Map<String, SystemModel> systemMap,
   }) async {
     try {
-      if (_dlcPattern.hasMatch(filename)) return false;
+      if (_dlcPattern.hasMatch(filename)) {
+        await db.markCoverNotFound(filename);
+        return false;
+      }
 
       final system = systemMap[systemSlug];
-      if (system == null || system.libretroId.isEmpty) return false;
+      if (system == null || system.libretroId.isEmpty) {
+        await db.markCoverNotFound(filename);
+        return false;
+      }
 
       var urls = ImageHelper.getCoverUrlsForSingle(system, filename);
-      if (urls.isEmpty) return false;
+      if (urls.isEmpty) {
+        await db.markCoverNotFound(filename);
+        return false;
+      }
 
       final indexService = _indexService;
       if (indexService != null && indexService.hasIndex(system.libretroId)) {
@@ -305,11 +314,18 @@ class CoverPreloadService extends StateNotifier<CoverPreloadState> {
       if (fuzzyResult) return true;
 
       // Last resort: use RA game icon as cover art
-      return await _tryRaCover(
+      final raOk = await _tryRaCover(
         db: db,
         filename: filename,
         systemSlug: systemSlug,
       );
+      if (raOk) return true;
+
+      // External sources exhausted without finding a cover; mark so future runs skip it
+      if (!_cancelled) {
+        await db.markCoverNotFound(filename);
+      }
+      return false;
     } catch (e) {
       debugPrint('Cover URL resolution failed for $filename: $e');
       return false;

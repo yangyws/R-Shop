@@ -16,6 +16,7 @@ void main() {
   late Directory tempDir;
   late Directory sourceThumbDir;
   late Directory targetThumbDir;
+  late Database db;
   late DatabaseService dbService;
 
   String hashUrl(String url) => sha1.convert(utf8.encode(url)).toString();
@@ -25,12 +26,38 @@ void main() {
     sourceThumbDir = Directory(p.join(tempDir.path, 'src_thumbs'))..createSync();
     targetThumbDir = Directory(p.join(tempDir.path, 'dst_thumbs'))..createSync();
 
+    DatabaseService.resetForTesting();
+    db = await databaseFactoryFfi.openDatabase(
+      inMemoryDatabasePath,
+      options: OpenDatabaseOptions(
+        version: 1,
+        onCreate: (db, version) async {
+          await db.execute('''
+            CREATE TABLE games (
+              id INTEGER PRIMARY KEY AUTOINCREMENT,
+              systemSlug TEXT NOT NULL,
+              filename TEXT NOT NULL,
+              displayName TEXT NOT NULL,
+              url TEXT NOT NULL,
+              region TEXT,
+              cover_url TEXT,
+              provider_config TEXT,
+              thumb_hash TEXT,
+              has_thumbnail INTEGER NOT NULL DEFAULT 0,
+              cover_not_found_at INTEGER NOT NULL DEFAULT 0,
+              is_folder INTEGER NOT NULL DEFAULT 0
+            )
+          ''');
+        },
+      ),
+    );
+    DatabaseService.testDatabase = db;
     dbService = DatabaseService();
-    final db = await dbService.database;
-    await db.delete('games');
   });
 
   tearDown(() async {
+    DatabaseService.resetForTesting();
+    await db.close();
     try {
       tempDir.deleteSync(recursive: true);
     } catch (_) {}

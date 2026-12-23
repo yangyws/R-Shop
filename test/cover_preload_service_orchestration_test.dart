@@ -77,6 +77,7 @@ void main() {
               provider_config TEXT,
               thumb_hash TEXT,
               has_thumbnail INTEGER NOT NULL DEFAULT 0,
+              cover_not_found_at INTEGER NOT NULL DEFAULT 0,
               is_folder INTEGER NOT NULL DEFAULT 0
             )
           ''');
