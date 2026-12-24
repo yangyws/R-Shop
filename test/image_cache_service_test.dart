@@ -135,12 +135,12 @@ void main() {
       );
     });
 
-    test('hard cap: >1000 entries trims to 500', () {
-      for (int i = 0; i < 1001; i++) {
+    test('hard cap: >10000 entries trims to 5000', () {
+      for (int i = 0; i < 10001; i++) {
         FailedUrlsCache.instance.markFailed('https://example.com/$i.png');
       }
-      // After the 1001st entry, oldest should be trimmed
-      // The first entries should be gone (trimmed to newest 500)
+      // After the 10001st entry, oldest should be trimmed
+      // The first entries should be gone (trimmed to newest 5000)
       // Entry 0 was the oldest → should be gone
       expect(
         FailedUrlsCache.instance.hasFailed('https://example.com/0.png'),
@@ -148,7 +148,7 @@ void main() {
       );
       // The last entry should still be there
       expect(
-        FailedUrlsCache.instance.hasFailed('https://example.com/1000.png'),
+        FailedUrlsCache.instance.hasFailed('https://example.com/10000.png'),
         isTrue,
       );
     });

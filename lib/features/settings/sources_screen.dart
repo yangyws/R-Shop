@@ -418,6 +418,7 @@ class _SourcesScreenState extends ConsumerState<SourcesScreen>
       final allSystemIds = SystemModel.supportedSystems.map((s) => s.id);
       final platforms =
           RommPlatformMatcher.buildKnownPlatforms(allSystemIds, fetched);
+      debugPrint('TestSource[${source.name}]: fetched=${fetched.length} matched=${platforms.length} md=${platforms["megadrive"]}');
       final notifier = ref.read(sourcesProvider.notifier);
       await notifier.updateKnownPlatforms(source.id, platforms);
       final basePath = ref.read(storageServiceProvider).getRomPath();

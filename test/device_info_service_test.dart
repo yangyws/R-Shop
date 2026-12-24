@@ -38,11 +38,11 @@ void main() {
       expect(info.memCacheWidthMax, 400);
       expect(info.gridCacheExtent, 400);
       expect(info.libraryCacheExtent, 600);
-      expect(info.coverCacheMaxConcurrent, 6);
-      expect(info.coverCacheRequestDelayMs, 10);
+      expect(info.coverCacheMaxConcurrent, 12);
+      expect(info.coverCacheRequestDelayMs, 5);
       expect(info.coverDiskCacheMaxObjects, 5000);
-      expect(info.preloadPhase1Pool, 6);
-      expect(info.preloadPhase2Pool, 4);
+      expect(info.preloadPhase1Pool, 10);
+      expect(info.preloadPhase2Pool, 8);
     });
 
     test('high tier returns generous cache values', () {
@@ -52,11 +52,11 @@ void main() {
       expect(info.memCacheWidthMax, 500);
       expect(info.gridCacheExtent, 600);
       expect(info.libraryCacheExtent, 800);
-      expect(info.coverCacheMaxConcurrent, 12);
-      expect(info.coverCacheRequestDelayMs, 2);
+      expect(info.coverCacheMaxConcurrent, 28);
+      expect(info.coverCacheRequestDelayMs, 0);
       expect(info.coverDiskCacheMaxObjects, 10000);
-      expect(info.preloadPhase1Pool, 10);
-      expect(info.preloadPhase2Pool, 8);
+      expect(info.preloadPhase1Pool, 24);
+      expect(info.preloadPhase2Pool, 16);
     });
 
     test('each tier has progressively higher cache limits', () {

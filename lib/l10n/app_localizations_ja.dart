@@ -538,38 +538,36 @@ class LJa extends L {
   String get settings_downloadingCovers => 'カバーダウンロード中...';
 
   @override
-  String get settings_exportCovers => 'Export Covers';
+  String get settings_exportCovers => 'カバーをエクスポート';
 
   @override
-  String get settings_exportCoversSubtitle =>
-      'Back up cached cover thumbnails to a ZIP file';
+  String get settings_exportCoversSubtitle => 'キャッシュ済みのカバーサムネイルをZIPファイルにバックアップ';
 
   @override
-  String get settings_exportingCovers => 'Exporting covers...';
+  String get settings_exportingCovers => 'カバーをエクスポート中...';
 
   @override
   String settings_exportCoversSuccess(int count, String path) {
-    return 'Exported $count covers to $path';
+    return '$count件のカバーを$pathにエクスポートしました';
   }
 
   @override
-  String get settings_importCovers => 'Import Covers';
+  String get settings_importCovers => 'カバーをインポート';
 
   @override
-  String get settings_importCoversSubtitle =>
-      'Restore cover thumbnails from a backup ZIP';
+  String get settings_importCoversSubtitle => 'バックアップZIPからカバーサムネイルを復元';
 
   @override
-  String get settings_importingCovers => 'Importing covers...';
+  String get settings_importingCovers => 'カバーをインポート中...';
 
   @override
   String settings_importCoversSuccess(int count, int matched) {
-    return 'Imported $count covers ($matched matched)';
+    return '$count件のカバーをインポートしました（$matched件一致）';
   }
 
   @override
   String settings_coverTransferProgress(int processed, int total) {
-    return '$processed / $total covers';
+    return '$processed / $total 件のカバー';
   }
 
   @override

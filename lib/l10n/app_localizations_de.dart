@@ -546,38 +546,38 @@ class LDe extends L {
   String get settings_downloadingCovers => 'COVER WERDEN GELADEN...';
 
   @override
-  String get settings_exportCovers => 'Export Covers';
+  String get settings_exportCovers => 'Cover exportieren';
 
   @override
   String get settings_exportCoversSubtitle =>
-      'Back up cached cover thumbnails to a ZIP file';
+      'Zwischengespeicherte Cover-Vorschaubilder in einer ZIP-Datei sichern';
 
   @override
-  String get settings_exportingCovers => 'Exporting covers...';
+  String get settings_exportingCovers => 'Cover werden exportiert...';
 
   @override
   String settings_exportCoversSuccess(int count, String path) {
-    return 'Exported $count covers to $path';
+    return '$count Cover nach $path exportiert';
   }
 
   @override
-  String get settings_importCovers => 'Import Covers';
+  String get settings_importCovers => 'Cover importieren';
 
   @override
   String get settings_importCoversSubtitle =>
-      'Restore cover thumbnails from a backup ZIP';
+      'Cover-Vorschaubilder aus einer Sicherungs-ZIP-Datei wiederherstellen';
 
   @override
-  String get settings_importingCovers => 'Importing covers...';
+  String get settings_importingCovers => 'Cover werden importiert...';
 
   @override
   String settings_importCoversSuccess(int count, int matched) {
-    return 'Imported $count covers ($matched matched)';
+    return '$count Cover importiert ($matched zugeordnet)';
   }
 
   @override
   String settings_coverTransferProgress(int processed, int total) {
-    return '$processed / $total covers';
+    return '$processed / $total Cover';
   }
 
   @override

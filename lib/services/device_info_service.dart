@@ -45,14 +45,14 @@ class DeviceMemoryInfo {
 
   int get coverCacheMaxConcurrent => switch (tier) {
         MemoryTier.low => 6,
-        MemoryTier.standard => 6,
-        MemoryTier.high => 12,
+        MemoryTier.standard => 12,
+        MemoryTier.high => 28,
       };
 
   int get coverCacheRequestDelayMs => switch (tier) {
         MemoryTier.low => 10,
-        MemoryTier.standard => 10,
-        MemoryTier.high => 2,
+        MemoryTier.standard => 5,
+        MemoryTier.high => 0,
       };
 
   int get coverDiskCacheMaxObjects => switch (tier) {
@@ -63,14 +63,14 @@ class DeviceMemoryInfo {
 
   int get preloadPhase1Pool => switch (tier) {
         MemoryTier.low => 6,
-        MemoryTier.standard => 6,
-        MemoryTier.high => 10,
+        MemoryTier.standard => 10,
+        MemoryTier.high => 24,
       };
 
   int get preloadPhase2Pool => switch (tier) {
         MemoryTier.low => 4,
-        MemoryTier.standard => 4,
-        MemoryTier.high => 8,
+        MemoryTier.standard => 8,
+        MemoryTier.high => 16,
       };
 }
 

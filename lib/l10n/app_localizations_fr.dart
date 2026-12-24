@@ -547,38 +547,38 @@ class LFr extends L {
   String get settings_downloadingCovers => 'TÉLÉCHARGEMENT DES JAQUETTES...';
 
   @override
-  String get settings_exportCovers => 'Export Covers';
+  String get settings_exportCovers => 'Exporter les jaquettes';
 
   @override
   String get settings_exportCoversSubtitle =>
-      'Back up cached cover thumbnails to a ZIP file';
+      'Sauvegarder les miniatures de jaquettes en cache dans un fichier ZIP';
 
   @override
-  String get settings_exportingCovers => 'Exporting covers...';
+  String get settings_exportingCovers => 'Exportation des jaquettes...';
 
   @override
   String settings_exportCoversSuccess(int count, String path) {
-    return 'Exported $count covers to $path';
+    return '$count jaquettes exportées vers $path';
   }
 
   @override
-  String get settings_importCovers => 'Import Covers';
+  String get settings_importCovers => 'Importer des jaquettes';
 
   @override
   String get settings_importCoversSubtitle =>
-      'Restore cover thumbnails from a backup ZIP';
+      'Restaurer les miniatures de jaquettes depuis une sauvegarde ZIP';
 
   @override
-  String get settings_importingCovers => 'Importing covers...';
+  String get settings_importingCovers => 'Importation des jaquettes...';
 
   @override
   String settings_importCoversSuccess(int count, int matched) {
-    return 'Imported $count covers ($matched matched)';
+    return '$count jaquettes importées ($matched associées)';
   }
 
   @override
   String settings_coverTransferProgress(int processed, int total) {
-    return '$processed / $total covers';
+    return '$processed / $total jaquettes';
   }
 
   @override

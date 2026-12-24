@@ -146,7 +146,7 @@ class _SettingsEntryTileState extends ConsumerState<_SettingsEntryTile> {
   @override
   Widget build(BuildContext context) {
     final entry = widget.entry;
-    final tile = entry.type == SettingsEntryType.nav
+    final tile = entry.type == SettingsEntryType.nav && entry.icon != null
         ? _buildNavTile(entry)
         : entry.type == SettingsEntryType.custom
             ? _buildCustomTile(entry)
@@ -288,6 +288,10 @@ class _SettingsEntryTileState extends ConsumerState<_SettingsEntryTile> {
           onChanged: entry.onSliderChanged ?? (_) {},
         ),
       SettingsEntryType.spinner => _buildSpinner(entry),
+      SettingsEntryType.nav => Icon(
+          Icons.chevron_right,
+          color: _isFocused ? Colors.white70 : Colors.white30,
+        ),
       _ => const SizedBox.shrink(),
     };
   }

@@ -20,6 +20,7 @@ Future<Database> _createTestDb() async {
             url TEXT NOT NULL,
             region TEXT,
             cover_url TEXT,
+            cover_not_found_at INTEGER NOT NULL DEFAULT 0,
             provider_config TEXT,
             thumb_hash TEXT,
             has_thumbnail INTEGER NOT NULL DEFAULT 0,

@@ -46,7 +46,7 @@ class SettingsEntry {
   const SettingsEntry.nav({
     required String title,
     required String subtitle,
-    required IconData icon,
+    IconData? icon,
     required VoidCallback onSelect,
     FocusNode? focusNode,
   }) : this._(

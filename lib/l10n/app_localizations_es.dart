@@ -545,38 +545,38 @@ class LEs extends L {
   String get settings_downloadingCovers => 'DESCARGANDO CARÁTULAS...';
 
   @override
-  String get settings_exportCovers => 'Export Covers';
+  String get settings_exportCovers => 'Exportar carátulas';
 
   @override
   String get settings_exportCoversSubtitle =>
-      'Back up cached cover thumbnails to a ZIP file';
+      'Hacer copia de seguridad de las miniaturas de carátulas en un archivo ZIP';
 
   @override
-  String get settings_exportingCovers => 'Exporting covers...';
+  String get settings_exportingCovers => 'Exportando carátulas...';
 
   @override
   String settings_exportCoversSuccess(int count, String path) {
-    return 'Exported $count covers to $path';
+    return '$count carátulas exportadas a $path';
   }
 
   @override
-  String get settings_importCovers => 'Import Covers';
+  String get settings_importCovers => 'Importar carátulas';
 
   @override
   String get settings_importCoversSubtitle =>
-      'Restore cover thumbnails from a backup ZIP';
+      'Restaurar miniaturas de carátulas desde un ZIP de respaldo';
 
   @override
-  String get settings_importingCovers => 'Importing covers...';
+  String get settings_importingCovers => 'Importando carátulas...';
 
   @override
   String settings_importCoversSuccess(int count, int matched) {
-    return 'Imported $count covers ($matched matched)';
+    return '$count carátulas importadas ($matched coincidentes)';
   }
 
   @override
   String settings_coverTransferProgress(int processed, int total) {
-    return '$processed / $total covers';
+    return '$processed / $total carátulas';
   }
 
   @override
