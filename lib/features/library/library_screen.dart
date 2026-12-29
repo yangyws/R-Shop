@@ -1469,6 +1469,7 @@ class _LibraryScreenState extends ConsumerState<LibraryScreen>
       'wii': 'Wii',
       'wiiu': 'Wii U',
       'switch': 'Switch',
+      'switch2': 'Switch 2',
       'gb': 'GB',
       'gbc': 'GBC',
       'gba': 'GBA',
